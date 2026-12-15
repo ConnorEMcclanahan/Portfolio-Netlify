@@ -74,39 +74,13 @@
       <section id="previous-work">
         <span id="projects" aria-hidden="true"></span>
 
-        <div class="project-showcase" id="systems">
-          <div class="project-group">
-            <p class="project-group__eyebrow"><ion-icon name="git-branch-outline" aria-hidden="true"></ion-icon>Systems &amp; Implementation</p>
-            <h2 class="project-group__title">Technical implementation, workflow systems &amp; support</h2>
-            <p class="project-group__note">CRM and ticketing pipelines, data models, automation and the documentation that keeps them running. The HubSpot build below is an active sandbox project, so its case study is a template for now.</p>
-          </div>
-
-          <!-- HubSpot: featured systems build. No screenshot asset exists yet, so
-               the media column renders the pipeline board in CSS (same approach as
-               the Philips wall) and keeps an image slot commented in place. -->
-          <article class="project-showcase__row project-showcase__row--featured reveal">
-            <div class="project-showcase__text">
-              <span class="project-showcase__index">Featured</span>
-              <h3 class="project-showcase__title">
-                <a href="pages/hubspot.html">HubSpot <span class="project-showcase__dash" aria-hidden="true">—</span> Onboarding &amp; Support Pipeline</a>
-              </h3>
-              <span class="project-showcase__date project-showcase__date--badged">In build — HubSpot developer sandbox</span>
-              <div class="project-showcase__labels">
-                <span class="project-showcase__badge project-showcase__badge--draft">In progress</span>
-                <span class="project-showcase__category project-showcase__category--systems">Systems &amp; Implementation</span>
-              </div>
-              <p class="project-showcase__desc">An end-to-end HubSpot ticketing pipeline for client onboarding and support intake — conditional stage validation, tier-based triage and SLA routing, stale-ticket escalation, and cross-object lifecycle updates, backed by an operational runbook. The case study is a working template: screenshots, the recorded walkthrough and the runbook link land as the sandbox build is finished.</p>
-              <div class="project-showcase__meta">
-                <div class="project-showcase__tags">
-                  <span class="tag">HubSpot CRM</span>
-                  <span class="tag">Ticket Pipelines</span>
-                  <span class="tag">Workflow Automation</span>
-                  <span class="tag">SLA Routing</span>
-                  <span class="tag">Data Hygiene</span>
-                </div>
-              </div>
-              <a class="project-showcase__link" href="pages/hubspot.html">View draft case study <span class="project-showcase__arrow" aria-hidden="true">⟶</span></a>
-            </div>
+        <span id="systems" aria-hidden="true"></span>
+        <div class="project-showcase">
+          <!-- HubSpot first: media left, text right, so the rows keep alternating.
+               No screenshot exists yet, so the media column renders the pipeline
+               board in CSS (same approach as the Philips wall) and keeps a
+               commented image slot in place. -->
+          <article class="project-showcase__row project-showcase__row--alt reveal">
             <div class="project-showcase__media project-showcase__media--board">
               <a class="project-showcase__media-link" href="pages/hubspot.html" aria-label="HubSpot onboarding and support ticketing pipeline, draft case study">
                 <!-- Swap in the real capture when it exists: replace .hubspot-board with an img
@@ -149,15 +123,30 @@
                 </span>
               </a>
             </div>
+            <div class="project-showcase__text">
+              <span class="project-showcase__index">Featured</span>
+              <h3 class="project-showcase__title">
+                <a href="pages/hubspot.html">HubSpot <span class="project-showcase__dash" aria-hidden="true">—</span> Onboarding &amp; Support Pipeline</a>
+              </h3>
+              <span class="project-showcase__date project-showcase__date--badged">In build — HubSpot developer sandbox</span>
+              <div class="project-showcase__labels">
+                <span class="project-showcase__badge">In progress</span>
+                <span class="project-showcase__category">Systems &amp; Implementation</span>
+              </div>
+              <p class="project-showcase__desc">An end-to-end HubSpot ticketing pipeline for client onboarding and support intake — conditional stage validation, tier-based triage and SLA routing, stale-ticket escalation, and cross-object lifecycle updates, backed by an operational runbook. The case study is a working template: screenshots, the recorded walkthrough and the runbook link land as the sandbox build is finished.</p>
+              <div class="project-showcase__meta">
+                <div class="project-showcase__tags">
+                  <span class="tag">HubSpot CRM</span>
+                  <span class="tag">Ticket Pipelines</span>
+                  <span class="tag">Workflow Automation</span>
+                  <span class="tag">SLA Routing</span>
+                  <span class="tag">Data Hygiene</span>
+                </div>
+              </div>
+              <a class="project-showcase__link" href="pages/hubspot.html">View draft case study <span class="project-showcase__arrow" aria-hidden="true">⟶</span></a>
+            </div>
           </article>
-        </div>
 
-        <div class="project-showcase" id="product">
-          <div class="project-group">
-            <p class="project-group__eyebrow"><ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon>Product &amp; Frontend</p>
-            <h2 class="project-group__title">Design, research &amp; frontend engineering</h2>
-            <p class="project-group__note">Where the toolkit comes from: research-led product design, accessible interfaces, and production frontend code shipped into real environments.</p>
-          </div>
           <!-- Diplora: text left, tilted mockup deck right -->
           <article class="project-showcase__row reveal">
             <div class="project-showcase__text">

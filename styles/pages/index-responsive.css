@@ -184,21 +184,14 @@
     font-size: 0.9rem;
   }
 
-  .project-group {
-    padding-top: 2.25rem;
-  }
-
-  .project-group__note {
-    font-size: 0.95rem;
-  }
-
   .project-showcase__labels {
     gap: 0.4rem;
   }
 
+  /* Matches the mobile .tag chips in the block above. */
   .project-showcase__category {
-    padding: 3px 9px;
-    font-size: 0.64rem;
+    padding: 4px 8px;
+    font-size: 0.72rem;
   }
 
   /* Six stage columns do not fit a phone width, so the board wraps to two rows

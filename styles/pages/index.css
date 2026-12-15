@@ -1013,65 +1013,6 @@ section {
   border-color: var(--color-accent-strong);
 }
 
-/* ---------------------------------------------------------------------------
-   Project groups — the showcase is split into "Systems & Implementation" and
-   "Product & Frontend" so a recruiter can jump straight to implementation work.
---------------------------------------------------------------------------- */
-.project-group {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(2.5rem, 6vh, 4rem) clamp(0.75rem, 2vw, 1.5rem) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.project-showcase#systems .project-group {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.project-group__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.85rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.project-group__eyebrow ion-icon {
-  font-size: 1.05rem;
-}
-
-.project-group__title {
-  margin: 0 0 0.65rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--color-text);
-}
-
-/* The featured systems row gives its copy an even share of the width — the
-   pipeline board still reads at 6/6 and the longer title gets room to breathe. */
-@media (min-width: 769px) {
-  .project-showcase__row--featured {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  }
-}
-
-.project-group__note {
-  display: block;
-  max-width: 64ch;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.62);
-}
-
 /* Context badge + category pill share one row above the summary. */
 .project-showcase__labels {
   display: flex;
@@ -1085,33 +1026,20 @@ section {
   margin: 0;
 }
 
+/* Category label — the same chip treatment as the .tag pills further down the
+   card, so it reads as part of the existing system rather than a new component. */
 .project-showcase__category {
   display: inline-block;
-  padding: 4px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 10px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.1);
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
   white-space: nowrap;
-}
-
-.project-showcase__category--systems {
-  border-color: rgba(var(--color-accent-rgb), 0.6);
-  background: rgba(var(--color-accent-rgb), 0.16);
   color: var(--color-text);
 }
 
-/* In-progress badge: outline instead of the solid context fill. */
-.project-showcase__badge--draft {
-  background: transparent;
-  border: 1px solid var(--color-accent-light);
-  color: var(--color-accent-light);
-}
+
 
 /* ---------------------------------------------------------------------------
    HubSpot pipeline board

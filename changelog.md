@@ -193,7 +193,7 @@
 
 **Version 43 (demo branch, not for release): Reframed the portfolio for implementation and support roles**
 - Hero now leads with "Technical Implementation & Support Specialist | Systems & Product Builder", a supporting sentence about CRM/SaaS implementation and end-user support, and two CTAs that jump straight to the systems work and About
-- Added a Systems link to the navbar and split the homepage showcase into "Systems & Implementation" and "Product & Frontend" groups, with a category pill on every card and an operational clause added to each existing preview (the case studies themselves are unchanged)
+- Added a Systems link to the navbar that jumps to the systems build, moved the HubSpot card to the top of the showcase (media left, copy right so the rows keep alternating) with a category label in the same chip style as the existing tags, and added an operational clause to each existing preview (the case studies themselves are unchanged)
 - Rewrote the About copy around transferable implementation and support habits (requirements into data models, end-to-end troubleshooting, documentation and non-technical support) while keeping the Fontys, Diplora, Motivate and AI for Society background
 - Added pages/hubspot.html: a draft HubSpot onboarding and support ticketing case study with the full phase structure, pipeline strip, stage and property tables, workflow cards and labelled media placeholders. The page is noindex and its runbook link is a pending card until the sandbox build is documented
 - Registered the new page in components/project-page/case-study-nav.js (own phase config), _redirects and the CSS validator
