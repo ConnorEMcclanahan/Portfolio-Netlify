@@ -178,9 +178,11 @@
     font-size: 0.9rem;
   }
 
+  /* Sized so the longest label (Design, Programming & Implementation) still
+     fits one phone-width line instead of wrapping under itself. */
   .project-showcase__group-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
   }
 
   /* Six stage columns do not fit a phone width, so the board wraps to two rows
