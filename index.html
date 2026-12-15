@@ -83,56 +83,97 @@
           <article class="project-showcase__row project-showcase__row--alt reveal">
             <div class="project-showcase__media project-showcase__media--board">
               <a class="project-showcase__media-link" href="pages/hubspot.html" aria-label="HubSpot onboarding and support ticketing pipeline, draft case study">
-                <!-- Swap in the real capture when it exists: replace .hubspot-board with an img
+                <!-- Swap in the real capture when it exists: replace .hubspot-preview with an img
                      pointing at images-optimized/hubspot/pipeline-board.webp (1600x1000, lazy + async). -->
-                <span class="hubspot-board" aria-hidden="true">
-                  <span class="hubspot-board__top">
-                    <span class="hubspot-board__title">Onboarding pipeline</span>
-                    <span class="hubspot-board__pills">
-                      <span class="hubspot-board__pill hubspot-board__pill--ghost">Sandbox</span>
-                      <span class="hubspot-board__pill">6 stages</span>
+                <span class="hubspot-preview" aria-hidden="true">
+                  <span class="hubspot-preview__window">
+                    <span class="hubspot-preview__chrome">
+                      <span class="hubspot-preview__dots"><span></span><span></span><span></span></span>
+                      <span class="hubspot-preview__tab">Onboarding pipeline</span>
+                      <span class="hubspot-preview__env">Sandbox</span>
                     </span>
-                  </span>
-                  <span class="hubspot-board__cols">
-                    <span class="hubspot-board__col">
-                      <span class="hubspot-board__label">New / intake</span>
-                      <span class="hubspot-board__card hubspot-board__card--enterprise"></span>
-                      <span class="hubspot-board__card"></span>
-                      <span class="hubspot-board__chip">form</span>
+
+                    <span class="hubspot-preview__head">
+                      <span class="hubspot-preview__title">Client onboarding</span>
+                      <span class="hubspot-preview__pills">
+                        <span class="hubspot-preview__pill hubspot-preview__pill--ghost">6 stages</span>
+                        <span class="hubspot-preview__pill">8 open</span>
+                      </span>
                     </span>
-                    <span class="hubspot-board__col">
-                      <span class="hubspot-board__label">Discovery / kickoff</span>
-                      <span class="hubspot-board__card hubspot-board__card--enterprise"></span>
-                      <span class="hubspot-board__chip hubspot-board__chip--accent">4h SLA</span>
+
+                    <span class="hubspot-preview__cols">
+                      <span class="hubspot-preview__col">
+                        <span class="hubspot-preview__label">New / intake</span>
+                        <span class="hubspot-preview__card hubspot-preview__card--enterprise"></span>
+                        <span class="hubspot-preview__card"></span>
+                        <span class="hubspot-preview__chip">form</span>
+                      </span>
+                      <span class="hubspot-preview__col">
+                        <span class="hubspot-preview__label">Discovery / kickoff</span>
+                        <span class="hubspot-preview__card hubspot-preview__card--enterprise"></span>
+                        <span class="hubspot-preview__chip hubspot-preview__chip--accent">4h SLA</span>
+                      </span>
+                      <span class="hubspot-preview__col">
+                        <span class="hubspot-preview__label">Config / migration</span>
+                        <span class="hubspot-preview__card hubspot-preview__card--enterprise"></span>
+                        <span class="hubspot-preview__card"></span>
+                        <span class="hubspot-preview__chip">mapping</span>
+                      </span>
+                      <span class="hubspot-preview__col hubspot-preview__col--flag">
+                        <span class="hubspot-preview__label">Blocked</span>
+                        <span class="hubspot-preview__card"></span>
+                        <span class="hubspot-preview__chip hubspot-preview__chip--warn">3d</span>
+                      </span>
+                      <span class="hubspot-preview__col">
+                        <span class="hubspot-preview__label">UAT</span>
+                        <span class="hubspot-preview__card"></span>
+                        <span class="hubspot-preview__chip">sign-off</span>
+                      </span>
+                      <span class="hubspot-preview__col hubspot-preview__col--done">
+                        <span class="hubspot-preview__label">Completed / live</span>
+                        <span class="hubspot-preview__card hubspot-preview__card--enterprise"></span>
+                        <span class="hubspot-preview__chip hubspot-preview__chip--done">handover</span>
+                      </span>
                     </span>
-                    <span class="hubspot-board__col">
-                      <span class="hubspot-board__label">Config / migration</span>
-                      <span class="hubspot-board__card hubspot-board__card--enterprise"></span>
-                      <span class="hubspot-board__card"></span>
-                      <span class="hubspot-board__chip">mapping</span>
+
+                    <span class="hubspot-preview__panels">
+                      <span class="hubspot-preview__panel">
+                        <span class="hubspot-preview__panel-title">Ticket properties</span>
+                        <span class="hubspot-preview__prop"><span>Onboarding tier</span><span class="is-accent">Enterprise</span></span>
+                        <span class="hubspot-preview__prop"><span>Environment ready</span><span class="is-ok">Yes</span></span>
+                        <span class="hubspot-preview__prop"><span>Target go-live</span><span>12 Mar</span></span>
+                        <span class="hubspot-preview__prop"><span>Blocker reason</span><span class="is-warn">Waiting on SSO</span></span>
+                      </span>
+                      <span class="hubspot-preview__panel">
+                        <span class="hubspot-preview__panel-title">Automations</span>
+                        <span class="hubspot-preview__auto"><span class="hubspot-preview__dot"></span>Triage &amp; SLA kickoff</span>
+                        <span class="hubspot-preview__auto"><span class="hubspot-preview__dot"></span>Stale escalation</span>
+                        <span class="hubspot-preview__auto"><span class="hubspot-preview__dot"></span>Completion handover</span>
+                      </span>
                     </span>
-                    <span class="hubspot-board__col hubspot-board__col--flag">
-                      <span class="hubspot-board__label">Blocked</span>
-                      <span class="hubspot-board__card"></span>
-                      <span class="hubspot-board__chip hubspot-board__chip--warn">3d</span>
+
+                    <span class="hubspot-preview__branch">
+                      <span class="hubspot-preview__panel-title">Triage workflow</span>
+                      <span class="hubspot-preview__branch-row">
+                        <span class="hubspot-preview__node hubspot-preview__node--enterprise">Enterprise</span>
+                        <span class="hubspot-preview__arrow">&#8594;</span>
+                        <span class="hubspot-preview__node">Senior rotation</span>
+                        <span class="hubspot-preview__node">High</span>
+                        <span class="hubspot-preview__node">4h kickoff</span>
+                      </span>
+                      <span class="hubspot-preview__branch-row">
+                        <span class="hubspot-preview__node">Standard</span>
+                        <span class="hubspot-preview__arrow">&#8594;</span>
+                        <span class="hubspot-preview__node">General queue</span>
+                        <span class="hubspot-preview__node">Medium</span>
+                        <span class="hubspot-preview__node">Scheduling email</span>
+                      </span>
                     </span>
-                    <span class="hubspot-board__col">
-                      <span class="hubspot-board__label">UAT</span>
-                      <span class="hubspot-board__card"></span>
-                      <span class="hubspot-board__chip">sign-off</span>
+
+                    <span class="hubspot-preview__foot">
+                      <span class="hubspot-preview__key hubspot-preview__key--enterprise">Enterprise</span>
+                      <span class="hubspot-preview__key">Standard</span>
                     </span>
-                    <span class="hubspot-board__col hubspot-board__col--done">
-                      <span class="hubspot-board__label">Completed / live</span>
-                      <span class="hubspot-board__card hubspot-board__card--enterprise"></span>
-                      <span class="hubspot-board__chip hubspot-board__chip--done">handover</span>
-                    </span>
-                  </span>
-                  <span class="hubspot-board__legend">
-                    <span class="hubspot-board__key hubspot-board__key--enterprise">Enterprise</span>
-                    <span class="hubspot-board__key">Standard</span>
-                  </span>
-                  <span class="hubspot-board__foot">
-                    <span>SLA routing</span><span>Stale escalation</span><span>Cross-object sync</span>
                   </span>
                 </span>
               </a>

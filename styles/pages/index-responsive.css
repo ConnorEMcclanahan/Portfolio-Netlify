@@ -184,9 +184,26 @@
   }
 
   /* Six stage columns do not fit a phone width, so the board wraps to two rows
-     of three instead of shrinking the labels past legibility. */
-  .hubspot-board__cols {
+     of three instead of shrinking the labels past legibility, and the two
+     panels stack underneath it. */
+  .hubspot-preview__cols {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.4rem;
+  }
+
+  .hubspot-preview__panels {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .hubspot-preview__title {
+    font-size: 0.85rem;
+  }
+
+  /* The branch strip is the first thing to go on a phone: the board, the
+     properties and the automations already carry the story, and keeping it
+     would push the card's title a full screen down. */
+  .hubspot-preview__branch {
+    display: none;
   }
 }
