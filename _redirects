@@ -6,6 +6,7 @@
 /motivate /pages/motivate.html 200
 /diplora /pages/diplora.html 200
 /phillipswall /pages/phillipswall.html 200
+/hubspot /pages/hubspot.html 200
 
 # Legacy root-level routes to pages/
 /Fitphone.html /pages/fitphone.html 301
@@ -17,6 +18,7 @@
 /motivate.html /pages/motivate.html 301
 /diplora.html /pages/diplora.html 301
 /phillipswall.html /pages/phillipswall.html 301
+/hubspot.html /pages/hubspot.html 301
 
 # Retired pages — About merged into the homepage; Thank You and Drawphone removed
 /about /#about 301

@@ -8,7 +8,18 @@
     const isMotivate = window.location.pathname.toLowerCase().includes('motivate');
     const isPhillipsWall = window.location.pathname.toLowerCase().includes('phillipswall');
     const isFitPhone = window.location.pathname.toLowerCase().includes('fitphone');
-    const phaseMatchers = isPhillipsWall ? [
+    // The attribute keeps the config stable if the page is served from a
+    // renamed file or a clean URL that does not contain the slug.
+    const isHubSpot = window.location.pathname.toLowerCase().includes('hubspot')
+      || document.body.dataset.caseStudy === 'hubspot';
+    const phaseMatchers = isHubSpot ? [
+      ['01 / Problem - Where Onboarding and Support Break Down', /problem|gap|intake|solution/i],
+      ['02 / Architecture - Designing the Ticketing Pipeline', /architecture|stage|pipeline/i],
+      ['03 / Data Model - Keeping Intake Data Clean', /data|propert|model/i],
+      ['04 / Automation - Triage, Escalation and Handover', /automation|workflow|guardrail/i],
+      ['05 / QA & Handover - Guardrails, Runbook and Media', /qa|verif|handover|document|media/i],
+      ['06 / Outcome - What the Pipeline Demonstrates', /impact|outcome|demonstrat/i]
+    ] : isPhillipsWall ? [
       ['01 / Discovery - Understanding the Visitor Feedback Problem', /research|feedback|problem/i],
       ['02 / Architecture - Mapping Feedback into a Spatial System', /requirement|architecture|matrix|grid|coordinate/i],
       ['03 / Prototyping - Validating the AI and Interface', /prototype|timeline|interactive|design|trust/i],
@@ -32,7 +43,14 @@
       ['04 / Prototyping - Validating the Experience', /prototype|design-iterations|high-fidelity|mockup|test/i],
       ['05 / Implementation - Bridging Design and Code', /implementation|development|flutter|bloc|bluetooth/i]
     ];
-    const phaseContents = isPhillipsWall ? {
+    const phaseContents = isHubSpot ? {
+      Problem: ['The onboarding and support gap', 'Solution & scope'],
+      Architecture: ['Pipeline architecture & stage rules'],
+      'Data Model': ['Data model & custom properties'],
+      Automation: ['Automation logic', 'Guardrails & QA'],
+      'QA & Handover': ['Guardrail verification', 'Documentation & handover', 'Media & walkthrough'],
+      Outcome: ['What this demonstrates']
+    } : isPhillipsWall ? {
       Discovery: [
         { title: 'Overview & Environmental Audit', copy: 'The discovery phase began with an immersive contextual audit of the exhibition space inside the Philips Museum to analyze how visitors transitioned from interactive artificial intelligence exhibits to the feedback section. Through structured behavioral mapping, we observed that visitors frequently suffered from decision fatigue after engaging with complex multi-modal AI stations, leading them to rush past static text surfaces. While visitors actively explored artificial intelligence throughout the exhibition floor, the physical journey terminated at <strong>a static sticky-note wall</strong>. Although handwritten notes provided personal and engaging perspectives, visitors <strong>lacked any intuitive digital mechanisms to explore how individual viewpoints connected conceptually</strong>.' },
         { title: 'Legacy System and Data Review', copy: 'To build a foundational understanding of the legacy environment, we audited an inherited physical scanner alongside a legacy dataset containing <strong>approximately 650 sticky notes</strong> collected by the previous development team. Portions of the inherited codebase and documentation suffered from structural corruption, and the initial PaddleOCR implementation <strong>struggled significantly with cursive and irregular handwriting inputs</strong>. Restoring access required deep-dive code reviews, rigorous data quality audits, and recognizing <strong>transcription accuracy as a foundational user experience requirement</strong>.', images: ['../images-optimized/phillipswall/prototype-question-screen.webp', '../images-optimized/phillipswall/prototype-response-screen.webp'] },
@@ -87,7 +105,9 @@
       Implementation: ['Implementation & Development', 'Development Approach', 'Tech Stack', 'Completed Features', 'Technical Architecture', 'Technical Challenges', 'Quality Assurance', 'Known Limitations', 'Implementation Conclusion']
     };
     const usedSections = new Set();
-    const preferredIds = isDiplora
+    const preferredIds = isHubSpot
+      ? [['problem', 'solution'], ['system-architecture'], ['data-model'], ['automation'], ['qa', 'handover', 'media'], ['impact']]
+      : isDiplora
       ? [['research', 'competitor-analysis', 'research-conclusion'], ['design-system'], ['requirements', 'personas', 'requirements-conclusion'], ['prototyping', 'design-iterations', 'high-fidelity-prototypes', 'final-design', 'prototyping-conclusion'], ['implementation']]
       : isPhillipsWall
         ? [['research', 'proposal', 'research-conclusion'], ['requirements'], ['prototyping'], ['data-preparation', 'implementation'], ['impact'], ['reflection']]
@@ -201,7 +221,7 @@
     const processSection = document.createElement('section');
     processSection.id = 'process-overview';
     processSection.className = 'case-study-process reveal';
-    const processIcons = ['search-outline', 'accessibility-outline', 'options-outline', 'bulb-outline', 'construct-outline'];
+    const processIcons = ['search-outline', 'accessibility-outline', 'options-outline', 'bulb-outline', 'construct-outline', 'rocket-outline'];
     const processSteps = phaseSections.filter(({ bare }) => !bare);
     processSection.innerHTML = `
       <div class="case-study-process__inner">

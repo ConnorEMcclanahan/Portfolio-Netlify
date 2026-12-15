@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add('js');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HubSpot Onboarding &amp; Ticketing Pipeline (Draft) | Connor McClanahan</title>
+  <!-- Draft scaffold: keep the page out of search results until the sandbox build
+       and the recorded walkthrough are finished. Remove together with the
+       .hubspot-hero draft band when the case study is published. -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/png" href="../images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+  <link rel="preconnect" href="https://unpkg.com"/>
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="stylesheet" href="../components/navbar/navbar.css" />
+  <link rel="stylesheet" href="../components/footer/footer.css" />
+  <link rel="stylesheet" href="../components/custom-cursor/custom-cursor.css" />
+  <link rel="stylesheet" href="../components/project-page/project-components.css" />
+  <link rel="stylesheet" href="../styles/pages/hubspot.css" />
+  <link rel="stylesheet" href="../styles/pages/project-image-hover.css" />
+  <link rel="stylesheet" href="../styles/mobile-responsive.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <link rel="stylesheet" href="../components/loading-screen/loading-screen.css" />
+  <link rel="stylesheet" href="../components/scroll-cue/scroll-cue.css" />
+  <link rel="preload" as="image" href="../images-optimized/logo.webp" fetchpriority="high"/>
+</head>
+<body class="project-page-standard" data-case-study="hubspot">
+  <!-- Shared Loading Screen Component -->
+  <div id="loader" class="loading-screen">
+    <div class="loading-screen__text">Loading...</div>
+  </div>
+
+  <!-- Hero band: nav + the draft notice. The real page opens on the intro
+       summary; this band exists so #top resolves for the case-study nav. -->
+  <div class="hubspot-hero" id="top">
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="../index.html" class="navbar-logo">
+          <img src="../images-optimized/logo.webp" alt="logo" class="navbar-logo-img" decoding="async" />
+        </a>
+        <button class="navbar-burger" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="navbar-menu">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#systems">Systems</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../pdfs/resume.pdf">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="hubspot-hero__inner">
+      <p class="hubspot-hero__eyebrow"><ion-icon name="flask-outline" aria-hidden="true"></ion-icon>Draft case study</p>
+      <p class="hubspot-hero__note">This is a working scaffold. The pipeline, data model and automation sections are written from the build; the screenshots, the recorded walkthrough and the GitHub runbook are placeholders until the sandbox pass is finished.</p>
+    </div>
+  </div>
+
+  <section id="intro-summary" class="reveal"></section>
+
+  <!-- Problem -->
+  <section id="problem" class="project-section reveal">
+    <div class="text-column">
+      <h3>The onboarding and support gap</h3>
+      <p>Client onboarding and support intake usually start in an inbox and a spreadsheet. The information the rest of the business needs &mdash; what tier the client is on, who owns the kickoff, what is blocking them, when they go live &mdash; arrives late, arrives in a different format every time, or never arrives at all.</p>
+      <p>Without a pipeline that enforces its own rules the failure modes are predictable: tickets created without qualification data, SLA follow-ups missed because nothing created them, work parked on a client with no recorded reason and no reminder, and a close-out nobody documented. The client experiences it as silence; the team experiences it as work that keeps resurfacing.</p>
+    </div>
+  </section>
+
+  <!-- Solution & scope -->
+  <section id="solution" class="project-section reveal">
+    <div class="text-column">
+      <h3>Solution &amp; scope</h3>
+      <p>I architected and tested an end-to-end HubSpot ticketing pipeline that carries a client from intake to live: conditional stage validation so a ticket cannot move without the data the next stage depends on, automated tier-based triage with SLA tasks, a stale-ticket escalation workflow, cross-object lifecycle updates on completion, and an operational runbook for whoever runs it next.</p>
+      <ul class="hs-list">
+        <li><strong>In scope:</strong> one ticket pipeline, four custom ticket properties, three ticket-based workflows, and the supporting documentation.</li>
+        <li><strong>Environment:</strong> HubSpot developer sandbox, tested against dummy contact, company and ticket records rather than live client data.</li>
+        <li><strong>Out of scope:</strong> marketing automation, quoting and any production migration &mdash; this is the onboarding and support spine only.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section id="system-architecture" class="project-section reveal">
+    <div class="text-column">
+      <h3>Pipeline architecture &amp; stage rules</h3>
+      <p>Six stages, each with one job. Two of them enforce data before a ticket can move on, one starts a clock, and the last one triggers the handover. The stage list is the contract between the person doing the work and the system recording it.</p>
+    </div>
+
+    <ol class="hs-flow" aria-label="HubSpot onboarding and support pipeline stages">
+      <li class="hs-flow__step">
+        <span class="hs-flow__num">01</span>
+        <span class="hs-flow__name">New / Intake</span>
+        <span class="hs-flow__state hs-flow__state--open">Open</span>
+        <span class="hs-flow__job">Structured form or shared inbox creates the ticket and triage fires on creation.</span>
+      </li>
+      <li class="hs-flow__step">
+        <span class="hs-flow__num">02</span>
+        <span class="hs-flow__name">Discovery &amp; Kickoff</span>
+        <span class="hs-flow__state hs-flow__state--open">Open</span>
+        <span class="hs-flow__job">Owner and SLA task assigned by tier before the kickoff happens.</span>
+      </li>
+      <li class="hs-flow__step">
+        <span class="hs-flow__num">03</span>
+        <span class="hs-flow__name">Configuration &amp; Migration</span>
+        <span class="hs-flow__state hs-flow__state--open">Open</span>
+        <span class="hs-flow__job">Active technical setup: access, property mapping, import and validation.</span>
+      </li>
+      <li class="hs-flow__step hs-flow__step--flag">
+        <span class="hs-flow__num">04</span>
+        <span class="hs-flow__name">Waiting on Client / Blocked</span>
+        <span class="hs-flow__state hs-flow__state--open">Open</span>
+        <span class="hs-flow__job">Reason recorded, three-day stale clock running against the ticket owner.</span>
+      </li>
+      <li class="hs-flow__step">
+        <span class="hs-flow__num">05</span>
+        <span class="hs-flow__name">User Acceptance Testing</span>
+        <span class="hs-flow__state hs-flow__state--open">Open</span>
+        <span class="hs-flow__job">Client verifies the configured system before sign-off.</span>
+      </li>
+      <li class="hs-flow__step hs-flow__step--done">
+        <span class="hs-flow__num">06</span>
+        <span class="hs-flow__name">Completed / Live</span>
+        <span class="hs-flow__state hs-flow__state--closed">Closed</span>
+        <span class="hs-flow__job">Lifecycle updated, handover sent, 30-day check-in scheduled.</span>
+      </li>
+    </ol>
+
+    <div class="hs-table-wrap">
+      <table class="hs-table">
+        <caption class="hs-table__caption">Stage rules and enforcement</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stage</th>
+            <th scope="col">Status</th>
+            <th scope="col">What happens</th>
+            <th scope="col">Enforced rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">New / Intake</th>
+            <td><span class="hs-chip hs-chip--open">Open</span></td>
+            <td>Client or support request lands through the structured intake form or the shared inbox.</td>
+            <td>Tier captured at source; the ticket is created with the properties the later stages depend on; automatic triage fires.</td>
+          </tr>
+          <tr>
+            <th scope="row">Discovery &amp; Kickoff Scheduled</th>
+            <td><span class="hs-chip hs-chip--open">Open</span></td>
+            <td>Owner assigned from the tier rotation; kickoff task created with the SLA attached.</td>
+            <td>Enterprise routes to the senior rotation at High priority with a 4-hour kickoff task; Standard routes to the general queue at Medium priority with the automated scheduling email.</td>
+          </tr>
+          <tr>
+            <th scope="row">Configuration &amp; Data Migration</th>
+            <td><span class="hs-chip hs-chip--open">Open</span></td>
+            <td>Active technical phase: environment access, property mapping, data import and validation.</td>
+            <td>Stage changes are logged against the ticket; go-live date is expected before moving into UAT.</td>
+          </tr>
+          <tr>
+            <th scope="row">Waiting on Client / Blocked</th>
+            <td><span class="hs-chip hs-chip--open">Open</span></td>
+            <td>Ticket parked while waiting on the client or a third-party dependency.</td>
+            <td><code class="hs-code">blocker_escalation_reason</code> is conditionally required; more than 3 days in this stage triggers the reminder and the internal escalation.</td>
+          </tr>
+          <tr>
+            <th scope="row">User Acceptance Testing (UAT)</th>
+            <td><span class="hs-chip hs-chip--open">Open</span></td>
+            <td>Client verifies the configured system and signs off before go-live.</td>
+            <td>Technical environment is expected to be ready before this stage; the UAT outcome is recorded before the ticket can close.</td>
+          </tr>
+          <tr>
+            <th scope="row">Completed / Live</th>
+            <td><span class="hs-chip hs-chip--closed">Closed</span></td>
+            <td>Ticket closes, associated records update, and the handover goes out.</td>
+            <td><code class="hs-code">target_go_live_date</code> and <code class="hs-code">technical_environment_ready</code> are required; completion updates Contact/Company status, sends the summary and schedules the 30-day check-in.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Data model -->
+  <section id="data-model" class="project-section reveal">
+    <div class="text-column">
+      <h3>Data model &amp; custom properties</h3>
+      <p>Four ticket properties carry the whole pipeline. Each exists because a downstream step needs it, and the required-field rules on the stages are what stop that data going missing again.</p>
+    </div>
+
+    <div class="hs-table-wrap">
+      <table class="hs-table hs-table--props">
+        <caption class="hs-table__caption">Custom ticket properties</caption>
+        <thead>
+          <tr>
+            <th scope="col">Property</th>
+            <th scope="col">API name</th>
+            <th scope="col">Type</th>
+            <th scope="col">What it enforces</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Onboarding Tier</th>
+            <td><code class="hs-code">onboarding_tier</code></td>
+            <td>Dropdown &mdash; Standard, Enterprise</td>
+            <td>Drives SLA routing and task priority in the triage workflow.</td>
+          </tr>
+          <tr>
+            <th scope="row">Technical Environment Ready</th>
+            <td><code class="hs-code">technical_environment_ready</code></td>
+            <td>Single checkbox</td>
+            <td>Must be checked before a ticket is allowed to close.</td>
+          </tr>
+          <tr>
+            <th scope="row">Target Go-Live Date</th>
+            <td><code class="hs-code">target_go_live_date</code></td>
+            <td>Date picker</td>
+            <td>Required before closing; anchors the 30-day check-in task.</td>
+          </tr>
+          <tr>
+            <th scope="row">Blocker / Escalation Reason</th>
+            <td><code class="hs-code">blocker_escalation_reason</code></td>
+            <td>Multi-line text</td>
+            <td>Conditionally required when the ticket moves to <em>Waiting on Client / Blocked</em>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cs-draft-note"><strong>Pending:</strong> a screenshot of the property settings, including the conditional required-field rule on the Blocked stage.</p>
+  </section>
+
+  <!-- Automation -->
+  <section id="automation" class="project-section reveal">
+    <div class="text-column">
+      <h3>Automation logic</h3>
+      <p>Three ticket-based workflows cover the pipeline: entry, stall and exit. Each branches on values the ticket already carries, so nobody has to remember which queue a client belongs in.</p>
+    </div>
+
+    <div class="hs-workflows">
+      <article class="hs-workflow">
+        <p class="hs-workflow__tag">Workflow 01</p>
+        <h4 class="hs-workflow__title">Triage &amp; SLA kickoff</h4>
+        <p class="hs-workflow__copy">Fires when a ticket is created, branches on the onboarding tier and assigns the owner, priority and kickoff task in one pass.</p>
+        <ul class="hs-workflow__list">
+          <li><strong>Enterprise:</strong> senior specialist rotation, High priority, 4-hour kickoff task.</li>
+          <li><strong>Standard:</strong> general queue, Medium priority, automated scheduling email.</li>
+        </ul>
+      </article>
+
+      <article class="hs-workflow">
+        <p class="hs-workflow__tag">Workflow 02</p>
+        <h4 class="hs-workflow__title">Stale blocker escalation</h4>
+        <p class="hs-workflow__copy">Runs against tickets that sit in <em>Waiting on Client / Blocked</em> for more than three days, so a parked ticket cannot quietly disappear.</p>
+        <ul class="hs-workflow__list">
+          <li>Emails the external contact a nudge tied to the recorded blocker reason.</li>
+          <li>Alerts the internal ticket owner with the days-in-stage count.</li>
+        </ul>
+      </article>
+
+      <article class="hs-workflow">
+        <p class="hs-workflow__tag">Workflow 03</p>
+        <h4 class="hs-workflow__title">Completion &amp; handover</h4>
+        <p class="hs-workflow__copy">Fires on the move to <em>Completed / Live</em> and does the closing work the team would otherwise do by hand.</p>
+        <ul class="hs-workflow__list">
+          <li>Sets the associated Contact and Company <code class="hs-code">Customer Status</code> to <em>Active / Onboarded</em>.</li>
+          <li>Sends the completion summary and schedules the 30-day check-in task.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h4 class="hs-subhead">Guardrails &amp; QA</h4>
+    <ul class="hs-list">
+      <li><strong>No re-enrollment loops:</strong> re-enrollment is switched off and enrollment conditions are scoped to the specific stage change, so editing a ticket's stage twice cannot re-run the workflow.</li>
+      <li><strong>Reopen handling:</strong> a ticket reopened from <em>Completed / Live</em> re-enters at <em>Waiting on Client / Blocked</em> without re-triggering the completion automation or overwriting the recorded go-live date.</li>
+      <li><strong>Execution-log checks:</strong> every branch was run against dummy records and the enrollment and execution history reviewed property by property before a workflow was called finished.</li>
+    </ul>
+    <p class="cs-draft-note"><strong>Pending:</strong> execution-history screenshots, one per workflow branch.</p>
+  </section>
+
+  <!-- QA -->
+  <section id="qa" class="project-section reveal">
+    <div class="text-column">
+      <h3>Guardrail verification</h3>
+      <p>A workflow that looks correct on the canvas can still misbehave in the execution log. Testing meant creating throwaway tickets, moving them through each branch, and reading the log to confirm the right action fired once, for the right record, at the right time.</p>
+      <p>Two failure modes got specific attention: a workflow re-enrolling itself when someone edited a stage twice, and the completion automation firing again when a closed ticket was reopened. The first was fixed by tightening enrollment conditions and disabling re-enrollment; the second by scoping the completion action to the stage change that actually means live.</p>
+      <p class="cs-draft-note"><strong>Pending:</strong> a QA log table (test record, branch, expected vs. observed action) once the sandbox pass is complete.</p>
+    </div>
+  </section>
+
+  <!-- Handover -->
+  <section id="handover" class="project-section reveal">
+    <div class="text-column">
+      <h3>Documentation &amp; handover</h3>
+      <p>The pipeline is only useful if someone else can operate it. The runbook covers the stage rules and why each one exists, the property dictionary with API names and types, the workflow map with branch conditions, the escalation matrix for blocked tickets, the reopen procedure, and which settings differ between the sandbox and production.</p>
+      <div class="hs-resource hs-resource--pending">
+        <span class="hs-resource__icon"><ion-icon name="logo-github" aria-hidden="true"></ion-icon></span>
+        <span class="hs-resource__body">
+          <span class="hs-resource__title">GitHub runbook &amp; data dictionary</span>
+          <span class="hs-resource__copy">Repository not published yet. This card becomes the link to the runbook, data dictionary and workflow diagrams.</span>
+        </span>
+        <span class="hs-resource__state">Link pending</span>
+      </div>
+      <p class="cs-draft-note"><strong>Drop-in:</strong> swap the card above for <code class="hs-code">&lt;a class="hs-resource" href="https://github.com/ConnorEMcclanahan/&hellip;"&gt;</code> once the repository is public.</p>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section id="impact" class="project-section reveal">
+    <div class="text-column">
+      <h3>What this demonstrates</h3>
+      <p>The build is deliberately small and deliberately strict: a narrow slice of HubSpot, configured so the system asks for the right information at the right moment and refuses to let a ticket close without it.</p>
+      <ul class="hs-list">
+        <li>Turning a fuzzy operational complaint (&ldquo;things get missed&rdquo;) into stages, properties and rules that can be tested and handed over.</li>
+        <li>Designing automation defensively &mdash; assuming someone will edit the record, reopen the ticket, or leave it parked for a week.</li>
+        <li>Writing the documentation that makes an implementation transferable instead of person-dependent.</li>
+      </ul>
+      <p class="cs-draft-note"><strong>Pending:</strong> outcome notes from the full sandbox pass, including any rules that had to change after testing.</p>
+    </div>
+  </section>
+
+  <!-- Media -->
+  <section id="media" class="project-section reveal">
+    <div class="text-column">
+      <h3>Media &amp; walkthrough</h3>
+      <p>The placeholders below are sized and framed to match the media blocks on the other case studies. Each one names exactly what belongs in it.</p>
+    </div>
+
+    <div class="hs-media-grid">
+      <figure class="hs-media">
+        <span class="hs-placeholder">
+          <span class="hs-placeholder__icon"><ion-icon name="images-outline" aria-hidden="true"></ion-icon></span>
+          <span class="hs-placeholder__label">Pipeline board &amp; conditional stage rules</span>
+          <span class="hs-placeholder__hint">images-optimized/hubspot/pipeline-board.webp &middot; 1600&times;900</span>
+        </span>
+        <figcaption>Pipeline board with the required-field rule open on the Blocked stage.</figcaption>
+      </figure>
+
+      <figure class="hs-media">
+        <span class="hs-placeholder">
+          <span class="hs-placeholder__icon"><ion-icon name="git-network-outline" aria-hidden="true"></ion-icon></span>
+          <span class="hs-placeholder__label">Workflow branching &amp; execution history</span>
+          <span class="hs-placeholder__hint">images-optimized/hubspot/workflow-history.webp &middot; 1600&times;900</span>
+        </span>
+        <figcaption>Branch conditions next to the execution log for the tier split.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="hs-media hs-media--wide">
+      <span class="hs-placeholder hs-placeholder--video">
+        <span class="hs-placeholder__icon"><ion-icon name="play-circle-outline" aria-hidden="true"></ion-icon></span>
+        <span class="hs-placeholder__label">90-second walkthrough</span>
+        <span class="hs-placeholder__hint">Replace with the embed once recorded &mdash; iframe slot is commented in the markup</span>
+      </span>
+      <!-- Drop-in when the recording exists:
+           <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="HubSpot pipeline walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+      <figcaption>Intake &rarr; triage &rarr; blocked escalation &rarr; completion handover, recorded in the sandbox.</figcaption>
+    </figure>
+  </section>
+
+  <div class="suggestion-row">
+    <!-- Conclusion — rendered by renderFinalColumns() in js/pages/hubspot.js -->
+    <section id="final-container" class="project-section reveal"></section>
+
+    <!-- You might also like -->
+    <section id="suggested-projects" class="project-section reveal">
+      <div class="suggested-projects-inner">
+        <p class="suggested-projects-eyebrow">You might also like</p>
+        <a href="diplora.html" class="suggested-project-card">
+          <img class="suggested-project-image" src="../images-optimized/mockups/diplora/home-tilt.webp" alt="Diplora ECG app home screen" loading="lazy" decoding="async" />
+          <span class="suggested-project-number">01</span>
+          <span class="suggested-project-title">Diplora ECG Companion</span>
+          <span class="suggested-project-blurb">Bluetooth, accessibility and elderly-user testing.</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer id="contact" class="footer-section reveal">
+    <div class="footer-cta">
+      <p class="footer-cta__eyebrow">Like what you see?</p>
+      <h2>Let's Connect!</h2>
+      <div class="footer-cta__actions">
+        <a class="footer-cta__primary" href="mailto:connor.e.mcclanahan@gmail.com">
+          <ion-icon name="mail" aria-hidden="true"></ion-icon>
+          Email me
+        </a>
+        <a class="footer-cta__secondary" href="https://www.linkedin.com/in/connor-mcclanahan-440a181a1/" target="_blank" rel="noopener noreferrer">
+          <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
+          LinkedIn
+        </a>
+        <a class="footer-cta__github" href="https://github.com/ConnorEMcclanahan" target="_blank" rel="noopener noreferrer">
+          <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
+          GitHub
+        </a>
+        <a class="footer-cta__secondary" href="../pdfs/resume.pdf" target="_blank" rel="noopener noreferrer">
+          <ion-icon name="document" aria-hidden="true"></ion-icon>
+          Resume
+        </a>
+      </div>
+      <a class="footer-cta__email" href="mailto:connor.e.mcclanahan@gmail.com">
+        <ion-icon name="mail" aria-hidden="true"></ion-icon>
+        <span>connor.e.mcclanahan@gmail.com</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../components/project-page/utils.js" defer></script>
+  <script src="../components/project-page/intro-summary.js" defer></script>
+  <script src="../components/project-page/final-columns.js" defer></script>
+  <script src="../components/project-page/case-study-nav.js" defer></script>
+  <script src="../js/pages/hubspot.js" defer></script>
+  <script src="../components/navbar/navbar.js" defer></script>
+  <script src="../components/loading-screen/loading-screen.js" defer></script>
+  <script src="../components/custom-cursor/custom-cursor.js" defer></script>
+  <script src="../components/scroll-cue/scroll-cue.js" defer></script>
+  <script src="../js/script.js" defer></script>
+
+  <!-- Custom cursor (dot + trailing ring + halo). -->
+  <div class="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor__ring"></span>
+    <span class="custom-cursor__dot"></span>
+  </div>
+
+  <!-- Ambient halo layer. -->
+  <div class="pointer-glow" aria-hidden="true">
+    <span class="pointer-glow__halo"></span>
+  </div>
+</body>
+</html>

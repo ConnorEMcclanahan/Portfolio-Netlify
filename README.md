@@ -15,6 +15,9 @@ The site is assembled from small self-contained components (each ships its own C
 - Philips — AI-powered museum feedback wall (AI for Society minor): `pages/phillipswall.html`
 - Fontys FitPhone — community wellness app: `pages/fitphone.html`
 - Motivate — factory-floor PWA: `pages/motivate.html`
+- HubSpot — SaaS onboarding & support ticketing pipeline (draft scaffold): `pages/hubspot.html`
+
+The homepage groups the projects into **Systems & Implementation** (`#systems`) and **Product & Frontend** (`#product`) so implementation work is reachable straight from the hero and the navbar. The HubSpot entry is a draft scaffold: the page carries the full case-study structure with pending-media placeholders and is marked `noindex` until the sandbox build, runbook and walkthrough are finished.
 
 Legacy URLs (e.g. `/about`, `/thankyou`, `/drawphone`) are 301-redirected to the homepage through Netlify's `_redirects` file.
 

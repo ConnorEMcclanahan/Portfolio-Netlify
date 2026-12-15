@@ -12,7 +12,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "components/project-page/project-components.css"
-PAGES = ("diplora", "fitphone", "motivate", "phillipswall")
+PAGES = ("diplora", "fitphone", "motivate", "phillipswall", "hubspot")
 IMPORT = re.compile(r'@import\s+url\("\./([^"\n]+\.css)"\);')
 
 
@@ -69,7 +69,7 @@ def validate(baseline=None):
         parser.feed(path.read_text(encoding="utf-8"))
         matches = [href for href in parser.hrefs if (path.parent / href).resolve() == ENTRY]
         assert len(matches) == 1, f"Missing/duplicate entry stylesheet in {page}"
-    results.append("PASS: all four case-study pages retain their entry stylesheet")
+    results.append(f"PASS: all {len(PAGES)} case-study pages retain their entry stylesheet")
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
     thread = Thread(target=server.serve_forever, daemon=True)

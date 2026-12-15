@@ -149,3 +149,62 @@
     font-size: 2.5em !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Positioning blocks (hero role line, supporting sentence, CTAs) and the
+   grouped showcase. Appended as its own block so the file's original cascade
+   order above stays untouched.
+--------------------------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  .hero-role {
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* The pipe would otherwise land at the start of the second line once the
+     role line wraps on a phone. */
+  .hero-role__sep {
+    display: none;
+  }
+
+  .hero-sub {
+    margin-bottom: 1.6rem;
+    font-size: 0.98rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .hero-cta {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .project-group {
+    padding-top: 2.25rem;
+  }
+
+  .project-group__note {
+    font-size: 0.95rem;
+  }
+
+  .project-showcase__labels {
+    gap: 0.4rem;
+  }
+
+  .project-showcase__category {
+    padding: 3px 9px;
+    font-size: 0.64rem;
+  }
+
+  /* Six stage columns do not fit a phone width, so the board wraps to two rows
+     of three instead of shrinking the labels past legibility. */
+  .hubspot-board__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+}

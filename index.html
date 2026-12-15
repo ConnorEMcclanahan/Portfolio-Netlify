@@ -4,7 +4,8 @@
     <script>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="utf-8">
-    <title>Connor McClanahan | Designer, Front-end Developer, App Developer</title>
+    <title>Connor McClanahan | Technical Implementation &amp; Support Specialist</title>
+    <meta name="description" content="Technical implementation, application support and 1st/2nd line IT support specialist — BSc ICT Media &amp; Design (Fontys). CRM/SaaS implementation, workflow systems, with UI/UX and frontend engineering as supporting strengths." />
     <link rel="icon" type="image/png" href="images/favicon.png"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -47,6 +48,7 @@
         </button>
         <ul class="navbar-menu">
           <li><a href="#about">About</a></li>
+          <li><a href="#systems">Systems</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="pdfs/resume.pdf">Resume</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -56,7 +58,13 @@
     <section id="top">
       <div class="hero hero-shell">
         <div class="hero__content">
-          <h1 class="hero-title"><span class="hero-title-line1">I'm Connor <span class="hero-dash">—</span></span> bridging the gap between <em>design <span class="hero-amp">&amp;</span> development</em>.</h1>
+          <p class="hero-role">Technical Implementation &amp; Support Specialist <span class="hero-role__sep" aria-hidden="true">|</span> Systems &amp; Product Builder</p>
+          <h1 class="hero-title"><span class="hero-title-line1">I'm Connor <span class="hero-dash">—</span></span> turning messy workflows into <em>reliable systems</em>.</h1>
+          <p class="hero-sub">BSc ICT Media &amp; Design graduate (Fontys) focused on CRM/SaaS implementation, technical support, and building structured, user-centered workflows.</p>
+          <div class="hero-actions">
+            <a class="hero-cta hero-cta--primary" href="#systems">Systems &amp; implementation work</a>
+            <a class="hero-cta" href="#about">About me</a>
+          </div>
         </div>
       </div>
     </section>
@@ -66,7 +74,90 @@
       <section id="previous-work">
         <span id="projects" aria-hidden="true"></span>
 
-        <div class="project-showcase">
+        <div class="project-showcase" id="systems">
+          <div class="project-group">
+            <p class="project-group__eyebrow"><ion-icon name="git-branch-outline" aria-hidden="true"></ion-icon>Systems &amp; Implementation</p>
+            <h2 class="project-group__title">Technical implementation, workflow systems &amp; support</h2>
+            <p class="project-group__note">CRM and ticketing pipelines, data models, automation and the documentation that keeps them running. The HubSpot build below is an active sandbox project, so its case study is a template for now.</p>
+          </div>
+
+          <!-- HubSpot: featured systems build. No screenshot asset exists yet, so
+               the media column renders the pipeline board in CSS (same approach as
+               the Philips wall) and keeps an image slot commented in place. -->
+          <article class="project-showcase__row project-showcase__row--featured reveal">
+            <div class="project-showcase__text">
+              <span class="project-showcase__index">Featured</span>
+              <h3 class="project-showcase__title">
+                <a href="pages/hubspot.html">HubSpot <span class="project-showcase__dash" aria-hidden="true">—</span> Onboarding &amp; Support Pipeline</a>
+              </h3>
+              <span class="project-showcase__date project-showcase__date--badged">In build — HubSpot developer sandbox</span>
+              <div class="project-showcase__labels">
+                <span class="project-showcase__badge project-showcase__badge--draft">In progress</span>
+                <span class="project-showcase__category project-showcase__category--systems">Systems &amp; Implementation</span>
+              </div>
+              <p class="project-showcase__desc">An end-to-end HubSpot ticketing pipeline for client onboarding and support intake — conditional stage validation, tier-based triage and SLA routing, stale-ticket escalation, and cross-object lifecycle updates, backed by an operational runbook. The case study is a working template: screenshots, the recorded walkthrough and the runbook link land as the sandbox build is finished.</p>
+              <div class="project-showcase__meta">
+                <div class="project-showcase__tags">
+                  <span class="tag">HubSpot CRM</span>
+                  <span class="tag">Ticket Pipelines</span>
+                  <span class="tag">Workflow Automation</span>
+                  <span class="tag">SLA Routing</span>
+                  <span class="tag">Data Hygiene</span>
+                </div>
+              </div>
+              <a class="project-showcase__link" href="pages/hubspot.html">View draft case study <span class="project-showcase__arrow" aria-hidden="true">⟶</span></a>
+            </div>
+            <div class="project-showcase__media project-showcase__media--board">
+              <a class="project-showcase__media-link" href="pages/hubspot.html" aria-label="HubSpot onboarding and support ticketing pipeline, draft case study">
+                <!-- Swap in the real capture when it exists: replace .hubspot-board with an img
+                     pointing at images-optimized/hubspot/pipeline-board.webp (1600x1000, lazy + async). -->
+                <span class="hubspot-board" aria-hidden="true">
+                  <span class="hubspot-board__top">
+                    <span class="hubspot-board__title">Onboarding pipeline</span>
+                    <span class="hubspot-board__pill">6 stages</span>
+                  </span>
+                  <span class="hubspot-board__cols">
+                    <span class="hubspot-board__col">
+                      <span class="hubspot-board__label">New<br>intake</span>
+                      <span class="hubspot-board__card hubspot-board__card--enterprise"></span>
+                      <span class="hubspot-board__card"></span>
+                    </span>
+                    <span class="hubspot-board__col">
+                      <span class="hubspot-board__label">Discovery<br>kickoff</span>
+                      <span class="hubspot-board__card hubspot-board__card--enterprise"></span>
+                    </span>
+                    <span class="hubspot-board__col">
+                      <span class="hubspot-board__label">Config<br>migration</span>
+                      <span class="hubspot-board__card"></span>
+                    </span>
+                    <span class="hubspot-board__col hubspot-board__col--flag">
+                      <span class="hubspot-board__label">Blocked</span>
+                      <span class="hubspot-board__card hubspot-board__card--blocked"></span>
+                    </span>
+                    <span class="hubspot-board__col">
+                      <span class="hubspot-board__label">UAT</span>
+                      <span class="hubspot-board__card"></span>
+                    </span>
+                    <span class="hubspot-board__col">
+                      <span class="hubspot-board__label">Live</span>
+                      <span class="hubspot-board__card hubspot-board__card--done"></span>
+                    </span>
+                  </span>
+                  <span class="hubspot-board__foot">
+                    <span>SLA routing</span><span>Stale escalation</span><span>Cross-object sync</span>
+                  </span>
+                </span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="project-showcase" id="product">
+          <div class="project-group">
+            <p class="project-group__eyebrow"><ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon>Product &amp; Frontend</p>
+            <h2 class="project-group__title">Design, research &amp; frontend engineering</h2>
+            <p class="project-group__note">Where the toolkit comes from: research-led product design, accessible interfaces, and production frontend code shipped into real environments.</p>
+          </div>
           <!-- Diplora: text left, tilted mockup deck right -->
           <article class="project-showcase__row reveal">
             <div class="project-showcase__text">
@@ -75,8 +166,11 @@
                 <a href="pages/diplora.html">Diplora <span class="project-showcase__dash" aria-hidden="true">—</span> ECG Companion App</a>
               </h3>
               <span class="project-showcase__date project-showcase__date--badged">Sep 2025 – Jan 2026</span>
-              <span class="project-showcase__badge">Internship</span>
-              <p class="project-showcase__desc">Designing the Flutter companion app for a wearable ECG sensor — from accessible Bluetooth pairing and persistent battery and connection status to a focused symptom logbook — turning daily heart monitoring into something patients aged 75 and over can do confidently, while keeping clinical interpretation with healthcare professionals.</p>
+              <div class="project-showcase__labels">
+                <span class="project-showcase__badge">Internship</span>
+                <span class="project-showcase__category">Product &amp; Frontend</span>
+              </div>
+              <p class="project-showcase__desc">Designing the Flutter companion app for a wearable ECG sensor — from accessible Bluetooth pairing and persistent battery and connection status to a focused symptom logbook — turning daily heart monitoring into something patients aged 75 and over can do confidently, while keeping clinical interpretation with healthcare professionals. Technically that meant chasing Bluetooth pairing and connection-state edge cases until they behaved predictably, then walking every non-technical test participant through the flow.</p>
               <div class="project-showcase__meta">
                 <div class="project-showcase__tags">
                   <span class="tag">UI/UX</span>
@@ -126,8 +220,11 @@
                 <a href="pages/motivate.html">Motivate <span class="project-showcase__dash" aria-hidden="true">—</span> Instruction Builder</a>
               </h3>
               <span class="project-showcase__date project-showcase__date--badged">Feb 2024 – Jun 2024</span>
-              <span class="project-showcase__badge">Internship</span>
-              <p class="project-showcase__desc">Designing and building an instruction authoring tool inside Motivate's Platform Management Tool — from writing and approving rich multimedia work instructions to version control and multi-device viewing — replacing scattered files and disconnected external tools with one workflow that factory and assembly teams can rely on at the workstation.</p>
+              <div class="project-showcase__labels">
+                <span class="project-showcase__badge">Internship</span>
+                <span class="project-showcase__category">Product &amp; Frontend</span>
+              </div>
+              <p class="project-showcase__desc">Designing and building an instruction authoring tool inside Motivate's Platform Management Tool — from writing and approving rich multimedia work instructions to version control and multi-device viewing — replacing scattered files and disconnected external tools with one workflow that factory and assembly teams can rely on at the workstation. That included supporting operators who had never used a tablet-based tool and tuning the PWA for gloves, glare and shared devices.</p>
               <div class="project-showcase__meta">
                 <div class="project-showcase__tags">
                   <span class="tag">UI/UX</span>
@@ -148,8 +245,11 @@
                 <a href="pages/phillipswall.html">Philips <span class="project-showcase__dash" aria-hidden="true">—</span> AI-Powered Museum Feedback</a>
               </h3>
               <span class="project-showcase__date project-showcase__date--badged">Spring 2025</span>
-              <span class="project-showcase__badge">AI For Society Minor</span>
-              <p class="project-showcase__desc">Designing and building an AI-powered feedback wall for the Philips Museum — from OpenAI Vision transcription of handwritten visitor notes to a spatial data visualisation of the wider public debate — turning a static sticky-note wall into a living conversation, with GDPR-safe data handling and automated analytics in place of manual sorting. Built as my AI for Society minor project.</p>
+              <div class="project-showcase__labels">
+                <span class="project-showcase__badge">AI For Society Minor</span>
+                <span class="project-showcase__category">Product &amp; Frontend</span>
+              </div>
+              <p class="project-showcase__desc">Designing and building an AI-powered feedback wall for the Philips Museum — from OpenAI Vision transcription of handwritten visitor notes to a spatial data visualisation of the wider public debate — turning a static sticky-note wall into a living conversation, with GDPR-safe data handling and automated analytics in place of manual sorting. I owned the frontend integration: wiring API responses into the visualisation and debugging data-shape mismatches with the backend. Built as my AI for Society minor project.</p>
               <div class="project-showcase__meta">
                 <div class="project-showcase__tags">
                   <span class="tag">AI</span>
@@ -202,8 +302,11 @@
               <h3 class="project-showcase__title">
                 <a href="pages/fitphone.html">Fontys <span class="project-showcase__dash" aria-hidden="true">—</span> FitPhone App</a>
               </h3>
-              <span class="project-showcase__date">Sep 2023 – Oct 2023</span>
-              <p class="project-showcase__desc">Designing and engineering a cross-platform wellness app for young adults aged 18 to 30 — from goal setting and focus metrics to behavioural education and peer accountability groups — replacing screen-time dashboards that show people their habits without ever giving them a reason, or a way, to change them.</p>
+              <span class="project-showcase__date project-showcase__date--badged">Sep 2023 – Oct 2023</span>
+              <div class="project-showcase__labels">
+                <span class="project-showcase__category">Product &amp; Frontend</span>
+              </div>
+              <p class="project-showcase__desc">Designing and engineering a cross-platform wellness app for young adults aged 18 to 30 — from goal setting and focus metrics to behavioural education and peer accountability groups — replacing screen-time dashboards that show people their habits without ever giving them a reason, or a way, to change them. Built and shipped cross-platform, with the testing and release discipline that keeps a small build stable.</p>
               <div class="project-showcase__meta">
                 <div class="project-showcase__tags">
                   <span class="tag">Cross-Platform</span>
@@ -295,8 +398,9 @@
           <div class="about-copy">
             <h1 class="title about-title">About Me</h1>
             <p>I'm a California native and Dutch-trained designer and developer, recently earning my BSc in ICT Media &amp; Design from Fontys University in Eindhoven (2021–2026). Moving across the world taught me how to adapt quickly and design with deep empathy for diverse audiences.</p>
-            <p>I don't just hand off Figma mockups and walk away. My sweet spot is bridging the gap between research and production-ready code. Whether I'm building an accessible Bluetooth ECG app for elderly patients at Diplora that passed rigorous user validation, enforcing strict WCAG accessibility standards from day one, or deploying rugged PWAs directly onto factory floors for Motivate.nl, I focus on software built to survive the messy real world.</p>
-            <p>That pragmatic approach to stripping away hype and building genuinely useful, accessible interfaces stems from my minor in AI for Society, and it drives everything I build.</p>
+            <p>I don't just hand off Figma mockups and walk away. My focus is translating messy operational requirements into structured systems — CRM and ticketing pipelines, data models, and workflows that still hold up once real users and real edge cases hit them. At Diplora I designed and built the Flutter companion app for a wearable ECG sensor, including the Bluetooth pairing, connection-state and battery feedback that elderly patients depend on, and I stayed involved through user validation to fix what testing exposed. At Motivate.nl I worked inside an existing Vue platform to ship a PWA that had to stay dependable on factory tablets, in bad light and with gloves on.</p>
+            <p>That work built the habits that carry into implementation and support roles: troubleshooting end to end across a frontend interface, a REST API, a webhook or a Bluetooth characteristic until the actual cause is found; writing the documentation and runbooks that let someone else pick a system up; and guiding non-technical users through a problem without making them feel stupid. My minor in AI for Society sharpened the same instinct — strip the hype, keep only what is genuinely useful and accessible.</p>
+            <p>I'm now aiming at technical implementation, application support and first/second-line IT support roles, where structured systems and patient troubleshooting matter more than pixel polish — and where the UI/UX and frontend engineering background is the toolkit I bring to that work.</p>
             <p>When I'm away from the screen, you'll usually find me gaming — Counter-Strike and Old School RuneScape are the two I keep coming back to. Music and movies are always in the rotation too, from techno and drum &amp; bass to hip-hop and metal, and I love food and cooking.</p>
             <div class="about-links">
               <a href="https://github.com/ConnorEMcclanahan?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub <ion-icon name="arrow-up-right-outline" aria-hidden="true"></ion-icon></a>
