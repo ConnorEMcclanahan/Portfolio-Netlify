@@ -17,7 +17,7 @@ The site is assembled from small self-contained components (each ships its own C
 - Motivate — factory-floor PWA: `pages/motivate.html`
 - HubSpot — SaaS onboarding & support ticketing pipeline (draft scaffold): `pages/hubspot.html`
 
-The HubSpot systems build leads the homepage showcase (media left, copy right, alternating with the rows below) and is reachable from the hero and the navbar through `#systems`. Every card carries the same small category label — **Systems & Implementation** or **Product & Frontend**. The HubSpot entry is a draft scaffold: the page carries the full case-study structure with pending-media placeholders and is marked `noindex` until the sandbox build, runbook and walkthrough are finished.
+The homepage keeps one showcase and splits it with two quiet group labels — **Systems & Implementation** (the HubSpot build, media left / copy right) and **Design & Programming** (Diplora, Motivate, Philips, FitPhone). The HubSpot entry is a draft scaffold: the page carries the full case-study structure with pending-media placeholders and is marked `noindex` until the sandbox build, runbook and walkthrough are finished.
 
 Legacy URLs (e.g. `/about`, `/thankyou`, `/drawphone`) are 301-redirected to the homepage through Netlify's `_redirects` file.
 

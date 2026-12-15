@@ -162,12 +162,6 @@
     letter-spacing: 0.1em;
   }
 
-  /* The pipe would otherwise land at the start of the second line once the
-     role line wraps on a phone. */
-  .hero-role__sep {
-    display: none;
-  }
-
   .hero-sub {
     margin-bottom: 1.6rem;
     font-size: 0.98rem;
@@ -184,14 +178,9 @@
     font-size: 0.9rem;
   }
 
-  .project-showcase__labels {
-    gap: 0.4rem;
-  }
-
-  /* Matches the mobile .tag chips in the block above. */
-  .project-showcase__category {
-    padding: 4px 8px;
-    font-size: 0.72rem;
+  .project-showcase__group-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
   }
 
   /* Six stage columns do not fit a phone width, so the board wraps to two rows

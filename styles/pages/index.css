@@ -959,11 +959,6 @@ section {
   color: var(--color-accent);
 }
 
-.hero-role__sep {
-  color: rgba(255, 255, 255, 0.35);
-  font-weight: 400;
-}
-
 .hero-sub {
   display: block;
   max-width: 56ch;
@@ -1013,33 +1008,30 @@ section {
   border-color: var(--color-accent-strong);
 }
 
-/* Context badge + category pill share one row above the summary. */
-.project-showcase__labels {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1.25rem;
-}
-
-.project-showcase__labels .project-showcase__badge {
+/* Quiet group label inside the showcase. It reuses the footer eyebrow recipe
+   (#contact .footer-cta__eyebrow): 0.75rem, 700, wide tracking, uppercase,
+   muted white — so the split reads as part of the existing type system rather
+   than a new heading block. */
+.project-showcase__group-label {
+  display: block;
   margin: 0;
-}
-
-/* Category label — the same chip treatment as the .tag pills further down the
-   card, so it reads as part of the existing system rather than a new component. */
-.project-showcase__category {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.1);
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+  color: rgba(255, 255, 255, 0.62);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
-  white-space: nowrap;
-  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
+/* The row above already ends with its own bottom rhythm, so the label needs no
+   extra top margin: the label sits closer to the row it introduces, which is
+   what makes the grouping read. */
 
+/* A labelled row does not need its full top rhythm a second time. */
+.project-showcase__group-label + .project-showcase__row {
+  padding-top: clamp(1.25rem, 3vh, 2rem);
+}
 
 /* ---------------------------------------------------------------------------
    HubSpot pipeline board
