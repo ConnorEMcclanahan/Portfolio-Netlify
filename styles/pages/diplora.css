@@ -862,16 +862,17 @@
       border: 0;
     }
 
+    /* The source images are small and wildly different shapes (595x596, 548x190,
+       285x625, 233x504, 238x550). A fixed-height frame with object-fit: contain
+       keeps them all the same visual weight, shows each one whole, and never
+       scales one up beyond its own pixels. */
     body.project-page-standard #design-iterations .iteration-image img {
       display: block;
       width: 100%;
+      height: 340px;
+      object-fit: contain;
       border-radius: 8px;
       box-shadow: none;
-    }
-
-    body.project-page-standard #design-iterations .iteration-card:nth-last-child(-n + 3) .iteration-image img {
-      width: 78% !important;
-      margin: 0 auto;
     }
 
     body.project-page-standard #design-iterations .iteration-text {
