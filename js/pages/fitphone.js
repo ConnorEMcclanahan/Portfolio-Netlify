@@ -4,7 +4,7 @@ const introSummaryData = {
   lead: 'A cross-platform app that helps young adults build healthier smartphone habits through self-awareness and mindful usage.',
   meta: [
     { label: 'Role', value: 'Flutter Developer & UI/UX Designer' },
-    { label: 'Company', value: 'fontys.edu', href: 'https://www.fontys.edu' },
+    { label: 'Company', value: 'fitphone.nl', href: 'https://fitphone.nl/' },
     { label: 'Timeline', value: 'Jun 2024 – Feb 2025 (4-week build)' },
     { label: 'Tools Used', value: 'Flutter, Dart' },
     { label: 'GitHub', value: 'github.com/z3r0-21/fitphone', href: 'https://github.com/z3r0-21/fitphone' }
