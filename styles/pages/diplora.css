@@ -209,29 +209,27 @@
       }
     }
 
-    .requirements-narrative {
-      margin-top: 2rem;
-    }
-
-    .requirement-group {
-      width: 100%;
-      max-width: 1000px;
-      padding: 1.25rem 0;
-      border-top: 1px solid var(--case-line);
-    }
-
-    .requirement-group h4 {
-      margin: 0 0 0.5rem;
-      color: var(--color-accent);
-      font-family: var(--font-display);
-      font-size: 1.25rem !important;
-    }
-
-    .requirement-group p {
-      margin: 0;
+    /* MoSCoW list in the requirements phase: label-led rows on an accent rule. */
+    body.project-page-standard .mvp-list {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
       color: var(--case-muted) !important;
       line-height: 1.75;
     }
+
+    body.project-page-standard .mvp-list li {
+      margin: 0;
+      padding: 0 0 1rem 1rem;
+      border-left: 2px solid rgba(var(--color-accent-rgb), 0.45);
+    }
+
+    body.project-page-standard .mvp-list li:last-child {
+      padding-bottom: 0;
+    }
+
 
     body.project-page-standard .research-part > .text-column {
       width: 100%;

@@ -72,9 +72,8 @@
 
   <!-- Research block. Five sections replace the earlier nine. The empty anchors
        keep the old #research and #research-conclusion deep links working. -->
-  <span id="research" aria-hidden="true"></span>
-
   <section id="research-overview" class="project-section reveal research-part">
+    <span id="research" aria-hidden="true"></span>
     <div class="text-column">
       <h3>Overview &amp; Key Findings</h3>
       <p class="research-intro-copy">
@@ -120,9 +119,8 @@
     <div id="competitor-analysis-matrix"></div>
   </section>
 
-  <span id="research-conclusion" aria-hidden="true"></span>
-
   <section id="research-takeaways" class="project-section reveal research-part">
+    <span id="research-conclusion" aria-hidden="true"></span>
     <div class="text-column">
       <h3>Takeaways &amp; Next Steps</h3>
       <p class="research-intro-copy">
@@ -149,13 +147,8 @@
   <!-- Requirements section -->
   <section id="requirements" class="project-section reveal">
     <div class="text-column">
-      <h3>User Requirements & Features</h3>
-      <p style="color: white; margin-top: 1rem;">
-        Using the <strong>MOSCOW method</strong>, I prioritized features based on accessibility and clinical validation requirements. <strong>Must-have features address the core needs identified in research.</strong>
-      </p>
-
-      <h3>User Journey Mapping</h3>
-      <p style="color: white; margin-top: 1rem;">I mapped the experience from <strong>unboxing and account setup through sensor placement, pairing, daily status checks, emergencies, and the end of the monitoring period</strong>. The map highlighted where users were most likely to feel lost or anxious, especially during setup and when checking whether the device was still working.</p>
+      <h3>User Journey &amp; Requirements</h3>
+      <p style="color: white; margin-top: 1rem;">I mapped the end-to-end monitoring flow—from unboxing and setup through sensor placement, BLE pairing, daily status checks, emergencies, and wrap-up—to pinpoint where older adults feel anxious or stuck, especially during initial setup and status checks.</p>
       <div class="user-journey-embed">
         <!-- Figma embed: click-to-load poster (components/project-page/figma-embed.js). -->
         <div
@@ -169,27 +162,28 @@
           data-poster-position="center top"
         ></div>
       </div>
-
-      <h3>MoSCoW Prioritization</h3>
-      <p style="color: white; margin-top: 1rem;"><strong>Must-haves were accessible onboarding, device pairing, persistent status feedback, emergency contact access, and a clear device-working confirmation.</strong> Video guidance, symptom logging, history, and haptic or audio feedback were prioritized as should-haves. Multi-language support, advanced filtering, 3D placement guidance, and family notifications were future enhancements. <strong>Diagnostic interpretation, AI recommendations, social features, and gamification were intentionally out of scope.</strong></p>
     </div>
+  </section>
 
-    <div class="requirements-narrative">
-      <div class="requirement-group"><h4>Accessibility Compliance</h4><p>The MVP followed WCAG 2.1 AA principles through large text and controls, high contrast, clear hierarchy, and touch targets that support older adults using the app.</p></div>
-      <div class="requirement-group"><h4>Simple Onboarding</h4><p>The onboarding flow was reduced to <strong>four essential screens with visual guidance</strong> so patients could set up the device without processing unnecessary information.</p></div>
-      <div class="requirement-group"><h4>Device Status and Bluetooth Pairing</h4><p>The interface needed to <strong>confirm that the device was working, show battery and connection status, and guide users through BLE pairing</strong> with clear recovery when something went wrong.</p></div>
-      <div class="requirement-group"><h4>Emergency Contact and Symptom Logging</h4><p>Emergency contact access was kept quick and easy to configure, while symptom logging used simple categories and local storage for low-friction entry during monitoring.</p></div>
+  <section id="moscow-mvp" class="project-section reveal">
+    <div class="text-column">
+      <h3>MoSCoW &amp; Core MVP Flows</h3>
+      <p style="color: white; margin-top: 1rem;">Using MoSCoW prioritization, the MVP focused on high-confidence daily use and safety without cluttering the patient interface:</p>
+      <ul class="mvp-list">
+        <li><strong>Must-haves:</strong> Accessible onboarding (reduced to four visual-first screens), device pairing with clear recovery guidance, persistent status feedback (battery, connection, recording state), emergency contact access, and clear confirmation that the device is working.</li>
+        <li><strong>Should-haves &amp; future scope:</strong> Guided video/step-by-step visuals, symptom logging with local storage, and multi-language or caregiver features later on.</li>
+        <li><strong>Out of scope:</strong> Medical diagnosis, AI recommendations, and social/gamification features—keeping clinical interpretation with care teams.</li>
+      </ul>
     </div>
-
   </section>
 
   <!-- Personas Section -->
   <section id="personas" class="project-section reveal">
+    <span id="requirements-conclusion" aria-hidden="true"></span>
     <div class="text-column">
-      <h3>User Personas</h3>
-      <p style="color: white; margin-top: 1rem;">
-        Two primary user personas informed the design, representing the distinct needs of elderly patients and their healthcare providers.
-      </p>
+      <h3>Personas &amp; Takeaways</h3>
+      <p style="color: white; margin-top: 1rem;">Two user perspectives shaped the requirements: primary users (older adults who want simple yes/no reassurance, large controls, and clear help without technical jargon) and secondary users (clinicians and caregivers who need dependable monitoring context while keeping patient screens calm and focused).</p>
+      <p style="color: white; margin-top: 1rem;">This phase turned user anxiety into testable product requirements—setting up the prototype to guide setup, confirm device health, and handle help cleanly before testing with real users.</p>
     </div>
 
     <div class="persona-list">
@@ -208,13 +202,6 @@
         <h4>Persona 2: Secondary User</h4>
         <p>Healthcare professionals and caregivers who need diagnostic data access while ensuring elderly users have simplified, reassuring experiences.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="requirements-conclusion" class="project-section reveal">
-    <div class="text-column">
-      <h3>Requirements Conclusion</h3>
-      <p style="color: white; margin-top: 1rem;">The requirements phase converted broad concerns such as confusion and anxiety into testable product decisions. It gave the prototype a clear job: help a patient set up the sensor, confirm that it is working, and get help without exposing unnecessary medical complexity. The next phase tested whether those decisions worked when real users interacted with them.</p>
     </div>
   </section>
 
