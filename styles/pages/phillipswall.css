@@ -406,6 +406,9 @@ body.project-page-standard .project-section h4 + p {
   grid-template-columns: 340px 1fr 340px;
   gap: 2rem;
   width: 100%;
+  /* width:100% + horizontal padding used to add 64px to the document width. */
+  box-sizing: border-box;
+  max-width: 100%;
   margin: 8rem auto 4rem;
   padding: 0 2rem;
   align-items: start;
@@ -423,7 +426,9 @@ body.project-page-standard .project-section h4 + p {
 
 .suggestion-row > #suggested-projects {
   grid-column: 3;
-  width: 340px;
+  width: 100%;
+  max-width: 340px;
+  box-sizing: border-box;
   margin: 0 !important;
   padding: 0 !important;
 }
