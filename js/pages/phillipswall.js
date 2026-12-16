@@ -4,6 +4,7 @@ const introSummaryData = {
   lead: 'An AI-powered feedback wall that helps visitors see how people think about the future of AI',
   meta: [
     { label: 'Role', value: 'Frontend Developer & UI/UX Designer' },
+    { label: 'Company', value: 'philips.nl/philips-museum', href: 'https://www.philips.nl/en-NL/philips-museum' },
     { label: 'Context', value: 'AI For Society Minor' },
     { label: 'Timeline', value: '20 weeks (Spring 2025)' },
     { label: 'Tools', value: 'React, JavaScript, Python, SQLite, OpenAI Vision' },

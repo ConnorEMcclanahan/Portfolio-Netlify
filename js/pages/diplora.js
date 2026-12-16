@@ -4,6 +4,7 @@ const introSummaryData = {
   lead: 'An Accessible ECG Sensor Companion',
   meta: [
     { label: 'Role', value: 'Flutter Developer & UI/UX Designer' },
+    { label: 'Company', value: 'diplora.com', href: 'https://diplora.com' },
     { label: 'Timeline', value: 'September 2025 - January 2026' },
     { label: 'Stack', value: 'Flutter, Dart, Bluetooth BLE, Figma' },
     { label: 'Deliverables', value: 'Research, Personas, Prototype, MVP' },

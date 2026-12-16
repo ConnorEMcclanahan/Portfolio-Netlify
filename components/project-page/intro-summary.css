@@ -159,6 +159,22 @@ body.project-page-standard #intro-summary .intro-meta-item strong.intro-meta-lab
   padding-bottom: 0.8rem;
 }
 
+/* Company / GitHub values become links: accent colour with a soft underline so
+   they read as tappable against the muted meta text. */
+.intro-meta-item a.intro-meta-link {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--color-accent-rgb), 0.45);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.intro-meta-item a.intro-meta-link:hover,
+.intro-meta-item a.intro-meta-link:focus-visible {
+  color: var(--color-accent-light);
+  border-bottom-color: currentColor;
+}
+
+
 .intro-summary-right span {
   font-weight: 400;
 }

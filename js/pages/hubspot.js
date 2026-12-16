@@ -9,6 +9,7 @@ const introSummaryData = {
   lead: 'A ticket pipeline that carries a client from intake to live: conditional stage validation, tier-based triage and SLA routing, stale-ticket escalation, and a documented handover.',
   meta: [
     { label: 'Role', value: 'Technical Implementation and Workflow Architecture' },
+    { label: 'Company', value: 'hubspot.com', href: 'https://www.hubspot.com' },
     { label: 'Context', value: 'Self-directed build in a HubSpot developer sandbox (in progress)' },
     { label: 'Timeline', value: 'Current — closed alpha pass under way' },
     { label: 'Tools Used', value: 'HubSpot CRM, Custom Properties, Ticket Pipelines, Automated Workflows, SLA Routing, Technical Documentation' }
