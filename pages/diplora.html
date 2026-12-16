@@ -70,53 +70,64 @@
 
   <section id="intro-summary" class="reveal"></section>
 
-  <!-- Research and Analysis section -->
-  <section id="research" class="project-section reveal">
+  <!-- Research block. Five sections replace the earlier nine. The empty anchors
+       keep the old #research and #research-conclusion deep links working. -->
+  <span id="research" aria-hidden="true"></span>
+
+  <section id="research-overview" class="project-section reveal research-part">
     <div class="text-column">
-      <h3>Research Approach</h3>
+      <h3>Overview &amp; Key Findings</h3>
       <p class="research-intro-copy">
-        I used a mixed-methods research approach to understand the gap between Diplora's capable ECG hardware and the experience of using it at home. The research had to answer two connected questions: what do older adults need in order to feel confident using a monitoring device, and what can the patient-facing app communicate without crossing into diagnosis?
+        I ran mixed-methods research to bridge the gap between Diplora's ECG hardware and home use — specifically how to make monitoring clear for older adults without crossing into medical diagnosis.
       </p>
       <p class="research-intro-copy">
-        I combined literature review, competitor analysis, stakeholder interviews, patient interviews, survey analysis, and internal design feedback. Using these methods together helped me compare formal accessibility requirements with real user behavior, then turn both into concrete priorities for onboarding, status feedback, pairing, help, and symptom logging.
+        <strong>Core question:</strong> How can an elderly-accessible ECG interface reduce font, contrast, touch, and cognitive friction while meeting medical-device expectations?
       </p>
 
-      <h4 class="research-findings-title">Key Findings</h4>
       <ul class="research-findings">
-        <li><strong>Patients needed reassurance, not data:</strong> Users cared less about graphs and more about simple answers—is it working, are readings being recorded, and what should I do if something goes wrong?</li>
-        <li><strong>Accessibility barriers were critical:</strong> 54% of survey respondents found health apps too complicated, and 14% of users aged 46+ struggled with small text. This forced WCAG 2.1 AA compliance (18pt minimum text, 4.5:1 contrast, 44x44px touch targets).</li>
-        <li><strong>Visual guidance was preferred:</strong> 66% of users wanted video demonstrations, followed by step-by-step pictures at 56%. This directly changed the onboarding flow from text-heavy to visual-first.</li>
-        <li><strong>Clear status feedback was non-negotiable:</strong> 70% of users wanted clear confirmation that their device was working. This led to the persistent status bar showing battery, connection, and recording state at all times.</li>
+        <li><strong>Reassurance over raw data:</strong> Users cared less about graphs than knowing whether the device was working, recording properly, and what to do if something went wrong.</li>
+        <li><strong>Accessibility limits:</strong> 54% of survey respondents found health apps too complicated, and 14% of users aged 46+ struggled with small text, pointing to WCAG 2.1 AA targets (18pt minimum text, 4.5:1 contrast, 44x44px touch targets).</li>
+        <li><strong>Visual guidance first:</strong> 66% preferred video demonstrations and 56% preferred step-by-step pictures over text-heavy instructions.</li>
+        <li><strong>Constant status visibility:</strong> 70% wanted clear confirmation that the device was working, leading to a persistent status bar showing battery, connection, and recording state.</li>
       </ul>
     </div>
+  </section>
 
-    <div class="research-narrative">
-      <div class="research-overview">
-        <h4>Research Overview</h4>
-        <p>The project focused on an accessible ECG companion app for elderly cardiovascular patients. The app was not intended to interpret ECG results for patients. Its role was to make the monitoring process understandable by showing device status, connection, battery, recording state, and clear next steps when something needed attention.</p>
-        <p><strong>Main research question:</strong> How can an elderly-accessible ECG interface address barriers such as font size, contrast, touch targets, and cognitive load while meeting medical-device requirements?</p>
-      </div>
+  <section id="research-users" class="project-section reveal research-part">
+    <div class="text-column">
+      <h3>User &amp; Clinical Research</h3>
+      <ul class="research-findings">
+        <li><strong>Clinical &amp; company stakeholders (cardiologists, GPs, team):</strong> Clarified that the patient app should confirm connection, recording, and sensor placement while leaving diagnostic reports and interpretation to clinicians, accounting for signal movement and detached leads.</li>
+        <li><strong>Patient interviews (elderly Holter users aged 70+):</strong> Highlighted home anxiety over whether a monitor had stopped working, physical discomfort, and confusion from technical jargon — reinforcing the need for simple reassurance and clear next steps.</li>
+        <li><strong>Survey (50 respondents, ages 18–75+):</strong> Validated the interview themes at scale around app complexity, readability, status confidence, and visual learning preferences.</li>
+      </ul>
+    </div>
+  </section>
 
-      <h4>Literature Review</h4>
-      <p>I reviewed <strong>WCAG 2.1 AA guidance, research into older adult interfaces, and medical-device requirements</strong> before making design decisions. The review focused on the barriers most likely to affect cardiovascular patients at home: presbyopia, reduced contrast sensitivity, slower touch interactions, and varying levels of digital confidence.</p>
-      <p>These findings became practical design rules rather than background theory. They supported larger text, strong contrast, simple language, and touch targets of at least 44 by 44 pixels. The review also clarified the product boundary: the app should communicate device status, battery, and connection, while diagnostic interpretation remains with healthcare professionals.</p>
+  <section id="research-accessibility" class="project-section reveal research-part">
+    <div class="text-column">
+      <h3>Accessibility &amp; Internal Review</h3>
+      <p class="research-intro-copy">
+        Reviewing WCAG 2.1 AA guidelines, older-adult interface research, and existing Figma screens with Diplora stakeholders surfaced small default text, inconsistent styling, unclear status states, and overloaded onboarding.
+      </p>
+      <p class="research-intro-copy">
+        These findings turned into concrete ground rules and MVP priorities: larger readable type, strong contrast, 44x44px tap targets, plain language, visual onboarding, a persistent status bar, clear pairing/help/emergency access, and focused symptom logging while keeping clinical diagnosis with care teams.
+      </p>
+    </div>
+  </section>
 
-      <h4>Stakeholder Interviews</h4>
-      <p>I spoke with <strong>cardiologists, GPs, and company stakeholders</strong> about the clinical and technical requirements behind the interface. We discussed the value of longer monitoring periods, leads detaching, movement affecting signal quality, and the importance of accurate sensor placement.</p>
-      <p>The interviews defined what the patient-facing app should and should not do. It needed to confirm whether the device was connected, recording, and working, while reports and diagnostic interpretation remained with specialists. That boundary shaped the status bar, onboarding language, placement guidance, and alerts.</p>
+  <section id="competitor-analysis" class="project-section">
+    <div id="competitor-analysis-matrix"></div>
+  </section>
 
-      <h4>Patient Interviews</h4>
-      <p>I conducted <strong>in-depth interviews with elderly Holter monitor users aged 70 and above</strong> to understand what monitoring felt like at home. Participants described physical discomfort, anxiety about whether the device had stopped working, and confusion caused by technical information.</p>
-      <p>Their needs were more direct than the existing interface suggested. They were less interested in graphs than in simple answers: is it working, are readings being recorded, and what should I do if something goes wrong? This shifted the design toward reassurance, large text, simple navigation, visual guidance, and clear next steps.</p>
+  <span id="research-conclusion" aria-hidden="true"></span>
 
-      <h4>Survey Analysis</h4>
-      <p>I ran a <strong>quantitative survey with 50 respondents aged 18 to 75 and above</strong> to test whether the interview themes appeared at a broader scale. The survey measured perceived complexity, readability, confidence in device status, and preferred ways of learning how to use a monitoring device.</p>
-      <p>The strongest findings were that 54% found health apps too complicated, 14% of respondents aged 46 and above struggled with small text, and 70% wanted clear confirmation that their device was working. Video demonstrations were preferred by 66% of respondents, followed by step-by-step pictures at 56%. These results turned reassurance, visual guidance, and simplified navigation into evidence-based priorities.</p>
-
-      <h4>Internal Feedback</h4>
-      <p>I reviewed the existing <strong>Figma designs with Diplora stakeholders</strong> before moving into prototyping. This exposed small default text, inconsistent visual language, unclear status communication, and an onboarding flow that asked users to process too much information.</p>
-      <p>I used that feedback to refine the visual direction and simplify the highest-risk flows. It also helped define the MVP around accessible onboarding, a persistent status bar, device pairing, help, emergency contact access, and focused symptom logging.</p>
-
+  <section id="research-takeaways" class="project-section reveal research-part">
+    <div class="text-column">
+      <h3>Takeaways &amp; Next Steps</h3>
+      <p class="research-intro-copy">
+        Patients needed calm reassurance and clear status rather than medical data or complex screens. These takeaways set the criteria for the next stage: a measurable accessibility design system and a focused requirements set turning user anxiety and confusion into concrete product and engineering decisions.
+      </p>
     </div>
   </section>
 
@@ -173,18 +184,6 @@
       <div class="requirement-group"><h4>Emergency Contact and Symptom Logging</h4><p>Emergency contact access was kept quick and easy to configure, while symptom logging used simple categories and local storage for low-friction entry during monitoring.</p></div>
     </div>
 
-  </section>
-
-  <!-- Competitor Analysis section -->
-  <section id="competitor-analysis" class="project-section">
-    <div id="competitor-analysis-matrix"></div>
-  </section>
-
-  <section id="research-conclusion" class="project-section reveal">
-    <div class="text-column">
-      <h3>Research Conclusion</h3>
-      <p><strong style="color: #6E07F3 !important; margin-top: 1rem;">The central takeaway was that patients needed reassurance, not more medical data.</strong> Across the research, the same needs kept appearing: the interface must be readable, users must be able to tell whether the sensor is working, setup must be guided, and diagnostic interpretation must stay out of the patient experience. These findings became the criteria for the next phase: a design system that makes accessibility measurable and a requirements set that turns anxiety and confusion into specific product decisions.</p>
-    </div>
   </section>
 
   <!-- Personas Section -->

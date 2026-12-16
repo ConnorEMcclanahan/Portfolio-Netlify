@@ -44,7 +44,7 @@ const finalSectionData = {
 
 const competitorMatrixData = {
   title: 'Competitor Analysis',
-  copy: 'Evaluated 6 device-connected health apps (AliveCor, myPhonak, Garmin, Omron, Apple Health, FreeStyle) to identify accessibility gaps and opportunities.',
+  copy: 'Evaluated six connected health apps (AliveCor, myPhonak, Garmin Connect, Omron Connect, Apple Health, FreeStyle LibreLink) to spot onboarding, readability, and guidance gaps across devices.',
   columns: ['Competitor', 'Device Type', 'Onboarding', 'What Works', "What Doesn\'t"],
   rows: [
     ['AliveCor', 'EKG device', '3 steps: Connect -> Place fingers -> Record', 'Real-time EKG feedback, clear finger placement', 'Small text, medical jargon, no animations'],

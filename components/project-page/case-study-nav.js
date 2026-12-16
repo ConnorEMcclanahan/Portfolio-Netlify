@@ -98,7 +98,7 @@
       'Design & Testing': ['Low-fidelity Sketches', 'High-fidelity Prototype', 'Final Design', 'Onboarding', 'Home Screen', 'Activities & Education', 'Journal Entry / Weekly Check-in', 'Stats', 'Design & Testing Conclusion'],
       Implementation: ['Core Screens', 'Improvements', 'Implementation Demo', 'Implementation Conclusion']
     } : {
-      Research: ['Research Approach', 'Research Overview', 'Literature Review', 'Stakeholder Interviews', 'Patient Interviews', 'Survey Analysis', 'Internal Feedback', 'Competitor Analysis', 'Research Conclusion'],
+      Research: ['Overview & Key Findings', 'User & Clinical Research', 'Accessibility & Internal Review', 'Competitor Analysis', 'Takeaways & Next Steps'],
       'Design System': ['Brand Identity', 'Accessible Design Standards', 'Scalable Components', 'Design System Takeaway'],
       Requirements: ['User Requirements & Features', 'User Journey Mapping', 'MoSCoW Prioritization', 'User Personas', 'Requirements Conclusion'],
       Prototyping: ['Low-Fidelity Prototypes', 'User Testing on High-Fidelity Prototypes', 'What Worked Well', 'Key Iterations', 'Design Iterations Based on Feedback', 'High-Fidelity Prototypes', 'Final Design', 'Onboarding', 'Device Placement', 'Home Overview', 'Logbook & Alerts', 'Low Battery Feedback', 'Activity Logging', 'Prototyping Conclusion'],
@@ -108,7 +108,7 @@
     const preferredIds = isHubSpot
       ? [['problem', 'solution'], ['system-architecture'], ['data-model'], ['automation'], ['qa', 'handover', 'media'], ['impact']]
       : isDiplora
-      ? [['research', 'competitor-analysis', 'research-conclusion'], ['design-system'], ['requirements', 'personas', 'requirements-conclusion'], ['prototyping', 'design-iterations', 'high-fidelity-prototypes', 'final-design', 'prototyping-conclusion'], ['implementation']]
+      ? [['research-overview', 'research-users', 'research-accessibility', 'competitor-analysis', 'research-takeaways'], ['design-system'], ['requirements', 'personas', 'requirements-conclusion'], ['prototyping', 'design-iterations', 'high-fidelity-prototypes', 'final-design', 'prototyping-conclusion'], ['implementation']]
       : isPhillipsWall
         ? [['research', 'proposal', 'research-conclusion'], ['requirements'], ['prototyping'], ['data-preparation', 'implementation'], ['impact'], ['reflection']]
       : isMotivate
