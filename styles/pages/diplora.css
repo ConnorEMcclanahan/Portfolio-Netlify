@@ -368,12 +368,6 @@
       margin: 0;
     }
 
-    .navbar-menu {
-      padding: 0 !important;
-      width: 100%;
-      flex-wrap: nowrap !important;
-    }
-
     /* Diplora mobile sizing match */
     @media (max-width: 768px) {
 

@@ -214,4 +214,5 @@
 - FitPhone: reframed from prototype to shipped App Store / Google Play build, with the debugging, release and MoSCoW scope calls written up
 - pdfs/resume.pdf replaced with the current UK-based IT support and technology consulting CV
 - The hero title no longer clips its last line on phones; README and validator wording updated to match
+- Diplora's navbar matches the rest of the site again: a page stylesheet set `.navbar-menu { width: 100% }`, which stretched the four links across the bar (menu 861px wide instead of 380px) while every other page kept them right-aligned
 - Project pages no longer scroll sideways: `.suggestion-row` used `width: 100%` plus horizontal padding under content-box sizing, which added 64-96px to the document width on every project page and made the full-width navbar look broken once the page was scrolled horizontally
