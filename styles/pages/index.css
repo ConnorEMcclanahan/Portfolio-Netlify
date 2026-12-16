@@ -828,9 +828,40 @@ section {
   height: 260px;
 }
 
+/* Silhouette outline traced around the person in the photo. It ships hidden:
+   the stroke sits at zero opacity until the photo is hovered or focused, so the
+   portrait blends into the card at rest and the accent line is a hover reward. */
+.portrait-container .portrait-outline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: visible;
+}
+
+.portrait-container .portrait-outline path {
+  stroke: #6E07F3;
+  stroke-width: 2px;
+  stroke-opacity: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-opacity 0.45s ease, stroke-width 0.45s ease, filter 0.45s ease;
+}
+
+.portrait-container:hover .portrait-outline path,
+.portrait-container:focus-within .portrait-outline path {
+  stroke-opacity: 0.95;
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 4px rgba(110, 7, 243, 0.6)) drop-shadow(0 0 10px rgba(110, 7, 243, 0.3));
+}
+
 /* Zoom the portrait in slightly so the figure fills the frame more and the
-   torso sits more central. */
-.portrait-container img {
+   torso sits more central. The outline SVG shares the transform so the
+   silhouette stays locked to the photo. */
+.portrait-container img,
+.portrait-container .portrait-outline {
   transform: scale(1.25);
   transform-origin: 50% 30%;
 }
@@ -979,6 +1010,12 @@ section {
 
 /* A labelled row does not need its full top rhythm a second time. */
 .project-showcase__group-label + .project-showcase__row {
+  padding-top: clamp(1.25rem, 3vh, 2rem);
+}
+
+/* While the HubSpot group is hidden there is no label above the first row, so
+   it keeps the short lead-in instead of opening with a second full row gap. */
+.project-showcase > .project-showcase__row:first-of-type {
   padding-top: clamp(1.25rem, 3vh, 2rem);
 }
 
