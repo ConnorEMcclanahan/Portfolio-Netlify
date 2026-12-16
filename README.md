@@ -17,7 +17,7 @@ The site is assembled from small self-contained components (each ships its own C
 - Motivate — factory-floor PWA: `pages/motivate.html`
 - HubSpot — SaaS onboarding & support ticketing pipeline (draft scaffold): `pages/hubspot.html`
 
-The hero carries a quiet row of capability pills under the CTAs (frontend/app development, implementation, workflows, troubleshooting and support, QA and testing), and the About section keeps a single-line toolkit. The showcase is split with two quiet group labels — **Systems & Implementation** (the HubSpot build, media left / copy right) and **Design, Programming & Implementation** (Diplora, Motivate, Philips, FitPhone). The HubSpot entry is a draft scaffold: the page carries the full project structure with pending-media placeholders and is marked `noindex` until the sandbox build, runbook and walkthrough are finished. The build record for it lives in [`docs/hubspot/sandbox-build.md`](docs/hubspot/sandbox-build.md).
+The showcase carries a quiet group label — **Design, Programming & Implementation** — above Diplora, Motivate, Philips and FitPhone. The HubSpot build is deliberately **not listed on the homepage** while it is still a draft: the page carries the full project structure with pending-media placeholders and is marked `noindex` until the sandbox build, runbook and walkthrough are finished. Its card markup is parked in [`docs/hubspot/index-card.html`](docs/hubspot/index-card.html) ready to paste back, and the build record lives in [`docs/hubspot/sandbox-build.md`](docs/hubspot/sandbox-build.md).
 
 Legacy URLs (e.g. `/about`, `/thankyou`, `/drawphone`) are 301-redirected to the homepage through Netlify's `_redirects` file.
 
