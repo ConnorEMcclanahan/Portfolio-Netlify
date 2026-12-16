@@ -207,10 +207,8 @@
 
   <section id="prototyping" class="project-section reveal">
     <div class="text-column">
-      <h3>Low-Fidelity Prototypes</h3>
-      <p style="color: white; margin-top: 1rem;">
-        I started with paper prototypes to test the structure before investing in high-fidelity screens. The onboarding flow was reduced from <strong>more than seven screens to four essential steps</strong>, accessibility options moved into setup, and the dashboard was stripped back to the information users needed most: <strong>device status, battery, connection, and reassurance.</strong>
-      </p>
+      <h3>Low-Fidelity &amp; Usability Testing</h3>
+      <p style="color: white; margin-top: 1rem;">I started with paper sketches to map out the core structure before building high-fidelity screens—cutting onboarding from 7+ screens down to four steps, moving accessibility options into setup, and stripping the dashboard back to device status, battery, connection, and clear reassurance.</p>
     </div>
 
     <!-- Low-fidelity screens taken from the project documents: four onboarding
@@ -225,23 +223,16 @@
       </div>
     </div>
 
-    <!-- Testing Results - Side by Side -->
-    <div class="testing-results-grid">
-      <div style="flex-basis: 100%;">
-        <h3>User Testing on High-Fidelity Prototypes</h3>
-        <p style="color: var(--case-muted) !important; margin-top: 1rem;">I tested the main flows with older users using <strong>structured tasks, think-aloud feedback, observation, and short post-test interviews</strong>. The testing focused on onboarding, status checking, symptom logging, alerts, help, and sensor connection. This revealed where the accessibility decisions worked and where the language or hierarchy still created friction.</p>
-      </div>
+    <div class="text-column">
+      <p style="color: white;">I then ran structured tasks, think-aloud sessions, and short post-test interviews with older adults across onboarding, status checks, symptom logging, alerts, help, and sensor connection—confirming that large targets worked well while uncovering friction around labels, hidden help, and cluttered lists.</p>
     </div>
-
   </section>
 
   <!-- Design Iterations section -->
   <section id="design-iterations" class="project-section reveal">
     <div class="text-column">
-      <h3>Design Iterations Based on Feedback</h3>
-      <p style="color: white; margin-top: 1rem;">
-        The design underwent six major iterations based on combined feedback from user testing, expert review, and internal stakeholder input. Each iteration was informed by real user behavior and expert guidance.
-      </p>
+      <h3>Design Iterations from Testing</h3>
+      <p style="color: white; margin-top: 1rem;">Five major iterations addressed the usability issues uncovered during user testing and stakeholder review:</p>
     </div>
 
     <!-- Iteration 1 -->
@@ -313,49 +304,69 @@
         <p class="iteration-step iteration-step--rationale" style="margin-top: 0.5rem; font-style: italic; color: #aaa;"><strong>Why this mattered:</strong> Cognitive load increases with each navigation decision. Reducing tabs and filters aligns with the research finding that users wanted simple answers, not complex data management.</p>
       </div>
     </div>
-
-  </section>
-
-  <!-- High-Fidelity Prototypes section -->
-  <section id="high-fidelity-prototypes" class="project-section reveal">
-    <div class="text-column">
-      <h3>High-Fidelity Prototypes</h3>
-      <p style="color: white;">
-        Designed high-fidelity prototypes based on feedback from low-fidelity testing. These detailed, interactive prototypes incorporated refined design elements and enhanced functionality, providing an accurate representation of the final product <strong>ready for user validation</strong>.
-      </p>
-    </div>
-
-    <div style="margin-top: 1rem;">
-      <!-- Figma embed: click-to-load poster (components/project-page/figma-embed.js). -->
-      <div
-        class="figma-embed"
-        data-figma-src="https://embed.figma.com/proto/eqd6DAeBVrZMSbTEye6kas/Diplora-Mobile-MVP---Connor?page-id=301%3A391&node-id=302-3041&p=f&viewport=1532%2C-314%2C0.6&scaling=scale-down&content-scaling=fixed&starting-point-node-id=302%3A3041&embed-host=share"
-        data-title="Diplora mobile MVP interactive prototype"
-        data-eyebrow="Figma prototype"
-        data-cta="Try the interactive prototype"
-        data-note="The prototype only loads when you click."
-        data-poster="../images-optimized/diplora/diploraecgapplicationinterface.webp"
-      ></div>
-    </div>
   </section>
 
   <section id="final-design" class="project-section reveal diplora-final-design">
+    <span id="high-fidelity-prototypes" aria-hidden="true"></span>
     <div class="text-column">
-      <h3>Final Design</h3>
+      <h3>Final High-Fidelity Screens</h3>
+      <p style="color: white; margin-top: 1rem;">Based on testing feedback, the high-fidelity prototype connects the core monitoring flows into a calm, consistent interface:</p>
     </div>
+
+    <div class="figma-embed-wrap">
+      <!-- Figma embed: click-to-load poster (components/project-page/figma-embed.js). -->
+        <div
+          class="figma-embed figma-embed--fill"
+          data-figma-src="https://embed.figma.com/board/wX3KDHVs29GhhMFTMcefcS/Diplora-User-Journey?node-id=1-2&embed-host=share"
+          data-title="Diplora user journey map"
+          data-eyebrow="Figma board"
+          data-cta="Open the journey map"
+          data-note="The journey map only loads when you click."
+          data-poster="../images-optimized/diplora/DiploraUserJourney.webp"
+          data-poster-position="center top"
+        ></div>
+    </div>
+
     <img class="final-design-showcase" src="../images-optimized/diplora/mainrounded.webp" alt="Diplora key screens" loading="lazy" decoding="async" />
-    <div id="mockup-flow" class="mockup-flow"></div>
-    <div class="final-design-prototype-link">
-      <h4>Explore the full experience</h4>
-      <p>Want to see more screens and try the interactive flows? Explore the remaining designs in the high-fidelity prototype.</p>
-      <a href="#high-fidelity-prototypes">Explore the interactive prototype <span aria-hidden="true">&uarr;</span></a>
+
+    <div class="screen-grid">
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/onboarding-portrait.webp" alt="Diplora Onboarding screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Onboarding</h4>
+          <p>A focused welcome screen with one clear starting action so first-time users aren't overwhelmed.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/Onboarding Attach-(Compressify.io)-portrait.webp" alt="Diplora Device Placement screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Device Placement</h4>
+          <p>Step-by-step visual and video placement instructions in plain language rather than medical jargon.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/diplorahomeportrait.webp" alt="Diplora Home Overview screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Home Overview</h4>
+          <p>Pairs a persistent &quot;Sensor is working correctly&quot; status banner and compact battery indicator with primary actions (Log symptom, Alerts, Need help?) without showing raw ECG graphs.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/logbook-portrait.webp" alt="Diplora Logbook & Alerts screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Logbook &amp; Alerts</h4>
+          <p>Combines alerts and history into one unified list, removing extra tabs and filters that confused test users.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/lowpowerportrait.webp" alt="Diplora Low Battery Feedback screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Low Battery Feedback</h4>
+          <p>Uses a dedicated low-battery dialog when action is needed so routine battery status stays unobtrusive.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/whatactivityportrait.webp" alt="Diplora Activity Logging screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Activity Logging</h4>
+          <p>Lets users log everyday context with clear preset choices rather than asking them to make medical assessments.</p>
+        </article>
     </div>
   </section>
 
   <section id="prototyping-conclusion" class="project-section reveal">
     <div class="text-column">
-      <h3>Prototyping Conclusion</h3>
-      <p style="color: white; margin-top: 1rem;">Testing confirmed that accessibility was more than a visual specification. Large targets and clear status feedback worked, but vague labels, hidden help, oversized battery information, and excessive scrolling still created uncertainty. The validated prototype balanced reassurance with restraint and gave implementation a focused, testable direction.</p>
+      <h3>Takeaways</h3>
+      <p style="color: white; margin-top: 1rem;">Testing showed that real accessibility goes beyond font size and contrast—vague labels, buried help, oversized battery widgets, and extra tabs still created hesitation. The validated prototype balanced reassurance with restraint and gave the Flutter build a clear, tested blueprint.</p>
     </div>
   </section>
 
@@ -474,7 +485,6 @@
   <script src="../components/project-page/intro-summary.js" defer></script>
   <script src="../components/project-page/final-columns.js" defer></script>
   <script src="../components/project-page/comparison-matrix.js" defer></script>
-  <script src="../components/project-page/mockup-flow.js" defer></script>
   <script src="../components/project-page/case-study-nav.js" defer></script>
   <script src="../components/staggered-mockup/staggered-mockup.js" defer></script>
   <script src="../js/pages/diplora.js" defer></script>

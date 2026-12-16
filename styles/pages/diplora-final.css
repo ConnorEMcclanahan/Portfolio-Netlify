@@ -318,3 +318,74 @@ body.project-page-standard #final-design #mockup-flow .mockup-step-image {
     margin-top: 1rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Final high-fidelity screens: the Figma embed, the five-phone showcase and a
+   card grid for the six core screens (replaces the old full-width mockup flow).
+--------------------------------------------------------------------------- */
+body.project-page-standard #final-design > .text-column p {
+  max-width: 78ch;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+body.project-page-standard #final-design .figma-embed-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+}
+
+body.project-page-standard .screen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+  body.project-page-standard .screen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  body.project-page-standard .screen-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.project-page-standard .screen-card {
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+}
+
+body.project-page-standard .screen-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  margin: 0 auto 1rem;
+  object-fit: contain;
+}
+
+body.project-page-standard .screen-card h4 {
+  margin: 0 0 0.5rem;
+  color: var(--color-text) !important;
+  font-family: var(--font-display);
+  font-size: 1.05rem !important;
+  line-height: 1.3;
+  text-align: left;
+}
+
+body.project-page-standard .screen-card p {
+  margin: 0;
+  color: var(--case-muted) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6;
+  text-align: left;
+}

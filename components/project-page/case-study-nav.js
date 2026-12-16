@@ -101,14 +101,14 @@
       Research: ['Overview & Key Findings', 'User & Clinical Research', 'Accessibility & Internal Review', 'Competitor Analysis', 'Takeaways & Next Steps'],
       'Design System': ['Brand Identity', 'Accessible Design Standards', 'Scalable Components & Handoff'],
       Requirements: ['User Journey & Requirements', 'MoSCoW & Core MVP Flows', 'Personas & Takeaways'],
-      Prototyping: ['Low-Fidelity Prototypes', 'User Testing on High-Fidelity Prototypes', 'What Worked Well', 'Key Iterations', 'Design Iterations Based on Feedback', 'High-Fidelity Prototypes', 'Final Design', 'Onboarding', 'Device Placement', 'Home Overview', 'Logbook & Alerts', 'Low Battery Feedback', 'Activity Logging', 'Prototyping Conclusion'],
+      Prototyping: ['Low-Fidelity & Usability Testing', 'Design Iterations from Testing', 'Final High-Fidelity Screens', 'Takeaways'],
       Implementation: ['Implementation & Development', 'Development Approach', 'Tech Stack', 'Completed Features', 'Technical Architecture', 'Technical Challenges', 'Quality Assurance', 'Known Limitations', 'Implementation Conclusion']
     };
     const usedSections = new Set();
     const preferredIds = isHubSpot
       ? [['problem', 'solution'], ['system-architecture'], ['data-model'], ['automation'], ['qa', 'handover', 'media'], ['impact']]
       : isDiplora
-      ? [['research-overview', 'research-users', 'research-accessibility', 'competitor-analysis', 'research-takeaways'], ['design-system'], ['requirements', 'moscow-mvp', 'personas'], ['prototyping', 'design-iterations', 'high-fidelity-prototypes', 'final-design', 'prototyping-conclusion'], ['implementation']]
+      ? [['research-overview', 'research-users', 'research-accessibility', 'competitor-analysis', 'research-takeaways'], ['design-system'], ['requirements', 'moscow-mvp', 'personas'], ['prototyping', 'design-iterations', 'final-design', 'prototyping-conclusion'], ['implementation']]
       : isPhillipsWall
         ? [['research', 'proposal', 'research-conclusion'], ['requirements'], ['prototyping'], ['data-preparation', 'implementation'], ['impact'], ['reflection']]
       : isMotivate
