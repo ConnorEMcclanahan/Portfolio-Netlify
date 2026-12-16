@@ -201,6 +201,7 @@
 **Version 44 : Broadened the site for implementation, support, QA and development roles**
 - Hero role line now reads Implementation · Application Support · QA · Frontend Development, with the subcopy cut to two balanced lines and no capability row under the buttons, so nothing competes with the headline or the globe
 - About rewritten as four plain-spoken paragraphs (Fontys background and UK move, the Diplora and Motivate internships, the roles being targeted plus the two HubSpot certificates, life outside work), keeping the skill chips and GitHub/Email links and sitting the portrait in its own column; the purple silhouette outline around the portrait was removed
+- The About portrait is now a link to LinkedIn (keyboard focus ring included), and LinkedIn sits between GitHub and Email in the About links row
 - About closing paragraph now mentions gigs, cycling trips, fashion and design, drones, audio gear and Linux setups, alongside gaming and cooking
 - Homepage cards say "View project" and their copy leads with the engineering work: BLE and device testing, approval and version control, OpenAI Vision and analytics, cross-platform release; the per-card tag rows were removed to keep the listings quiet
 - Card copy rewritten to open with what was built (Flutter companion app, instruction and version-control tool, AI feedback wall, shipped wellness app) and the practical work behind it, in the owner's own wording
