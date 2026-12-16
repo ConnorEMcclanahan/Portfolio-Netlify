@@ -1,10 +1,11 @@
 const introSummaryData = {
-  title: 'FitPhone Case Study',
+  title: 'FitPhone',
   subtitle: 'Digital wellness for healthier phone habits',
   lead: 'A cross-platform app that helps young adults build healthier smartphone habits through self-awareness and mindful usage.',
   meta: [
-    { label: 'Role', value: 'UI/UX Designer & Front-end Engineer' },
-    { label: 'Timeline', value: '4 weeks' },
+    { label: 'Role', value: 'Flutter Developer & UI/UX Designer' },
+    { label: 'Company', value: 'fitphone.nl', href: 'https://fitphone.nl/' },
+    { label: 'Timeline', value: 'Jun 2024 – Feb 2025 (4-week build)' },
     { label: 'Tools Used', value: 'Flutter, Dart' },
     { label: 'GitHub', value: 'github.com/z3r0-21/fitphone', href: 'https://github.com/z3r0-21/fitphone' }
   ],
@@ -26,7 +27,7 @@ const finalSectionData = {
         },
         {
           title: 'Business Value Delivered',
-          copy: 'A cross-platform Flutter app was delivered in four weeks, covering onboarding, home, activities and education, weekly check-ins, and stats. Onboarding questions generate personalised recommendations so users always have an immediate next step, while tracking and gamified achievements keep engagement high. Client feedback sessions and MoSCoW prioritisation kept the feature set focused, and the built product is ready to extend with more locations and a wider community layer.'
+          copy: 'A cross-platform Flutter app was delivered in a four-week build sprint, covering onboarding, home, activities and education, weekly check-ins, and stats. Onboarding questions generate personalised recommendations so users always have an immediate next step, while tracking and gamified achievements keep engagement high. Client feedback sessions and MoSCoW prioritisation kept the feature set focused, and the built product is ready to extend with more locations and a wider community layer.'
         },
         {
           title: 'Advice to Stakeholders',

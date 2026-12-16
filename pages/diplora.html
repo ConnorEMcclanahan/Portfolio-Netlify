@@ -4,7 +4,8 @@
   <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Diplora | Internship Project Portfolio</title>
+  <title>Diplora — ECG Companion App (Flutter/BLE) | Connor McClanahan</title>
+  <meta name="description" content="Diplora internship project: a Flutter ECG companion app for older patients — BLE sensor pairing and connection recovery, accessibility to WCAG 2.1 AA, real-device testing and an engineering handover." />
 
   <!-- Favicon & Global CSS -->
   <link rel="icon" type="image/png" href="../images/favicon.png" />
@@ -69,84 +70,85 @@
 
   <section id="intro-summary" class="reveal"></section>
 
-  <!-- Research and Analysis section -->
-  <section id="research" class="project-section reveal">
+  <!-- Research block. Five sections replace the earlier nine. The empty anchors
+       keep the old #research and #research-conclusion deep links working. -->
+  <section id="research-overview" class="project-section reveal research-part">
+    <span id="research" aria-hidden="true"></span>
     <div class="text-column">
-      <h3>Research Approach</h3>
+      <h3>Overview &amp; Key Findings</h3>
       <p class="research-intro-copy">
-        I used a mixed-methods research approach to understand the gap between Diplora's capable ECG hardware and the experience of using it at home. The research had to answer two connected questions: what do older adults need in order to feel confident using a monitoring device, and what can the patient-facing app communicate without crossing into diagnosis?
+        I ran mixed-methods research to bridge the gap between Diplora's ECG hardware and home use — specifically how to make monitoring clear for older adults without crossing into medical diagnosis.
       </p>
       <p class="research-intro-copy">
-        I combined literature review, competitor analysis, stakeholder interviews, patient interviews, survey analysis, and internal design feedback. Using these methods together helped me compare formal accessibility requirements with real user behavior, then turn both into concrete priorities for onboarding, status feedback, pairing, help, and symptom logging.
+        <strong>Core question:</strong> How can an elderly-accessible ECG interface reduce font, contrast, touch, and cognitive friction while meeting medical-device expectations?
       </p>
 
-      <h4 class="research-findings-title">Key Findings</h4>
       <ul class="research-findings">
-        <li><strong>Patients needed reassurance, not data:</strong> Users cared less about graphs and more about simple answers—is it working, are readings being recorded, and what should I do if something goes wrong?</li>
-        <li><strong>Accessibility barriers were critical:</strong> 54% of survey respondents found health apps too complicated, and 14% of users aged 46+ struggled with small text. This forced WCAG 2.1 AA compliance (18pt minimum text, 4.5:1 contrast, 44x44px touch targets).</li>
-        <li><strong>Visual guidance was preferred:</strong> 66% of users wanted video demonstrations, followed by step-by-step pictures at 56%. This directly changed the onboarding flow from text-heavy to visual-first.</li>
-        <li><strong>Clear status feedback was non-negotiable:</strong> 70% of users wanted clear confirmation that their device was working. This led to the persistent status bar showing battery, connection, and recording state at all times.</li>
+        <li><strong>Reassurance over raw data:</strong> Users cared less about graphs than knowing whether the device was working, recording properly, and what to do if something went wrong.</li>
+        <li><strong>Accessibility limits:</strong> 54% of survey respondents found health apps too complicated, and 14% of users aged 46+ struggled with small text, pointing to WCAG 2.1 AA targets (18pt minimum text, 4.5:1 contrast, 44x44px touch targets).</li>
+        <li><strong>Visual guidance first:</strong> 66% preferred video demonstrations and 56% preferred step-by-step pictures over text-heavy instructions.</li>
+        <li><strong>Constant status visibility:</strong> 70% wanted clear confirmation that the device was working, leading to a persistent status bar showing battery, connection, and recording state.</li>
       </ul>
     </div>
+  </section>
 
-    <div class="research-narrative">
-      <div class="research-overview">
-        <h4>Research Overview</h4>
-        <p>The project focused on an accessible ECG companion app for elderly cardiovascular patients. The app was not intended to interpret ECG results for patients. Its role was to make the monitoring process understandable by showing device status, connection, battery, recording state, and clear next steps when something needed attention.</p>
-        <p><strong>Main research question:</strong> How can an elderly-accessible ECG interface address barriers such as font size, contrast, touch targets, and cognitive load while meeting medical-device requirements?</p>
-      </div>
+  <section id="research-users" class="project-section reveal research-part">
+    <div class="text-column">
+      <h3>User &amp; Clinical Research</h3>
+      <ul class="research-findings">
+        <li><strong>Clinical &amp; company stakeholders (cardiologists, GPs, team):</strong> Clarified that the patient app should confirm connection, recording, and sensor placement while leaving diagnostic reports and interpretation to clinicians, accounting for signal movement and detached leads.</li>
+        <li><strong>Patient interviews (elderly Holter users aged 70+):</strong> Highlighted home anxiety over whether a monitor had stopped working, physical discomfort, and confusion from technical jargon — reinforcing the need for simple reassurance and clear next steps.</li>
+        <li><strong>Survey (50 respondents, ages 18–75+):</strong> Validated the interview themes at scale around app complexity, readability, status confidence, and visual learning preferences.</li>
+      </ul>
+    </div>
+  </section>
 
-      <h4>Literature Review</h4>
-      <p>I reviewed <strong>WCAG 2.1 AA guidance, research into older adult interfaces, and medical-device requirements</strong> before making design decisions. The review focused on the barriers most likely to affect cardiovascular patients at home: presbyopia, reduced contrast sensitivity, slower touch interactions, and varying levels of digital confidence.</p>
-      <p>These findings became practical design rules rather than background theory. They supported larger text, strong contrast, simple language, and touch targets of at least 44 by 44 pixels. The review also clarified the product boundary: the app should communicate device status, battery, and connection, while diagnostic interpretation remains with healthcare professionals.</p>
+  <section id="research-accessibility" class="project-section reveal research-part">
+    <div class="text-column">
+      <h3>Accessibility &amp; Internal Review</h3>
+      <p class="research-intro-copy">
+        Reviewing WCAG 2.1 AA guidelines, older-adult interface research, and existing Figma screens with Diplora stakeholders surfaced small default text, inconsistent styling, unclear status states, and overloaded onboarding.
+      </p>
+      <p class="research-intro-copy">
+        These findings turned into concrete ground rules and MVP priorities: larger readable type, strong contrast, 44x44px tap targets, plain language, visual onboarding, a persistent status bar, clear pairing/help/emergency access, and focused symptom logging while keeping clinical diagnosis with care teams.
+      </p>
+    </div>
+  </section>
 
-      <h4>Stakeholder Interviews</h4>
-      <p>I spoke with <strong>cardiologists, GPs, and company stakeholders</strong> about the clinical and technical requirements behind the interface. We discussed the value of longer monitoring periods, leads detaching, movement affecting signal quality, and the importance of accurate sensor placement.</p>
-      <p>The interviews defined what the patient-facing app should and should not do. It needed to confirm whether the device was connected, recording, and working, while reports and diagnostic interpretation remained with specialists. That boundary shaped the status bar, onboarding language, placement guidance, and alerts.</p>
+  <section id="competitor-analysis" class="project-section">
+    <div id="competitor-analysis-matrix"></div>
+  </section>
 
-      <h4>Patient Interviews</h4>
-      <p>I conducted <strong>in-depth interviews with elderly Holter monitor users aged 70 and above</strong> to understand what monitoring felt like at home. Participants described physical discomfort, anxiety about whether the device had stopped working, and confusion caused by technical information.</p>
-      <p>Their needs were more direct than the existing interface suggested. They were less interested in graphs than in simple answers: is it working, are readings being recorded, and what should I do if something goes wrong? This shifted the design toward reassurance, large text, simple navigation, visual guidance, and clear next steps.</p>
-
-      <h4>Survey Analysis</h4>
-      <p>I ran a <strong>quantitative survey with 50 respondents aged 18 to 75 and above</strong> to test whether the interview themes appeared at a broader scale. The survey measured perceived complexity, readability, confidence in device status, and preferred ways of learning how to use a monitoring device.</p>
-      <p>The strongest findings were that 54% found health apps too complicated, 14% of respondents aged 46 and above struggled with small text, and 70% wanted clear confirmation that their device was working. Video demonstrations were preferred by 66% of respondents, followed by step-by-step pictures at 56%. These results turned reassurance, visual guidance, and simplified navigation into evidence-based priorities.</p>
-
-      <h4>Internal Feedback</h4>
-      <p>I reviewed the existing <strong>Figma designs with Diplora stakeholders</strong> before moving into prototyping. This exposed small default text, inconsistent visual language, unclear status communication, and an onboarding flow that asked users to process too much information.</p>
-      <p>I used that feedback to refine the visual direction and simplify the highest-risk flows. It also helped define the MVP around accessible onboarding, a persistent status bar, device pairing, help, emergency contact access, and focused symptom logging.</p>
-
+  <section id="research-takeaways" class="project-section reveal research-part">
+    <span id="research-conclusion" aria-hidden="true"></span>
+    <div class="text-column">
+      <h3>Takeaways &amp; Next Steps</h3>
+      <p class="research-intro-copy">
+        Patients needed calm reassurance and clear status rather than medical data or complex screens. These takeaways set the criteria for the next stage: a measurable accessibility design system and a focused requirements set turning user anxiety and confusion into concrete product and engineering decisions.
+      </p>
     </div>
   </section>
 
   <!-- Design System section -->
   <section id="design-system" class="project-section reveal">
     <div class="text-column">
-      <h3>Brand Identity</h3>
-      <p style="color: white; margin-top: 1rem;">I helped shape Diplora's visual identity around <strong>medical credibility, reassurance, and ease of use</strong>. The design needed to feel trustworthy and calm without making the interface feel clinical or intimidating, especially for older adults using the app at home.</p>
-    <img class="brand-identity-image" src="../images-optimized/diplora/DiploraIdentity.webp" alt="Diplora brand identity" loading="lazy" decoding="async">
+      <h3 id="brand-identity">Brand Identity</h3>
+      <p style="color: white; margin-top: 1rem;">I helped shape Diplora's visual identity around medical credibility, reassurance, and ease of use. The interface needed to feel trustworthy and calm without coming across as clinical or intimidating for older adults using it at home.</p>
+    <img class="brand-identity-image" src="../images-optimized/diplora/DiploraIdentity-light.webp" alt="Diplora brand identity" loading="lazy" decoding="async">
 
-      <h4>Accessible Design Standards</h4>
-      <p style="color: white; margin-top: 1rem;">I translated the research into practical standards: <strong>minimum 18pt body text, at least 4.5:1 contrast, 44x44px touch targets, clear hierarchy, readable language, and icons supported by text labels.</strong></p>
+      <h4 id="accessible-design-standards">Accessible Design Standards</h4>
+      <p style="color: white; margin-top: 1rem;">I translated our WCAG 2.1 AA research targets into concrete UI rules—minimum 18pt body text, 4.5:1 contrast, 44x44px touch targets, plain language, and text labels alongside every icon—so accessibility could be checked consistently across screens.</p>
 
-      <h4>Scalable Components</h4>
-      <p style="color: white; margin-top: 1rem;">I established <strong>reusable patterns for buttons, cards, navigation, status feedback, spacing, and form controls</strong>. These components created a consistent foundation for the Flutter implementation and future development.</p>
-
-      <h4>Design System Takeaway</h4>
-      <p style="color: white; margin-top: 1rem;">The design system turned research findings into <strong>rules that could be reused and checked throughout the product</strong>. With the visual and accessibility foundation in place, the next step was to decide which user needs were essential for the MVP and how those needs should shape the product flow.</p>
+      <h4 id="scalable-components-handoff">Scalable Components &amp; Handoff</h4>
+      <p style="color: white; margin-top: 1rem;">I built reusable patterns for buttons, cards, navigation, status feedback, spacing, and form controls that carried directly into the Flutter build and gave the next team a documented foundation to build on.</p>
     </div>
   </section>
 
   <!-- Requirements section -->
   <section id="requirements" class="project-section reveal">
     <div class="text-column">
-      <h3>User Requirements & Features</h3>
-      <p style="color: white; margin-top: 1rem;">
-        Using the <strong>MOSCOW method</strong>, I prioritized features based on accessibility and clinical validation requirements. <strong>Must-have features address the core needs identified in research.</strong>
-      </p>
-
-      <h3>User Journey Mapping</h3>
-      <p style="color: white; margin-top: 1rem;">I mapped the experience from <strong>unboxing and account setup through sensor placement, pairing, daily status checks, emergencies, and the end of the monitoring period</strong>. The map highlighted where users were most likely to feel lost or anxious, especially during setup and when checking whether the device was still working.</p>
+      <h3>User Journey &amp; Requirements</h3>
+      <p style="color: white; margin-top: 1rem;">I mapped the end-to-end monitoring flow—from unboxing and setup through sensor placement, BLE pairing, daily status checks, emergencies, and wrap-up—to pinpoint where older adults feel anxious or stuck, especially during initial setup and status checks.</p>
       <div class="user-journey-embed">
         <!-- Figma embed: click-to-load poster (components/project-page/figma-embed.js). -->
         <div
@@ -160,39 +162,28 @@
           data-poster-position="center top"
         ></div>
       </div>
-
-      <h3>MoSCoW Prioritization</h3>
-      <p style="color: white; margin-top: 1rem;"><strong>Must-haves were accessible onboarding, device pairing, persistent status feedback, emergency contact access, and a clear device-working confirmation.</strong> Video guidance, symptom logging, history, and haptic or audio feedback were prioritized as should-haves. Multi-language support, advanced filtering, 3D placement guidance, and family notifications were future enhancements. <strong>Diagnostic interpretation, AI recommendations, social features, and gamification were intentionally out of scope.</strong></p>
     </div>
-
-    <div class="requirements-narrative">
-      <div class="requirement-group"><h4>Accessibility Compliance</h4><p>The MVP followed WCAG 2.1 AA principles through large text and controls, high contrast, clear hierarchy, and touch targets that support older adults using the app.</p></div>
-      <div class="requirement-group"><h4>Simple Onboarding</h4><p>The onboarding flow was reduced to <strong>four essential screens with visual guidance</strong> so patients could set up the device without processing unnecessary information.</p></div>
-      <div class="requirement-group"><h4>Device Status and Bluetooth Pairing</h4><p>The interface needed to <strong>confirm that the device was working, show battery and connection status, and guide users through BLE pairing</strong> with clear recovery when something went wrong.</p></div>
-      <div class="requirement-group"><h4>Emergency Contact and Symptom Logging</h4><p>Emergency contact access was kept quick and easy to configure, while symptom logging used simple categories and local storage for low-friction entry during monitoring.</p></div>
-    </div>
-
   </section>
 
-  <!-- Competitor Analysis section -->
-  <section id="competitor-analysis" class="project-section">
-    <div id="competitor-analysis-matrix"></div>
-  </section>
-
-  <section id="research-conclusion" class="project-section reveal">
+  <section id="moscow-mvp" class="project-section reveal">
     <div class="text-column">
-      <h3>Research Conclusion</h3>
-      <p><strong style="color: #6E07F3 !important; margin-top: 1rem;">The central takeaway was that patients needed reassurance, not more medical data.</strong> Across the research, the same needs kept appearing: the interface must be readable, users must be able to tell whether the sensor is working, setup must be guided, and diagnostic interpretation must stay out of the patient experience. These findings became the criteria for the next phase: a design system that makes accessibility measurable and a requirements set that turns anxiety and confusion into specific product decisions.</p>
+      <h3>MoSCoW &amp; Core MVP Flows</h3>
+      <p style="color: white; margin-top: 1rem;">Using MoSCoW prioritization, the MVP focused on high-confidence daily use and safety without cluttering the patient interface:</p>
+      <ul class="mvp-list">
+        <li><strong>Must-haves:</strong> Accessible onboarding (reduced to four visual-first screens), device pairing with clear recovery guidance, persistent status feedback (battery, connection, recording state), emergency contact access, and clear confirmation that the device is working.</li>
+        <li><strong>Should-haves &amp; future scope:</strong> Guided video/step-by-step visuals, symptom logging with local storage, and multi-language or caregiver features later on.</li>
+        <li><strong>Out of scope:</strong> Medical diagnosis, AI recommendations, and social/gamification features—keeping clinical interpretation with care teams.</li>
+      </ul>
     </div>
   </section>
 
   <!-- Personas Section -->
   <section id="personas" class="project-section reveal">
+    <span id="requirements-conclusion" aria-hidden="true"></span>
     <div class="text-column">
-      <h3>User Personas</h3>
-      <p style="color: white; margin-top: 1rem;">
-        Two primary user personas informed the design, representing the distinct needs of elderly patients and their healthcare providers.
-      </p>
+      <h3>Personas &amp; Takeaways</h3>
+      <p style="color: white; margin-top: 1rem;">Two user perspectives shaped the requirements: primary users (older adults who want simple yes/no reassurance, large controls, and clear help without technical jargon) and secondary users (clinicians and caregivers who need dependable monitoring context while keeping patient screens calm and focused).</p>
+      <p style="color: white; margin-top: 1rem;">This phase turned user anxiety into testable product requirements—setting up the prototype to guide setup, confirm device health, and handle help cleanly before testing with real users.</p>
     </div>
 
     <div class="persona-list">
@@ -214,44 +205,40 @@
     </div>
   </section>
 
-  <section id="requirements-conclusion" class="project-section reveal">
-    <div class="text-column">
-      <h3>Requirements Conclusion</h3>
-      <p style="color: white; margin-top: 1rem;">The requirements phase converted broad concerns such as confusion and anxiety into testable product decisions. It gave the prototype a clear job: help a patient set up the sensor, confirm that it is working, and get help without exposing unnecessary medical complexity. The next phase tested whether those decisions worked when real users interacted with them.</p>
-    </div>
-  </section>
-
   <section id="prototyping" class="project-section reveal">
     <div class="text-column">
-      <h3>Low-Fidelity Prototypes</h3>
-      <p style="color: white; margin-top: 1rem;">
-        I started with paper prototypes to test the structure before investing in high-fidelity screens. The onboarding flow was reduced from <strong>more than seven screens to four essential steps</strong>, accessibility options moved into setup, and the dashboard was stripped back to the information users needed most: <strong>device status, battery, connection, and reassurance.</strong>
-      </p>
+      <h3>Low-Fidelity &amp; Usability Testing</h3>
+      <p style="color: white; margin-top: 1rem;">I started with paper sketches to map out the core structure before building high-fidelity screens—cutting onboarding from 7+ screens down to four steps, moving accessibility options into setup, and stripping the dashboard back to device status, battery, connection, and clear reassurance.</p>
     </div>
 
-    <!-- Testing Results - Side by Side -->
-    <div class="testing-results-grid">
-      <div style="flex-basis: 100%;">
-        <h3>User Testing on High-Fidelity Prototypes</h3>
-        <p style="color: var(--case-muted) !important; margin-top: 1rem;">I tested the main flows with older users using <strong>structured tasks, think-aloud feedback, observation, and short post-test interviews</strong>. The testing focused on onboarding, status checking, symptom logging, alerts, help, and sensor connection. This revealed where the accessibility decisions worked and where the language or hierarchy still created friction.</p>
+    <!-- Low-fidelity screens taken from the project documents: four onboarding
+         screens plus the dashboard attempt, rotated and cropped to the paper. -->
+    <div class="sketch-block">
+      <div class="sketch-grid">
+        <figure><img src="../images-optimized/diplora/sketches/sketch-01-onboarding.webp" alt="Low-fidelity onboarding screen" width="1200" height="1004" loading="lazy" decoding="async"></figure>
+        <figure><img src="../images-optimized/diplora/sketches/sketch-02-onboarding.webp" alt="Low-fidelity onboarding screen" width="1199" height="1024" loading="lazy" decoding="async"></figure>
+        <figure><img src="../images-optimized/diplora/sketches/sketch-03-onboarding.webp" alt="Low-fidelity onboarding screen" width="1200" height="994" loading="lazy" decoding="async"></figure>
+        <figure><img src="../images-optimized/diplora/sketches/sketch-04-onboarding.webp" alt="Low-fidelity onboarding screen" width="1159" height="874" loading="lazy" decoding="async"></figure>
+        <figure><img src="../images-optimized/diplora/sketches/sketch-05-dashboard.webp" alt="Low-fidelity dashboard screen" width="788" height="1235" loading="lazy" decoding="async"></figure>
       </div>
     </div>
 
+    <div class="text-column">
+      <p style="color: white;">I then ran structured tasks, think-aloud sessions, and short post-test interviews with older adults across onboarding, status checks, symptom logging, alerts, help, and sensor connection—confirming that large targets worked well while uncovering friction around labels, hidden help, and cluttered lists.</p>
+    </div>
   </section>
 
   <!-- Design Iterations section -->
   <section id="design-iterations" class="project-section reveal">
     <div class="text-column">
-      <h3>Design Iterations Based on Feedback</h3>
-      <p style="color: white; margin-top: 1rem;">
-        The design underwent six major iterations based on combined feedback from user testing, expert review, and internal stakeholder input. Each iteration was informed by real user behavior and expert guidance.
-      </p>
+      <h3>Design Iterations from Testing</h3>
+      <p style="color: white; margin-top: 1rem;">Five major iterations addressed the usability issues uncovered during user testing and stakeholder review:</p>
     </div>
 
     <!-- Iteration 1 -->
     <div class="iteration-card">
       <div class="iteration-image">
-        <img src="../images-optimized/diplora/iterations/iteration1.webp" alt="Iteration 1: Button Label Clarity" style="width: 100%; border-radius: 8px;" loading="lazy" decoding="async">
+        <img src="../images-optimized/diplora/iterations/iteration1.webp" alt="Iteration 1: Button Label Clarity" loading="lazy" decoding="async">
       </div>
       <div class="iteration-text">
         <h4>Iteration 1: Button Label Clarity</h4>
@@ -265,7 +252,7 @@
     <!-- Iteration 2 -->
     <div class="iteration-card">
       <div class="iteration-image">
-        <img src="../images-optimized/diplora/iterations/iteration2.webp" alt="Iteration 2: Icon Replacement" style="width: 100%; border-radius: 8px;" loading="lazy" decoding="async">
+        <img src="../images-optimized/diplora/iterations/iteration2.webp" alt="Iteration 2: Icon Replacement" loading="lazy" decoding="async">
       </div>
       <div class="iteration-text">
         <h4>Iteration 2: Icon Replacement</h4>
@@ -279,7 +266,7 @@
     <!-- Iteration 3 -->
     <div class="iteration-card">
       <div class="iteration-image">
-        <img src="../images-optimized/diplora/iterations/iteration3.webp" alt="Iteration 3: Help Button Addition" style="width: 100%; border-radius: 8px;" loading="lazy" decoding="async">
+        <img src="../images-optimized/diplora/iterations/iteration3.webp" alt="Iteration 3: Help Button Addition" loading="lazy" decoding="async">
       </div>
       <div class="iteration-text">
         <h4>Iteration 3: Help Button Addition</h4>
@@ -293,7 +280,7 @@
     <!-- Iteration 4 -->
     <div class="iteration-card">
       <div class="iteration-image">
-        <img src="../images-optimized/diplora/iterations/iteration4.webp" alt="Iteration 4: Battery Display De-emphasis" style="width: 100%; border-radius: 8px;" loading="lazy" decoding="async">
+        <img src="../images-optimized/diplora/iterations/iteration4.webp" alt="Iteration 4: Battery Display De-emphasis" loading="lazy" decoding="async">
       </div>
       <div class="iteration-text">
         <h4>Iteration 4: Battery Display De-emphasis</h4>
@@ -307,7 +294,7 @@
     <!-- Iteration 5 -->
     <div class="iteration-card">
       <div class="iteration-image">
-        <img src="../images-optimized/diplora/iterations/iteration5.webp" alt="Iteration 5: Logbook Simplification" style="width: 100%; border-radius: 8px;" loading="lazy" decoding="async">
+        <img src="../images-optimized/diplora/iterations/iteration5.webp" alt="Iteration 5: Logbook Simplification" loading="lazy" decoding="async">
       </div>
       <div class="iteration-text">
         <h4>Iteration 5: Logbook Simplification</h4>
@@ -317,69 +304,84 @@
         <p class="iteration-step iteration-step--rationale" style="margin-top: 0.5rem; font-style: italic; color: #aaa;"><strong>Why this mattered:</strong> Cognitive load increases with each navigation decision. Reducing tabs and filters aligns with the research finding that users wanted simple answers, not complex data management.</p>
       </div>
     </div>
-
-  </section>
-
-  <!-- High-Fidelity Prototypes section -->
-  <section id="high-fidelity-prototypes" class="project-section reveal">
-    <div class="text-column">
-      <h3>High-Fidelity Prototypes</h3>
-      <p style="color: white;">
-        Designed high-fidelity prototypes based on feedback from low-fidelity testing. These detailed, interactive prototypes incorporated refined design elements and enhanced functionality, providing an accurate representation of the final product <strong>ready for user validation</strong>.
-      </p>
-    </div>
-
-    <div style="margin-top: 1rem;">
-      <!-- Figma embed: click-to-load poster (components/project-page/figma-embed.js). -->
-      <div
-        class="figma-embed"
-        data-figma-src="https://embed.figma.com/proto/eqd6DAeBVrZMSbTEye6kas/Diplora-Mobile-MVP---Connor?page-id=301%3A391&node-id=302-3041&p=f&viewport=1532%2C-314%2C0.6&scaling=scale-down&content-scaling=fixed&starting-point-node-id=302%3A3041&embed-host=share"
-        data-title="Diplora mobile MVP interactive prototype"
-        data-eyebrow="Figma prototype"
-        data-cta="Try the interactive prototype"
-        data-note="The prototype only loads when you click."
-        data-poster="../images-optimized/diplora/diploraecgapplicationinterface.webp"
-      ></div>
-    </div>
   </section>
 
   <section id="final-design" class="project-section reveal diplora-final-design">
+    <span id="high-fidelity-prototypes" aria-hidden="true"></span>
     <div class="text-column">
-      <h3>Final Design</h3>
+      <h3>Final High-Fidelity Screens</h3>
+      <p style="color: white; margin-top: 1rem;">Based on testing feedback, the high-fidelity prototype connects the core monitoring flows into a calm, consistent interface:</p>
     </div>
+
+    <div class="figma-embed-wrap">
+      <!-- Figma embed: click-to-load poster (components/project-page/figma-embed.js). -->
+        <div
+          class="figma-embed figma-embed--fill"
+          data-figma-src="https://embed.figma.com/board/wX3KDHVs29GhhMFTMcefcS/Diplora-User-Journey?node-id=1-2&embed-host=share"
+          data-title="Diplora user journey map"
+          data-eyebrow="Figma board"
+          data-cta="Open the journey map"
+          data-note="The journey map only loads when you click."
+          data-poster="../images-optimized/diplora/DiploraUserJourney.webp"
+          data-poster-position="center top"
+        ></div>
+    </div>
+
     <img class="final-design-showcase" src="../images-optimized/diplora/mainrounded.webp" alt="Diplora key screens" loading="lazy" decoding="async" />
-    <div id="mockup-flow" class="mockup-flow"></div>
-    <div class="final-design-prototype-link">
-      <h4>Explore the full experience</h4>
-      <p>Want to see more screens and try the interactive flows? Explore the remaining designs in the high-fidelity prototype.</p>
-      <a href="#high-fidelity-prototypes">Explore the interactive prototype <span aria-hidden="true">&uarr;</span></a>
+
+    <div class="screen-grid">
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/onboarding-portrait.webp" alt="Diplora Onboarding screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Onboarding</h4>
+          <p>A focused welcome screen with one clear starting action so first-time users aren't overwhelmed.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/Onboarding Attach-(Compressify.io)-portrait.webp" alt="Diplora Device Placement screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Device Placement</h4>
+          <p>Step-by-step visual and video placement instructions in plain language rather than medical jargon.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/diplorahomeportrait.webp" alt="Diplora Home Overview screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Home Overview</h4>
+          <p>Pairs a persistent &quot;Sensor is working correctly&quot; status banner and compact battery indicator with primary actions (Log symptom, Alerts, Need help?) without showing raw ECG graphs.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/logbook-portrait.webp" alt="Diplora Logbook & Alerts screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Logbook &amp; Alerts</h4>
+          <p>Combines alerts and history into one unified list, removing extra tabs and filters that confused test users.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/lowpowerportrait.webp" alt="Diplora Low Battery Feedback screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Low Battery Feedback</h4>
+          <p>Uses a dedicated low-battery dialog when action is needed so routine battery status stays unobtrusive.</p>
+        </article>
+        <article class="screen-card">
+          <img src="../images-optimized/mockups/diplora/whatactivityportrait.webp" alt="Diplora Activity Logging screen" width="800" height="1576" loading="lazy" decoding="async">
+          <h4>Activity Logging</h4>
+          <p>Lets users log everyday context with clear preset choices rather than asking them to make medical assessments.</p>
+        </article>
     </div>
   </section>
 
   <section id="prototyping-conclusion" class="project-section reveal">
     <div class="text-column">
-      <h3>Prototyping Conclusion</h3>
-      <p style="color: white; margin-top: 1rem;">Testing confirmed that accessibility was more than a visual specification. Large targets and clear status feedback worked, but vague labels, hidden help, oversized battery information, and excessive scrolling still created uncertainty. The validated prototype balanced reassurance with restraint and gave implementation a focused, testable direction.</p>
+      <h3>Takeaways</h3>
+      <p style="color: white; margin-top: 1rem;">Testing showed that real accessibility goes beyond font size and contrast—vague labels, buried help, oversized battery widgets, and extra tabs still created hesitation. The validated prototype balanced reassurance with restraint and gave the Flutter build a clear, tested blueprint.</p>
     </div>
   </section>
 
   <section id="implementation" class="project-section reveal">
     <div class="text-column">
-      <h3>Implementation & Development</h3>
-      <p style="color: white; margin-top: 1rem;">
-        I moved into Agile development once the core direction had been validated. I translated the approved interface into a Flutter MVP, building reusable components and testing the experience on real devices as the product evolved. The implementation focused on a maintainable foundation rather than presenting unfinished clinical functionality as complete.
-      </p>
-
-      <h3>Development Approach</h3>
-      <p style="color: white; margin-top: 1rem;">Work was organized into short sprints with planning, daily progress tracking, reviews, and retrospectives. The first sprint established the Flutter structure, design-system components, onboarding, and accessibility foundations. The following sprint focused on the dashboard, persistent sensor status, device pairing, emergency contact access, and navigation. Later work addressed BLE testing, logbook integration, accessibility refinement, performance, and bug fixing.</p>
+      <h3>Build &amp; Architecture</h3>
+      <p style="color: white; margin-top: 1rem;">I moved into short Agile sprints once the prototype was validated, building a Flutter MVP (iOS &amp; Android) in Dart using BLoC for state separation, FlutterBluePlus for Bluetooth Low Energy, and local storage structured for Supabase integration. The focus was a clean, extensible foundation rather than faking unfinished clinical features.</p>
     </div>
 
-    <!-- Tech Stack & Features -->
+    <!-- Tech Stack -->
     <div class="implementation-tech-stack">
       <div class="implementation-tech-stack__card">
         <h4>Tech Stack</h4>
         <ul style="color: white; list-style: none; padding: 0; margin: 0;">
-          <li style="margin-bottom: 0.8rem;"><strong>Framework:</strong> Flutter (iOS & Android)</li>
+          <li style="margin-bottom: 0.8rem;"><strong>Framework:</strong> Flutter (iOS &amp; Android)</li>
           <li style="margin-bottom: 0.8rem;"><strong>Language:</strong> Dart</li>
           <li style="margin-bottom: 0.8rem;"><strong>Bluetooth:</strong> FlutterBluePlus BLE</li>
           <li style="margin-bottom: 0.8rem;"><strong>State:</strong> BLoC pattern</li>
@@ -387,22 +389,21 @@
         </ul>
       </div>
     </div>
+  </section>
 
-    <div class="implementation-details">
-      <h4>Technical Architecture</h4>
-      <p>The app flow moves from onboarding and accessibility settings into device pairing, then into a dashboard with persistent battery, connection, and recording status. Symptoms are stored locally through the logbook and the structure is ready for Supabase integration. BLoC separates business logic from the UI, keeping the Flutter codebase maintainable and easier to extend.</p>
+  <section id="ble-qa" class="project-section reveal">
+    <div class="text-column">
+      <h3>BLE Edge Cases, QA &amp; Known Gaps</h3>
+      <p style="color: white; margin-top: 1rem;">Bluetooth and real-device reliability took the most debugging. I modeled explicit connection states (idle, scanning, connecting, connected, recording, disconnected) with plain-language recovery steps instead of endless spinners, and tested failure cases directly—turning the sensor off, moving out of range, and reconnecting mid-log.</p>
+      <p style="color: white; margin-top: 1.5rem;">Alongside manual testing on real iOS and Android devices, I ran screen-reader and contrast checks, tested responsiveness on older hardware, and documented known gaps for production: simulated movement alerts rather than final sensor movement logic, pending backend sync for alerts/logs/emergency dispatch, and broader multi-device QA once final hardware arrives.</p>
+    </div>
+  </section>
 
-      <h4>Technical Challenges</h4>
-      <p>Bluetooth required careful handling of scanning, connection states, sensor communication, and recovery when a device was not found. The interface also had to stay consistent with the approved designs while remaining responsive on older devices. The logbook introduced a second integration challenge: storing, editing, and retrieving symptom entries in a way that could later connect to the Supabase backend.</p>
-
-      <h4>Quality Assurance</h4>
-      <p>I used manual testing on real iOS and Android devices, accessibility checks with screen readers, performance checks on older hardware, and stakeholder acceptance testing. The definition of done included mentor review, no critical bugs in the tested flows, accessibility validation, and updated documentation. This process also exposed implementation issues that were not visible in the prototype, such as contrast and touch-target inconsistencies.</p>
-
-      <h4>Known Limitations</h4>
-      <p>The alert system uses simulated movement rather than final sensor movement detection, and the backend integration still needs to connect logging and alerts to the wider platform. ECG data volume can create lag on-device, the movement matrix from a previous intern is not yet integrated, and broader testing across iOS and Android devices is still recommended. The emergency-contact frontend is designed, but sending alerts requires backend support.</p>
-
-      <h4>Implementation Conclusion</h4>
-      <p>The planned MVP was completed as a functional proof of concept. The Diplora style guide was implemented in Flutter through reusable components, the accessibility standards were carried into code, and the BLoC-based structure supports future development. The result connects the tested design direction to a working application while making the remaining product and platform work explicit for the next team.</p>
+  <section id="handover" class="project-section reveal">
+    <div class="text-column">
+      <h3>Handover &amp; Demo</h3>
+      <p style="color: white; margin-top: 1rem;">I documented the Flutter component patterns, BLoC flow, BLE state handling, local/Supabase storage layer, and device test notes so another developer could pick up the codebase cleanly.</p>
+      <p style="color: white; margin-top: 1.5rem;">The result is a functional proof of concept: the style guide carried into Flutter through reusable components, the accessibility standards implemented, and a BLoC-based structure ready for the next team.</p>
     </div>
 
     <div class="implementation-demo">
@@ -474,7 +475,6 @@
   <script src="../components/project-page/intro-summary.js" defer></script>
   <script src="../components/project-page/final-columns.js" defer></script>
   <script src="../components/project-page/comparison-matrix.js" defer></script>
-  <script src="../components/project-page/mockup-flow.js" defer></script>
   <script src="../components/project-page/case-study-nav.js" defer></script>
   <script src="../components/staggered-mockup/staggered-mockup.js" defer></script>
   <script src="../js/pages/diplora.js" defer></script>

@@ -9,6 +9,12 @@
 }
 
 #contact .footer-cta {
+  /* The footer is a flex container, so width:auto sized this item to its
+     max-content width — padding included — which pushed the page 6px wider
+     than a 390px viewport. border-box + 100% keeps the padding inside the
+     viewport (and leaves the 900px cap in charge on desktop). */
+  box-sizing: border-box;
+  width: 100%;
   max-width: 900px;
   margin: 0 auto;
   padding: 4.5rem 1.5rem 3.5rem;

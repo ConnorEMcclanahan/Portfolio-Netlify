@@ -1,0 +1,784 @@
+/* Page-specific styles for pages/hubspot.html.
+   Everything here is additive: the shared case-study modules in
+   components/project-page/ still own the phase layout, typography and nav.
+   Only the intro theme (dark, matching the other case studies) and the blocks
+   unique to this page — draft band, pipeline strip, tables, workflow cards,
+   media placeholders — live here. */
+
+/* ---------------------------------------------------------------------------
+   Intro summary — dark presentation, matching Motivate and Philips.
+   intro-summary.css paints the intro white; every case study overrides it.
+--------------------------------------------------------------------------- */
+body.project-page-standard #intro-summary {
+  background: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  padding: 4rem 2rem 5rem;
+}
+
+body.project-page-standard #intro-summary .intro-heading .intro-title,
+body.project-page-standard #intro-summary .intro-heading .intro-lead {
+  color: var(--color-accent) !important;
+}
+
+body.project-page-standard #intro-summary .intro-heading .intro-subtitle,
+body.project-page-standard #intro-summary .intro-overview-title,
+body.project-page-standard #intro-summary .intro-story-block h2,
+body.project-page-standard #intro-summary .intro-meta-item strong {
+  color: var(--color-text) !important;
+}
+
+body.project-page-standard #intro-summary .intro-story-block p,
+body.project-page-standard #intro-summary .intro-meta-item span {
+  color: var(--color-text-muted) !important;
+}
+
+body.project-page-standard #intro-summary .intro-heading .intro-title {
+  font-family: var(--font-display);
+  font-size: 2.4rem !important;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+body.project-page-standard #intro-summary .intro-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+body.project-page-standard #intro-summary .intro-story-list li {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+body.project-page-standard #intro-summary .intro-story-list li::marker {
+  color: var(--color-accent);
+}
+
+body.project-page-standard #intro-summary .intro-story-list strong {
+  color: var(--color-text);
+}
+
+/* ---------------------------------------------------------------------------
+   Draft band — sits under the navbar and carries the "not finished" notice.
+--------------------------------------------------------------------------- */
+/* styles/style.css sets `#top { height: 100vh }` for the homepage hero. The draft
+   band reuses the id so the case-study nav's Top link resolves, so the fixed
+   height is cancelled here and the band hugs its content. */
+.hubspot-hero#top {
+  height: auto;
+  min-height: 0;
+}
+
+.hubspot-hero {
+  position: relative;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--case-line);
+  background: var(--case-bg);
+}
+
+.hubspot-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 2.25rem 2rem 0;
+  box-sizing: border-box;
+}
+
+.hubspot-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hubspot-hero__eyebrow ion-icon {
+  font-size: 1rem;
+}
+
+.hubspot-hero__note {
+  margin: 0;
+  max-width: 80ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--case-muted);
+}
+
+/* Shared pending-content note used across the phases. */
+.cs-draft-note {
+  display: block;
+  margin: 1.5rem 0 0;
+  padding: 0.85rem 1rem 0.85rem 1.1rem;
+  border-left: 2px solid var(--color-accent);
+  border-radius: 0 8px 8px 0;
+  background: rgba(var(--color-accent-rgb), 0.1);
+  font-size: 0.92rem !important;
+  line-height: 1.6;
+  color: var(--case-muted) !important;
+}
+
+.cs-draft-note strong {
+  color: var(--color-accent);
+}
+
+.cs-draft-note .hs-code {
+  white-space: normal;
+}
+
+/* ---------------------------------------------------------------------------
+   Lists — the global `section ul` is a flex row, so page lists opt back in to
+   normal bulleted flow.
+--------------------------------------------------------------------------- */
+body.project-page-standard .hs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+body.project-page-standard .hs-list li {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--case-muted);
+}
+
+body.project-page-standard .hs-list li::marker {
+  color: var(--color-accent);
+}
+
+body.project-page-standard .hs-list strong {
+  color: var(--color-text);
+}
+
+/* ---------------------------------------------------------------------------
+   Pipeline strip — the six stages at a glance above the detail table.
+--------------------------------------------------------------------------- */
+.hs-flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hs-flow__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 1rem 0.85rem 1.1rem;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.35);
+  border-radius: 12px;
+  background: var(--case-surface);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.hs-flow__step:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+.hs-flow__step--flag {
+  border-color: rgba(255, 180, 84, 0.55);
+}
+
+.hs-flow__step--done {
+  border-color: rgba(87, 211, 140, 0.5);
+}
+
+.hs-flow__num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.hs-flow__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.hs-flow__state {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hs-flow__state--open {
+  background: rgba(var(--color-accent-rgb), 0.25);
+  color: #d9c2ff;
+}
+
+.hs-flow__state--closed {
+  background: rgba(87, 211, 140, 0.2);
+  color: #a9f0c6;
+}
+
+.hs-flow__job {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--case-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Tables — stage rules and the custom-property dictionary.
+   Real <table> markup with a screen-reader caption; the wrapper handles the
+   horizontal scroll on narrow screens instead of squeezing four columns.
+--------------------------------------------------------------------------- */
+.hs-table-wrap {
+  margin: 2rem 0 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.3);
+  border-radius: 12px;
+  background: var(--case-surface);
+}
+
+.hs-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* Caption is available to assistive tech but not painted — the visible heading
+   above each table already names it. */
+.hs-table__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hs-table thead th {
+  padding: 0.8rem 1rem;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hs-table tbody th,
+.hs-table tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: top;
+}
+
+.hs-table tbody th {
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hs-table tbody td {
+  color: var(--case-muted);
+}
+
+.hs-table tbody tr:last-child th,
+.hs-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.hs-table tbody tr:hover {
+  background: rgba(var(--color-accent-rgb), 0.07);
+}
+
+/* Inline API names and status chips. */
+.hs-code {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.35);
+  border-radius: 4px;
+  background: rgba(var(--color-accent-rgb), 0.18);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82em;
+  color: #e4d4ff;
+  white-space: nowrap;
+}
+
+.hs-chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hs-chip--open {
+  background: rgba(var(--color-accent-rgb), 0.25);
+  color: #d9c2ff;
+}
+
+.hs-chip--closed {
+  background: rgba(87, 211, 140, 0.2);
+  color: #a9f0c6;
+}
+
+/* ---------------------------------------------------------------------------
+   Automation cards
+--------------------------------------------------------------------------- */
+.hs-workflows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+}
+
+.hs-workflow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.3rem 1.2rem 1.4rem;
+  border: 1px solid var(--case-line);
+  border-radius: 12px;
+  background: var(--case-surface);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.hs-workflow:hover {
+  border-color: rgba(var(--color-accent-rgb), 0.7);
+  transform: translateY(-3px);
+}
+
+.hs-workflow__tag {
+  display: block;
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hs-workflow__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.15rem !important;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.hs-workflow__copy {
+  display: block;
+  margin: 0;
+  font-size: 0.95rem !important;
+  line-height: 1.6;
+  color: var(--case-muted) !important;
+}
+
+.hs-workflow__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.25rem 0 0;
+  padding-left: 1rem;
+  list-style: disc;
+}
+
+.hs-workflow__list li {
+  margin: 0;
+  font-size: 0.9rem !important;
+  line-height: 1.55;
+  color: var(--case-muted);
+}
+
+.hs-workflow__list li::marker {
+  color: var(--color-accent);
+}
+
+.hs-workflow__list strong {
+  color: var(--color-text);
+}
+
+.hs-subhead {
+  margin: 2.5rem 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.3rem !important;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ---------------------------------------------------------------------------
+   Runbook resource card — pending state until the repository exists.
+--------------------------------------------------------------------------- */
+.hs-resource {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px dashed rgba(var(--color-accent-rgb), 0.55);
+  border-radius: 12px;
+  background: rgba(var(--color-accent-rgb), 0.08);
+  text-decoration: none;
+}
+
+.hs-resource--pending {
+  cursor: default;
+}
+
+.hs-resource__icon {
+  display: inline-flex;
+  color: var(--color-accent);
+  font-size: 1.6rem;
+}
+
+.hs-resource__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.hs-resource__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.hs-resource__copy {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--case-muted);
+}
+
+.hs-resource__state {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.5);
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Media placeholders — same framing as the image figures on the other case
+   studies, with the drop-in path printed inside the frame.
+--------------------------------------------------------------------------- */
+.hs-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.hs-media {
+  margin: 0;
+}
+
+.hs-media--wide {
+  margin-top: 1.25rem;
+}
+
+.hs-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  border: 1px dashed rgba(var(--color-accent-rgb), 0.55);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 12px, transparent 12px 24px),
+    var(--case-surface);
+  text-align: center;
+}
+
+.hs-placeholder--video {
+  border-style: solid;
+  border-color: rgba(var(--color-accent-rgb), 0.4);
+}
+
+.hs-placeholder__icon {
+  color: var(--color-accent);
+  font-size: 1.9rem;
+}
+
+.hs-placeholder__label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.hs-placeholder__hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--case-muted);
+  overflow-wrap: anywhere;
+}
+
+.hs-media figcaption {
+  margin-top: 0.6rem;
+  color: var(--case-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive
+--------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .hs-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hs-workflows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  /* The shared intro title carries !important at page level, so the mobile
+     step-down has to be declared here to take effect. */
+  body.project-page-standard #intro-summary .intro-heading .intro-title {
+    font-size: 1.75rem !important;
+  }
+
+  .hubspot-hero__inner {
+    padding: 1.75rem 1.25rem 0;
+  }
+
+  .hs-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hs-workflows {
+    grid-template-columns: 1fr;
+  }
+
+  .hs-media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hs-resource {
+    flex-wrap: wrap;
+  }
+
+  /* Four columns cannot collapse to a phone width without becoming unreadable,
+     so the wrapper scrolls and the table only keeps the minimum that keeps
+     each row coherent. */
+  .hs-table {
+    min-width: 560px;
+  }
+
+  .hs-resource__state {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-flow__step,
+  .hs-workflow {
+    transition: none;
+  }
+
+  .hs-flow__step:hover,
+  .hs-workflow:hover {
+    transform: none;
+  }
+}
+
+/* Six phases instead of five: the shared process strip is a five-column grid,
+   so this page lays it out as two rows of three. Scoped above the 768px
+   breakpoint where responsive.css already stacks the strip. */
+@media (min-width: 769px) {
+  body.project-page-standard .case-study-process__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Conclusion + "You might also like" row.
+   Each case study ships this block in its own page stylesheet (diplora-final.css,
+   motivate.css, fitphone-responsive.css), so the same layout is repeated here
+   rather than pulled into the shared component folder.
+--------------------------------------------------------------------------- */
+.suggestion-row {
+  display: grid;
+  /* minmax(0, 1fr) stops the conclusion column's min-content width from
+     stretching the row past the viewport. */
+  grid-template-columns: 340px minmax(0, 1fr) 340px;
+  gap: 2rem;
+  /* border-box keeps the 100% width honest once the side padding is added,
+     otherwise the sidebar card runs past the right edge on desktop. */
+  box-sizing: border-box;
+  width: 100%;
+  margin: 8rem auto 4rem;
+  padding: 0 2rem;
+}
+
+.suggestion-row > #final-container {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  max-width: 750px;
+  justify-self: center;
+}
+
+.suggestion-row > #final-container,
+.suggestion-row > #suggested-projects {
+  /* Both columns carry .project-section, whose shared rule adds 4rem/2rem of
+     padding and a 1200px cap. Inside this grid that padding pushes each column
+     past its track, so it is reset for the two row children only. */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.suggestion-row > #suggested-projects {
+  grid-column: 3;
+  width: 340px;
+  max-width: none;
+}
+
+/* .final-col sizes itself to max-content up to 700px, which is wider than this
+   row's middle track — inside a section with overflow:hidden that clips the
+   text on both sides. Pin it to the track instead. */
+.suggestion-row #final-container .final-col {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+.suggested-projects-inner {
+  position: sticky;
+  top: 6rem;
+}
+
+.suggested-projects-eyebrow {
+  margin: 0 0 1.5rem;
+  color: var(--color-text) !important;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.suggested-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  /* border-box so the card's own padding stays inside the 340px sidebar track
+     instead of being clipped by the section's overflow. */
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.5rem;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.35);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.suggested-project-card:hover,
+.suggested-project-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 22px rgba(var(--color-accent-rgb), 0.25);
+}
+
+.suggested-project-number {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.suggested-project-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.suggested-project-blurb {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.suggested-project-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(var(--color-accent-rgb), 0.14), transparent 72%),
+    rgba(255, 255, 255, 0.04);
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 768px) {
+  .suggestion-row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 6rem auto 2rem;
+    padding: 0 1.25rem;
+  }
+
+  .suggestion-row > #final-container {
+    grid-column: 1;
+  }
+
+  .suggestion-row > #suggested-projects {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .suggested-projects-inner {
+    position: static;
+  }
+}

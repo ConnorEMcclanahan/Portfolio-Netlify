@@ -85,35 +85,6 @@
     font-size: 0.98rem !important;
   }
 
-  .project-showcase__meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-
-  .project-showcase__tags {
-    margin-top: 4px;
-    margin-left: 0;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 6px;
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    white-space: nowrap;
-  }
-
-  .project-showcase__tags::-webkit-scrollbar {
-    display: none;
-  }
-
-  .project-showcase__tags .tag {
-    font-size: 0.72rem;
-    padding: 4px 8px;
-  }
-
   .about-section {
     padding: 4rem 1.25rem;
   }
@@ -147,5 +118,107 @@
 
   .hero h1 {
     font-size: 2.5em !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Positioning blocks (hero role line, supporting sentence, CTAs) and the
+   grouped showcase. Appended as its own block so the file's original cascade
+   order above stays untouched.
+--------------------------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  /* Kicker: one balanced two-line block instead of a flex row that left a
+     single orphaned word on narrow screens. */
+  .hero-role {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .hero-sub {
+    margin-bottom: 1.6rem;
+    font-size: 0.98rem;
+    /* A step brighter than the desktop muted grey so it holds up over the globe. */
+    color: #d4d4d8;
+  }
+
+  /* Keep the two CTAs on one row so the hero stays compact above the chevron. */
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-cta {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Globe: push it down and right and dim it, so the wireframe and the white
+     arcs sit behind the lower half of the hero rather than through the copy. */
+  #top {
+    overflow: hidden;
+  }
+
+  #top canvas {
+    opacity: 0.3;
+    transform: translate(16%, 24%) scale(1.05);
+    transform-origin: 50% 50%;
+  }
+
+  /* Soft dark wash directly behind the text as a second guard, since the globe
+     is drawn behind the copy but above the page background. */
+  .hero__content::before {
+    content: '';
+    position: absolute;
+    inset: -1.25rem -0.75rem;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 20px;
+    background: radial-gradient(120% 100% at 12% 30%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0) 80%);
+  }
+
+  /* Sized so the longest label (Design, Programming & Implementation) still
+     fits one phone-width line instead of wrapping under itself. */
+  .project-showcase__group-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Six stage columns do not fit a phone width, so the board wraps to two rows
+     of three instead of shrinking the labels past legibility, and the two
+     panels stack underneath it. */
+  .hubspot-preview__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .hubspot-preview__panels {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .hubspot-preview__title {
+    font-size: 0.85rem;
+  }
+
+  /* The branch strip is the first thing to go on a phone: the board, the
+     properties and the automations already carry the story, and keeping it
+     would push the card's title a full screen down. */
+  .hubspot-preview__branch {
+    display: none;
+  }
+}
+
+
+/* Phones: the hero title's last line ("reliable systems.") is one long italic
+   word pair, and at 2.5em it ran past the right edge below ~430px. The step
+   down keeps the display size without letting the line clip. */
+@media screen and (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(1.75rem, 8.4vw, 2.15rem) !important;
   }
 }

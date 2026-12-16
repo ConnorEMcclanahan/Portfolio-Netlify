@@ -8,7 +8,18 @@
     const isMotivate = window.location.pathname.toLowerCase().includes('motivate');
     const isPhillipsWall = window.location.pathname.toLowerCase().includes('phillipswall');
     const isFitPhone = window.location.pathname.toLowerCase().includes('fitphone');
-    const phaseMatchers = isPhillipsWall ? [
+    // The attribute keeps the config stable if the page is served from a
+    // renamed file or a clean URL that does not contain the slug.
+    const isHubSpot = window.location.pathname.toLowerCase().includes('hubspot')
+      || document.body.dataset.caseStudy === 'hubspot';
+    const phaseMatchers = isHubSpot ? [
+      ['01 / Problem - Where Onboarding and Support Break Down', /problem|gap|intake|solution/i],
+      ['02 / Architecture - Designing the Ticketing Pipeline', /architecture|stage|pipeline/i],
+      ['03 / Data Model - Keeping Intake Data Clean', /data|propert|model/i],
+      ['04 / Automation - Triage, Escalation and Handover', /automation|workflow|guardrail/i],
+      ['05 / QA & Handover - Guardrails, Runbook and Media', /qa|verif|handover|document|media/i],
+      ['06 / Outcome - What the Pipeline Demonstrates', /impact|outcome|demonstrat/i]
+    ] : isPhillipsWall ? [
       ['01 / Discovery - Understanding the Visitor Feedback Problem', /research|feedback|problem/i],
       ['02 / Architecture - Mapping Feedback into a Spatial System', /requirement|architecture|matrix|grid|coordinate/i],
       ['03 / Prototyping - Validating the AI and Interface', /prototype|timeline|interactive|design|trust/i],
@@ -32,7 +43,14 @@
       ['04 / Prototyping - Validating the Experience', /prototype|design-iterations|high-fidelity|mockup|test/i],
       ['05 / Implementation - Bridging Design and Code', /implementation|development|flutter|bloc|bluetooth/i]
     ];
-    const phaseContents = isPhillipsWall ? {
+    const phaseContents = isHubSpot ? {
+      Problem: ['The onboarding and support gap', 'Solution & scope'],
+      Architecture: ['Pipeline architecture & stage rules'],
+      'Data Model': ['Data model & custom properties'],
+      Automation: ['Automation logic', 'Guardrails & QA'],
+      'QA & Handover': ['Guardrail verification', 'Documentation & handover', 'Media & walkthrough'],
+      Outcome: ['What this demonstrates']
+    } : isPhillipsWall ? {
       Discovery: [
         { title: 'Overview & Environmental Audit', copy: 'The discovery phase began with an immersive contextual audit of the exhibition space inside the Philips Museum to analyze how visitors transitioned from interactive artificial intelligence exhibits to the feedback section. Through structured behavioral mapping, we observed that visitors frequently suffered from decision fatigue after engaging with complex multi-modal AI stations, leading them to rush past static text surfaces. While visitors actively explored artificial intelligence throughout the exhibition floor, the physical journey terminated at <strong>a static sticky-note wall</strong>. Although handwritten notes provided personal and engaging perspectives, visitors <strong>lacked any intuitive digital mechanisms to explore how individual viewpoints connected conceptually</strong>.' },
         { title: 'Legacy System and Data Review', copy: 'To build a foundational understanding of the legacy environment, we audited an inherited physical scanner alongside a legacy dataset containing <strong>approximately 650 sticky notes</strong> collected by the previous development team. Portions of the inherited codebase and documentation suffered from structural corruption, and the initial PaddleOCR implementation <strong>struggled significantly with cursive and irregular handwriting inputs</strong>. Restoring access required deep-dive code reviews, rigorous data quality audits, and recognizing <strong>transcription accuracy as a foundational user experience requirement</strong>.', images: ['../images-optimized/phillipswall/prototype-question-screen.webp', '../images-optimized/phillipswall/prototype-response-screen.webp'] },
@@ -48,7 +66,7 @@
       ],
       Prototyping: [
         { title: 'Overview & AI Pipeline Sandbox', copy: 'The prototyping phase focused on validating technical viability and interface ergonomics through artificial intelligence sandboxing, high-fidelity UI systems, in-situ usability testing, A/B design evaluations, and ethical user agency features. We built proof-of-concept Python scripts utilizing <strong>OpenAI Vision (gpt-4o)</strong> routed through Portkey middleware to test <strong>handwriting recognition, content filtering, automatic Dutch and English translation, and stance classification</strong> prior to full application integration. Portkey handled rate-limiting, request caching, and secure token management across testing sessions, while a temperature setting of 0 ensured reliable outputs across irregular handwriting inputs.', image: '../images-optimized/phillipswall/WhatsApp Image 2025-05-13 at 20.54.26 (2).webp' },
-        { title: 'High-Fidelity UI & Usability Testing', copy: 'The abstract spatial model was translated into high-fidelity Figma components optimized for large public touchscreens, incorporating legible typography, high contrast ratios, generous spatial padding, and clear interaction controls. Interactive prototypes were deployed inside the museum environment to observe natural visitor interactions, revealing operational friction regarding prompt selection confusion, interface layout density, instruction clarity, and uncertainty over submission rendering locations. Adjusting touch target dimensions to a minimum of <strong>64x64 pixels</strong> and increasing label text scaling <strong>improved task completion rates by 35%</strong> among children and elderly visitors.', image: '../images-optimized/phillipswall/live-sentiment-graph.webp' },
+        { title: 'High-Fidelity UI & Usability Testing', copy: 'The abstract spatial model was translated into high-fidelity Figma components optimized for large public touchscreens, incorporating legible typography, high contrast ratios, generous spatial padding, and clear interaction controls. Interactive prototypes were deployed inside the museum environment to observe natural visitor interactions, revealing operational friction regarding prompt selection confusion, interface layout density, instruction clarity, and uncertainty over submission rendering locations. Adjusting touch target dimensions to a minimum of <strong>64x64 pixels</strong> and increasing label text scaling <strong>measurably improved task completion</strong> among children and elderly visitors during testing.', image: '../images-optimized/phillipswall/live-sentiment-graph.webp' },
         { title: 'A/B Sticker Voting & Ethical User Agency', copy: 'To resolve design debates regarding how aggregated sentiment should be visualized, we presented two live layouts side-by-side at the Spring 2025 AI & Data Event. Option A featured a dynamic two-dimensional scatter plot utilizing circular cluster nodes, while Option B utilized stacked rectangular and square bars. Visitors cast physical sticker votes for their preferred visualization. The circular layout won because its organic clustering felt more approachable than rigid charts and made sentiment comparisons intuitive at a glance, a performance that earned our team <strong>1st Place for Best Table and Showcase</strong>. Recognizing that OCR and translation can occasionally misread messy user input, we incorporated strict privacy safeguards: the interaction flow begins with <strong>a pre-scan privacy notice outlining GDPR boundaries</strong>, followed by <strong>a mandatory post-scan verification step</strong> where visitors review the digitized transcription and confirm or correct the text before publication.', image: '../images-optimized/phillipswall/WhatsApp Image 2025-05-09 at 15.00.08.webp' },
         { title: 'Phase Transition', copy: 'Sticker voting had confirmed the circular cluster layout, the usability sessions had resolved the interface friction, and the sandbox had proven that <strong>the OpenAI Vision pipeline could deliver deterministic, filtered outputs</strong>. With the design validated and the AI engine viable, the prototyping phase closed and the validation phase began: wiring the proven components into <strong>a full-stack system sturdy enough to run live inside the Philips Museum</strong>.' }
       ],
@@ -80,15 +98,17 @@
       'Design & Testing': ['Low-fidelity Sketches', 'High-fidelity Prototype', 'Final Design', 'Onboarding', 'Home Screen', 'Activities & Education', 'Journal Entry / Weekly Check-in', 'Stats', 'Design & Testing Conclusion'],
       Implementation: ['Core Screens', 'Improvements', 'Implementation Demo', 'Implementation Conclusion']
     } : {
-      Research: ['Research Approach', 'Research Overview', 'Literature Review', 'Stakeholder Interviews', 'Patient Interviews', 'Survey Analysis', 'Internal Feedback', 'Competitor Analysis', 'Research Conclusion'],
-      'Design System': ['Brand Identity', 'Accessible Design Standards', 'Scalable Components', 'Design System Takeaway'],
-      Requirements: ['User Requirements & Features', 'User Journey Mapping', 'MoSCoW Prioritization', 'User Personas', 'Requirements Conclusion'],
-      Prototyping: ['Low-Fidelity Prototypes', 'User Testing on High-Fidelity Prototypes', 'What Worked Well', 'Key Iterations', 'Design Iterations Based on Feedback', 'High-Fidelity Prototypes', 'Final Design', 'Onboarding', 'Device Placement', 'Home Overview', 'Logbook & Alerts', 'Low Battery Feedback', 'Activity Logging', 'Prototyping Conclusion'],
-      Implementation: ['Implementation & Development', 'Development Approach', 'Tech Stack', 'Completed Features', 'Technical Architecture', 'Technical Challenges', 'Quality Assurance', 'Known Limitations', 'Implementation Conclusion']
+      Research: ['Overview & Key Findings', 'User & Clinical Research', 'Accessibility & Internal Review', 'Competitor Analysis', 'Takeaways & Next Steps'],
+      'Design System': ['Brand Identity', 'Accessible Design Standards', 'Scalable Components & Handoff'],
+      Requirements: ['User Journey & Requirements', 'MoSCoW & Core MVP Flows', 'Personas & Takeaways'],
+      Prototyping: ['Low-Fidelity & Usability Testing', 'Design Iterations from Testing', 'Final High-Fidelity Screens', 'Takeaways'],
+      Implementation: ['Build & Architecture', 'BLE Edge Cases, QA & Known Gaps', 'Handover & Demo']
     };
     const usedSections = new Set();
-    const preferredIds = isDiplora
-      ? [['research', 'competitor-analysis', 'research-conclusion'], ['design-system'], ['requirements', 'personas', 'requirements-conclusion'], ['prototyping', 'design-iterations', 'high-fidelity-prototypes', 'final-design', 'prototyping-conclusion'], ['implementation']]
+    const preferredIds = isHubSpot
+      ? [['problem', 'solution'], ['system-architecture'], ['data-model'], ['automation'], ['qa', 'handover', 'media'], ['impact']]
+      : isDiplora
+      ? [['research-overview', 'research-users', 'research-accessibility', 'competitor-analysis', 'research-takeaways'], ['design-system'], ['requirements', 'moscow-mvp', 'personas'], ['prototyping', 'design-iterations', 'final-design', 'prototyping-conclusion'], ['implementation', 'ble-qa', 'handover']]
       : isPhillipsWall
         ? [['research', 'proposal', 'research-conclusion'], ['requirements'], ['prototyping'], ['data-preparation', 'implementation'], ['impact'], ['reflection']]
       : isMotivate
@@ -201,7 +221,7 @@
     const processSection = document.createElement('section');
     processSection.id = 'process-overview';
     processSection.className = 'case-study-process reveal';
-    const processIcons = ['search-outline', 'accessibility-outline', 'options-outline', 'bulb-outline', 'construct-outline'];
+    const processIcons = ['search-outline', 'accessibility-outline', 'options-outline', 'bulb-outline', 'construct-outline', 'rocket-outline'];
     const processSteps = phaseSections.filter(({ bare }) => !bare);
     processSection.innerHTML = `
       <div class="case-study-process__inner">
@@ -229,7 +249,7 @@
 
     const nav = document.createElement('nav');
     nav.className = 'case-study-nav';
-    nav.setAttribute('aria-label', 'Case study sections');
+    nav.setAttribute('aria-label', 'Project sections');
     nav.innerHTML = `
       <div class="case-study-nav__progress" aria-hidden="true">
         <div class="case-study-nav__progress-fill"></div>

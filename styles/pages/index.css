@@ -19,6 +19,10 @@ section {
 }
 
 #top {
+  /* height:auto overrides the 100vh height inherited from styles/style.css so
+     the taller hero (role line + supporting sentence + CTAs) grows the section
+     instead of overflowing it. */
+  height: auto;
   min-height: 100vh;
   display: block;
   position: relative;
@@ -289,32 +293,6 @@ section {
   line-height: 1.68;
   color: rgba(255, 255, 255, 0.72);
   max-width: 54ch;
-}
-
-.project-showcase__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.project-showcase__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* Bulma's own .tag paints its text a mid grey (#4a4a4a). On the dark glass
-   background here that left the labels nearly invisible, so the colour is
-   stated explicitly and the chips read as white text on a soft white fill. */
-.project-showcase__tags .tag {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--color-text);
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 0.78rem;
-  white-space: nowrap;
 }
 
 /* The date range now sits on its own line directly under the title, above the
@@ -768,6 +746,18 @@ section {
   transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
 }
 
+/* The portrait is a link to LinkedIn, so it needs to behave like a block and
+   show a clear focus ring for keyboard users. */
+a.about-portrait {
+  display: block;
+  text-decoration: none;
+}
+
+a.about-portrait:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
 .about-portrait.loaded {
   opacity: 1;
   transform: scale(1) translateY(0);
@@ -850,6 +840,9 @@ section {
   height: 260px;
 }
 
+/* Silhouette outline traced around the person in the photo. It ships hidden:
+   the stroke sits at zero opacity until the photo is hovered or focused, so the
+   portrait blends into the card at rest and the accent line is a hover reward. */
 .portrait-container .portrait-outline {
   position: absolute;
   inset: 0;
@@ -863,7 +856,7 @@ section {
 .portrait-container .portrait-outline path {
   stroke: #6E07F3;
   stroke-width: 2px;
-  stroke-opacity: 0.18;
+  stroke-opacity: 0;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke-opacity 0.45s ease, stroke-width 0.45s ease, filter 0.45s ease;
@@ -877,8 +870,8 @@ section {
 }
 
 /* Zoom the portrait in slightly so the figure fills the frame more and the
-   torso sits more central. The outline SVG shares the same transform, which
-   keeps the silhouette locked to the photo. */
+   torso sits more central. The outline SVG shares the transform so the
+   silhouette stays locked to the photo. */
 .portrait-container img,
 .portrait-container .portrait-outline {
   transform: scale(1.25);
@@ -934,3 +927,507 @@ section {
   font-size: 1rem;
 }
 
+
+/* ---------------------------------------------------------------------------
+   Hero positioning blocks
+   The role line, supporting sentence and CTAs sit under the existing title.
+   Styling is borrowed from components already on the page: the role line uses
+   the badge/eyebrow recipe, the sentence uses .project-showcase__desc metrics,
+   and the buttons reuse the footer's pill treatment.
+--------------------------------------------------------------------------- */
+.hero-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.1rem;
+  font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hero-sub {
+  display: block;
+  max-width: 74ch;
+  margin: 0 0 2rem;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.7;
+  /* Two even lines that stop short of the globe instead of one long first
+     line running underneath it. */
+  text-wrap: balance;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hero-cta:hover,
+.hero-cta:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.hero-cta--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.hero-cta--primary:hover,
+.hero-cta--primary:focus-visible {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+
+/* Quiet group label inside the showcase. It reuses the footer eyebrow recipe
+   (#contact .footer-cta__eyebrow): 0.75rem, 700, wide tracking, uppercase,
+   muted white — so the split reads as part of the existing type system rather
+   than a new heading block. */
+.project-showcase__group-label {
+  display: block;
+  margin: 0;
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+  color: rgba(255, 255, 255, 0.62);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* The row above already ends with its own bottom rhythm, so the label needs no
+   extra top margin: the label sits closer to the row it introduces, which is
+   what makes the grouping read. */
+
+/* A labelled row does not need its full top rhythm a second time. */
+.project-showcase__group-label + .project-showcase__row {
+  padding-top: clamp(1.25rem, 3vh, 2rem);
+}
+
+/* While the HubSpot group is hidden there is no label above the first row, so
+   it keeps the short lead-in instead of opening with a second full row gap. */
+.project-showcase > .project-showcase__row:first-of-type {
+  padding-top: clamp(1.25rem, 3vh, 2rem);
+}
+
+/* ---------------------------------------------------------------------------
+   HubSpot app-window preview
+   A CSS-only mockup of the sandbox rather than a single board: window chrome,
+   the six-stage pipeline, the ticket properties those stages enforce, and the
+   three automations. It stands in for the screenshot until one exists (see the
+   commented image slot in index.html).
+--------------------------------------------------------------------------- */
+.project-showcase__media--board {
+  --preview-w: min(100%, 690px);
+}
+
+.hubspot-preview {
+  width: var(--preview-w);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.45);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(var(--color-accent-rgb), 0.2), transparent 60%),
+    var(--color-surface);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+}
+
+.project-showcase__media-link:hover .hubspot-preview,
+.project-showcase__media-link:focus-visible .hubspot-preview {
+  transform: translateY(-6px);
+  border-color: var(--color-accent-light);
+}
+
+.hubspot-preview__window {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Window chrome */
+.hubspot-preview__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hubspot-preview__dots {
+  display: inline-flex;
+  gap: 5px;
+  flex: none;
+}
+
+.hubspot-preview__dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hubspot-preview__tab {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hubspot-preview__env {
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+
+/* Board header */
+.hubspot-preview__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1rem 0.8rem;
+}
+
+.hubspot-preview__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.hubspot-preview__pills {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.hubspot-preview__pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(var(--color-accent-rgb), 0.85);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.hubspot-preview__pill--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Pipeline columns */
+.hubspot-preview__cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0 1rem;
+}
+
+.hubspot-preview__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.6rem 0.4rem 0.65rem;
+  border-radius: 9px;
+  border-top: 2px solid rgba(var(--color-accent-rgb), 0.75);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.hubspot-preview__col--flag {
+  border-top-color: #ffb454;
+}
+
+.hubspot-preview__col--done {
+  border-top-color: #57d38c;
+}
+
+.hubspot-preview__label {
+  min-height: 2.2em;
+  font-size: 0.55rem;
+  line-height: 1.15;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hubspot-preview__card {
+  display: block;
+  height: 0.8rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hubspot-preview__card--enterprise {
+  background: var(--color-accent);
+}
+
+.hubspot-preview__chip {
+  align-self: center;
+  margin-top: 0.1rem;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
+}
+
+.hubspot-preview__chip--accent {
+  background: rgba(var(--color-accent-rgb), 0.3);
+  color: #dcc6ff;
+}
+
+.hubspot-preview__chip--warn {
+  background: rgba(255, 180, 84, 0.22);
+  color: #ffd39b;
+}
+
+.hubspot-preview__chip--done {
+  background: rgba(87, 211, 140, 0.2);
+  color: #a9f0c6;
+}
+
+/* Ticket properties + automations */
+.hubspot-preview__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hubspot-preview__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+}
+
+.hubspot-preview__panel-title {
+  margin-bottom: 0.15rem;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hubspot-preview__prop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+  font-size: 0.64rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.hubspot-preview__prop:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hubspot-preview__prop span:last-child {
+  color: rgba(255, 255, 255, 0.9);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hubspot-preview__prop .is-accent {
+  color: #dcc6ff;
+}
+
+.hubspot-preview__prop .is-ok {
+  color: #a9f0c6;
+}
+
+.hubspot-preview__prop .is-warn {
+  color: #ffd39b;
+}
+
+.hubspot-preview__auto {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.64rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.hubspot-preview__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #57d38c;
+  box-shadow: 0 0 0 3px rgba(87, 211, 140, 0.14);
+}
+
+/* Triage branch: the tier decision the first workflow makes */
+.hubspot-preview__branch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0 1rem 1rem;
+  padding: 0.85rem 0.9rem 0.9rem;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.22);
+  border-radius: 10px;
+  background: rgba(var(--color-accent-rgb), 0.07);
+}
+
+.hubspot-preview__branch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.hubspot-preview__node {
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.55rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+
+.hubspot-preview__node--enterprise {
+  border-color: rgba(var(--color-accent-rgb), 0.6);
+  background: rgba(var(--color-accent-rgb), 0.24);
+  color: #e6d6ff;
+}
+
+.hubspot-preview__arrow {
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Tier legend */
+.hubspot-preview__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  padding: 0.7rem 1rem 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.5rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.hubspot-preview__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hubspot-preview__key::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.hubspot-preview__key--enterprise::before {
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta,
+  .hubspot-preview {
+    transition: none;
+  }
+
+  .hero-cta:hover,
+  .hero-cta:focus-visible,
+  .project-showcase__media-link:hover .hubspot-preview {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   About: skills chips
+--------------------------------------------------------------------------- */
+/* Skills row: the same frosted chip the project tags and capability pills use,
+   so the About section ends with a familiar element instead of a labelled list. */
+.about-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.about-skills li {
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+}
+
+/* Desktop: the portrait becomes a column instead of a float, so the copy gets a
+   clean measure instead of wrapping around the photo. */
+@media screen and (min-width: 769px) {
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+    max-width: 1040px;
+  }
+
+  .about-portrait {
+    float: none;
+    margin: 0;
+  }
+
+  .about-copy {
+    padding-top: 0;
+  }
+}

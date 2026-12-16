@@ -1,20 +1,23 @@
 # Connor McClanahan Portfolio
 
-A personal portfolio site showcasing UI/UX and front-end development work, with detailed case-study pages for internship, university, and minor projects.
+A personal portfolio for implementation, application support, QA and frontend/app development work, with detailed project pages for internship, university and self-directed systems work.
 
 ## Overview
 
 This repository contains a static multi-page portfolio built with HTML, CSS, and vanilla JavaScript, deployed on Netlify straight from the repository root — no build step, bundler, or package manager required.
 
-The site is assembled from small self-contained components (each ships its own CSS + JS), shared case-study modules that build every project page, and page-specific scripts/styles for anything unique to a single page.
+The site is assembled from small self-contained components (each ships its own CSS + JS), shared project-page modules that build every project page, and page-specific scripts/styles for anything unique to a single page.
 
 ## Pages
 
-- Home (includes the About section): `index.html`
+- Home (hero, "What I do" capability summary, project showcase and About section): `index.html`
 - Diplora — ECG companion app (internship): `pages/diplora.html`
 - Philips — AI-powered museum feedback wall (AI for Society minor): `pages/phillipswall.html`
 - Fontys FitPhone — community wellness app: `pages/fitphone.html`
 - Motivate — factory-floor PWA: `pages/motivate.html`
+- HubSpot — SaaS onboarding & support ticketing pipeline (draft scaffold): `pages/hubspot.html`
+
+The showcase opens straight into Diplora, Motivate, Philips and FitPhone (the quiet group labels return with the HubSpot entry). The HubSpot build is deliberately **not listed on the homepage** while it is still a draft: the page carries the full project structure with pending-media placeholders and is marked `noindex` until the sandbox build, runbook and walkthrough are finished. Its card markup is parked in [`docs/hubspot/index-card.html`](docs/hubspot/index-card.html) ready to paste back, and the build record lives in [`docs/hubspot/sandbox-build.md`](docs/hubspot/sandbox-build.md).
 
 Legacy URLs (e.g. `/about`, `/thankyou`, `/drawphone`) are 301-redirected to the homepage through Netlify's `_redirects` file.
 
@@ -34,11 +37,11 @@ Legacy URLs (e.g. `/about`, `/thankyou`, `/drawphone`) are 301-redirected to the
 │   ├── navbar/
 │   ├── footer/
 │   ├── loading-screen/          # Fade-out loading screen
-│   ├── custom-cursor/           # Custom cursor on case-study pages
+│   ├── custom-cursor/           # Custom cursor on project pages
 │   ├── scroll-cue/
 │   ├── device-cascade/          # Cascading phone/tablet mockups
 │   ├── staggered-mockup/        # Staggered wave of device screens
-│   └── project-page/            # Shared case-study section modules
+│   └── project-page/            # Shared project-page section modules
 ├── images/
 │   ├── diplora/
 │   ├── mockups/                 # Homepage mockup fans (home, activity, journal, ...)
@@ -48,7 +51,7 @@ Legacy URLs (e.g. `/about`, `/thankyou`, `/drawphone`) are 301-redirected to the
 │   ├── pages/                   # Page-specific scripts (incl. Philips wall demos)
 │   ├── script.js
 │   └── vantaglobe.js            # Vanta globe for the hero
-├── pages/                       # Case-study pages
+├── pages/                       # Project pages
 ├── pdfs/                        # Resume, research and project documents
 ├── styles/
 │   ├── pages/                   # Page-specific stylesheets
@@ -82,11 +85,11 @@ The site deploys to Netlify by connecting this repository and publishing from th
 ## Architecture Notes
 
 - Components in `components/` are self-contained: each ships its own CSS and JS and can be dropped into any page.
-- Case-study pages are assembled from shared modules in `components/project-page/` (intro summaries, comparison tables/matrices, split insights, mockup flows, final columns, case-study navigation, and Figma embeds) so every project page stays consistent.
+- Project pages are assembled from shared modules in `components/project-page/` (intro summaries, comparison tables/matrices, split insights, mockup flows, final columns, section navigation, and Figma embeds) so every project page stays consistent. Internal files, CSS classes and the `data-case-study` attribute keep the original `case-study-*` names; only the user-facing wording is "project".
 - Page-specific behavior lives in `js/pages/`; page-specific styling lives in `styles/pages/`.
-- Shared case-study CSS loads through an ordered import entry point and is split by responsibility. See [the case-study editing guide](components/project-page/README.md) for file ownership and cascade constraints.
+- Shared project-page CSS loads through an ordered import entry point and is split by responsibility. See [the project-page editing guide](components/project-page/README.md) for file ownership and cascade constraints.
 - Run `python scripts/validate-project-css.py` to check shared stylesheet imports and local HTTP delivery without installing dependencies.
-- The Philips case study embeds an interactive parallax version of the feedback wall (`js/pages/phillipswall-demo.js`), and the homepage shows an auto-playing mini version inside a TV mockup (`js/pages/index-phillips-tv.js`).
+- The Philips project page embeds an interactive parallax version of the feedback wall (`js/pages/phillipswall-demo.js`), and the homepage shows an auto-playing mini version inside a TV mockup (`js/pages/index-phillips-tv.js`).
 
 ## Author
 

@@ -11,12 +11,13 @@
 
     const metaLabels = [
       ['Role', /role/i],
+      ['Company', /company|client|organi[sz]ation/i],
       ['Context', /context/i],
       ['Timeline', /duration|timeline/i],
       ['Tools Used', /tools|tech|stack|design/i],
       ['GitHub', /github|repository|source/i]
     ];
-    const accentLabels = new Set(['Role', 'Context', 'Timeline', 'Tools Used', 'GitHub']);
+    const accentLabels = new Set(['Role', 'Company', 'Context', 'Timeline', 'Tools Used', 'GitHub']);
     const metaItems = metaLabels
       .map(([label, matcher]) => {
         const item = (data.meta || []).find((candidate) => matcher.test(candidate.label));

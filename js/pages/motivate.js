@@ -3,9 +3,10 @@ const introSummaryData = {
   subtitle: 'Creating clearer work instructions for factory teams',
   lead: 'An intuitive tool embedded in Motivate\u0027s Platform Management Tool (PMT) that streamlines standard work instructions for factory environments.',
   meta: [
-    { label: 'Role', value: 'UX/UI Designer and Front-end Developer' },
+    { label: 'Role', value: 'Vue.js Developer & UI/UX Designer' },
+    { label: 'Company', value: 'motivate.nl', href: 'https://motivate.nl' },
     { label: 'Context', value: 'Internship' },
-    { label: 'Timeline', value: 'Feb 19 - Jun 28, 2024 (18 weeks)' },
+    { label: 'Timeline', value: 'Feb 2024 – Jan 2025 (18-week internship, then continued frontend work)' },
     { label: 'Tools Used', value: 'Vue 3, PDF.js, Node.js, Figma' }
   ],
   story: {
