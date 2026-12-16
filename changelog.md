@@ -200,7 +200,7 @@
 
 **Version 44 : Broadened the site for implementation, support, QA and development roles**
 - Hero role line now reads Implementation · Application Support · QA · Frontend Development, with the subcopy cut to two balanced lines and no capability row under the buttons, so nothing competes with the headline or the globe
-- About rewritten as four plain-spoken paragraphs (Fontys background and UK move, the Diplora and Motivate internships, the roles being targeted, life outside work), keeping the skill chips and GitHub/Email links and sitting the portrait in its own column; the purple silhouette outline around the portrait was removed
+- About rewritten as four plain-spoken paragraphs (Fontys background and UK move, the Diplora and Motivate internships, the roles being targeted plus the two HubSpot certificates, life outside work), keeping the skill chips and GitHub/Email links and sitting the portrait in its own column; the purple silhouette outline around the portrait was removed
 - Homepage cards say "View project" and their copy leads with the engineering work: BLE and device testing, approval and version control, OpenAI Vision and analytics, cross-platform release; the per-card tag rows were removed to keep the listings quiet
 - Card copy rewritten to open with what was built (Flutter companion app, instruction and version-control tool, AI feedback wall, shipped wellness app) and the practical work behind it, in the owner's own wording
 - The HubSpot card and its "Systems & Implementation" label are hidden from the homepage until that project is finished (the page itself stays online but `noindex`); its markup is parked in `docs/hubspot/index-card.html` so it can be pasted back in one step
