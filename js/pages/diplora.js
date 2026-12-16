@@ -3,7 +3,7 @@ const introSummaryData = {
   subtitle: 'Mobile health monitoring for older adults',
   lead: 'An Accessible ECG Sensor Companion',
   meta: [
-    { label: 'Role', value: 'UX/UI Designer and Front-end Developer' },
+    { label: 'Role', value: 'Flutter Developer & UI/UX Designer' },
     { label: 'Timeline', value: 'September 2025 - January 2026' },
     { label: 'Stack', value: 'Flutter, Dart, Bluetooth BLE, Figma' },
     { label: 'Deliverables', value: 'Research, Personas, Prototype, MVP' },

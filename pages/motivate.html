@@ -4,7 +4,8 @@
   <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Motivate | Standard-Work Portfolio</title>
+  <title>Motivate — Instruction Creation Tool (Vue 3) | Connor McClanahan</title>
+  <meta name="description" content="Motivate internship project: a Vue 3 instruction creation tool for factory teams — shop-floor observation, approval and version-control logic, PDF.js viewing and rollout across plant devices." />
 
   <!-- Favicon & Global CSS -->
   <link rel="icon" type="image/png" href="../images/favicon.png" />
@@ -87,7 +88,7 @@
   <div class="text-column">
     <h3>Manufacturing Research</h3>
     <p>
-      I studied how standard work instructions were created, reviewed, updated, and used across three manufacturing plants. Through contextual inquiries, plant observations, and interviews with operators and engineers, I looked at the practical realities behind the workflow: how people find instructions, how updates are communicated, where version confusion occurs, and what information is needed at the point of work. These findings shaped the ICT around clearer authoring, reliable approval and version control, multimedia support, and access across factory devices.
+      I studied how standard work instructions were created, reviewed, updated, and used across three manufacturing plants, interviewing 12 operators and 8 engineers and observing the work in four different plant contexts. The research looked at the practical realities behind the workflow: how people find instructions, how updates are communicated, where version confusion occurs, and what information is needed at the point of work. Two findings decided the shape of the tool — that 89% of the people we spoke to wanted tablet access at the workstation, and that the most common failure was not a missing document but an out-of-date one. Those findings shaped the ICT around clearer authoring, reliable approval and version control, multimedia support, and access across factory devices.
     </p>
   </div>
 </section>
@@ -203,6 +204,9 @@
   <p>I translated the tested workflow into a <strong>Vue 3 front-end within the existing PMT platform</strong>. The implementation connected <strong>standard creation, multimedia content, approval, document viewing</strong>, and responsive access across factory devices.</p>
   <p>The work focused on turning the validated sequence into a dependable product flow. Managers can begin a standard, add the information and media needed to explain the work, review it before submission, and move it through an approval process. Approved standards can then be viewed from the devices used by factory teams.</p>
   <p>I also worked with <strong>PDF.js and the existing PMT structure</strong> to keep document handling inside the platform rather than sending users back to external tools. The implementation had to balance a richer content workflow with the practical needs of shop-floor use: <strong>fast access, clear status, readable layouts</strong>, and support for different screen sizes.</p>
+  <p>Approval and version control were treated as product logic rather than paperwork. A standard moves from draft to review to approved, only authorised users can approve, request changes or reject it, and the point-of-work view shows <strong>the current approved revision only</strong> — so a revision history exists without a second copy of the instruction living in a shared drive. Submitted standards carry their supporting media and safety requirements with them, which is what keeps the approved revision the single source of truth on the floor.</p>
+  <p>I also worked on site in the plants with operators and engineers, which is where the environment stopped being an abstraction. Noise, glare, gloves and the mix of workstation hardware decided things the design reviews could not, and adapting the tool to those conditions was part of the build rather than a later polish pass.</p>
+  <p>After the internship I continued on the platform as a frontend developer, building features and refining the existing Vue.js codebase.</p>
   <p>The final result is a <strong>functional foundation rather than a disconnected visual prototype</strong>. It supports the <strong>core CRUD and approval workflow</strong> while leaving a clear path for future work such as stronger low-connectivity support, richer editing, analytics, and further validation with factory users.</p>
 
   <h3>PDF Viewer Prototype</h3>

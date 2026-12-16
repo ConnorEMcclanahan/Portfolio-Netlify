@@ -4,7 +4,8 @@
   <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Diplora | Internship Project Portfolio</title>
+  <title>Diplora — ECG Companion App (Flutter/BLE) | Connor McClanahan</title>
+  <meta name="description" content="Diplora internship project: a Flutter ECG companion app for older patients — BLE sensor pairing and connection recovery, accessibility to WCAG 2.1 AA, real-device testing and an engineering handover." />
 
   <!-- Favicon & Global CSS -->
   <link rel="icon" type="image/png" href="../images/favicon.png" />
@@ -393,10 +394,14 @@
       <p>The app flow moves from onboarding and accessibility settings into device pairing, then into a dashboard with persistent battery, connection, and recording status. Symptoms are stored locally through the logbook and the structure is ready for Supabase integration. BLoC separates business logic from the UI, keeping the Flutter codebase maintainable and easier to extend.</p>
 
       <h4>Technical Challenges</h4>
-      <p>Bluetooth required careful handling of scanning, connection states, sensor communication, and recovery when a device was not found. The interface also had to stay consistent with the approved designs while remaining responsive on older devices. The logbook introduced a second integration challenge: storing, editing, and retrieving symptom entries in a way that could later connect to the Supabase backend.</p>
+      <p>Bluetooth was the hardest part of the build. Pairing had to survive a sensor that was out of range, switched off mid-scan, or dropped its connection while a recording was running, so the app models each connection state explicitly (idle, scanning, connecting, connected, recording, disconnected) and every state ends in a plain-language recovery step instead of an indefinite spinner. Recovery was tested by forcing the failure rather than waiting for it: powering the sensor off, walking out of range, and reconnecting mid-logbook entry.</p>
+      <p>The interface also had to stay consistent with the approved designs while remaining responsive on older devices, which exposed layout and performance issues that the prototype could not show. The logbook introduced a second integration challenge: storing, editing, and retrieving symptom entries in a way that could later connect to the Supabase backend without rewriting the local data layer.</p>
 
       <h4>Quality Assurance</h4>
       <p>I used manual testing on real iOS and Android devices, accessibility checks with screen readers, performance checks on older hardware, and stakeholder acceptance testing. The definition of done included mentor review, no critical bugs in the tested flows, accessibility validation, and updated documentation. This process also exposed implementation issues that were not visible in the prototype, such as contrast and touch-target inconsistencies.</p>
+
+      <h4>Handover &amp; documentation</h4>
+      <p>I wrote up the Flutter design system, the WCAG 2.1 AA standards the build was held to, and the known limitations, so the next developer could pick the work up without re-deriving every decision from the code. The BLoC structure, the connection-state handling and the Supabase-ready storage layer are documented alongside the app, together with the manual test notes from real iOS and Android hardware and the sensor the app was built against.</p>
 
       <h4>Known Limitations</h4>
       <p>The alert system uses simulated movement rather than final sensor movement detection, and the backend integration still needs to connect logging and alerts to the wider platform. ECG data volume can create lag on-device, the movement matrix from a previous intern is not yet integrated, and broader testing across iOS and Android devices is still recommended. The emergency-contact frontend is designed, but sending alerts requires backend support.</p>

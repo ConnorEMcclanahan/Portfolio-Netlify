@@ -85,35 +85,6 @@
     font-size: 0.98rem !important;
   }
 
-  .project-showcase__meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-
-  .project-showcase__tags {
-    margin-top: 4px;
-    margin-left: 0;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 6px;
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    white-space: nowrap;
-  }
-
-  .project-showcase__tags::-webkit-scrollbar {
-    display: none;
-  }
-
-  .project-showcase__tags .tag {
-    font-size: 0.72rem;
-    padding: 4px 8px;
-  }
-
   .about-section {
     padding: 4rem 1.25rem;
   }
@@ -207,5 +178,15 @@
      would push the card's title a full screen down. */
   .hubspot-preview__branch {
     display: none;
+  }
+}
+
+
+/* Phones: the hero title's last line ("reliable systems.") is one long italic
+   word pair, and at 2.5em it ran past the right edge below ~430px. The step
+   down keeps the display size without letting the line clip. */
+@media screen and (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(1.75rem, 8.4vw, 2.15rem) !important;
   }
 }

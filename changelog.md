@@ -197,3 +197,16 @@
 - Rewrote the About copy around transferable implementation and support habits (requirements into data models, end-to-end troubleshooting, documentation and non-technical support) while keeping the Fontys, Diplora, Motivate and AI for Society background
 - Added pages/hubspot.html: a draft HubSpot onboarding and support ticketing case study with the full phase structure, pipeline strip, stage and property tables, workflow cards and labelled media placeholders. The page is noindex and its runbook link is a pending card until the sandbox build is documented
 - Registered the new page in components/project-page/case-study-nav.js (own phase config), _redirects and the CSS validator
+
+**Version 44 : Broadened the site for implementation, support, QA and development roles**
+- Hero role line now reads Implementation · Application Support · QA · Frontend Development, with the subcopy cut to two balanced lines and no capability row under the buttons, so nothing competes with the headline or the globe
+- About rewritten as four plain-spoken paragraphs (Fontys background and UK move, the Diplora and Motivate internships, the roles being targeted, life outside work), keeping the skill chips and GitHub/Email links and sitting the portrait in its own column; the purple silhouette outline around the portrait was removed
+- Homepage cards say "View project" ("View project (draft)" for HubSpot) and their copy leads with the engineering work: BLE and device testing, approval and version control, OpenAI Vision and analytics, cross-platform release; the per-card tag rows were removed to keep the listings quiet
+- Project dates aligned with the current CV: FitPhone Jun 2024 – Feb 2025 (four-week build), Motivate Feb 2024 – Jan 2025 (18-week internship plus the frontend work that continued afterwards)
+- Project pages: titles carry the project and name, all five gained meta descriptions, roles read as the real engineering role (Flutter/Vue.js developer), and "case study" wording is now "project" — including the section nav's screen-reader label
+- Diplora: BLE connection-state and recovery detail, plus a handover section covering the design system, WCAG standards, device test notes and known limitations
+- Motivate: grounded observation numbers (3 plants, 4 plant contexts, 12 operators, 8 engineers, 89% wanting tablet access), approval and version-control logic, the on-site adaptation work, and the post-internship frontend contribution
+- Philips: analytics and curation for museum staff, maintenance and handover, and the unverified "35% task completion" figure replaced with a qualitative statement
+- FitPhone: reframed from prototype to shipped App Store / Google Play build, with the debugging, release and MoSCoW scope calls written up
+- pdfs/resume.pdf replaced with the current UK-based IT support and technology consulting CV
+- The hero title no longer clips its last line on phones; README and validator wording updated to match

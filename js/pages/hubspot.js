@@ -5,7 +5,7 @@
 
 const introSummaryData = {
   title: 'End-to-End SaaS Onboarding & Support Ticketing Pipeline',
-  subtitle: 'HubSpot CRM pipeline architecture — draft case study',
+  subtitle: 'HubSpot CRM pipeline architecture — draft project overview',
   lead: 'A ticket pipeline that carries a client from intake to live: conditional stage validation, tier-based triage and SLA routing, stale-ticket escalation, and a documented handover.',
   meta: [
     { label: 'Role', value: 'Technical Implementation and Workflow Architecture' },

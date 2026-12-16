@@ -4,7 +4,8 @@
   <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Philips | AI-Powered Museum Feedback</title>
+  <title>Philips — AI Museum Feedback Wall | Connor McClanahan</title>
+  <meta name="description" content="Philips Museum AI feedback wall: an OpenAI Vision pipeline that transcribes, moderates and scores handwritten visitor notes, a live sentiment visualisation, staff analytics and GDPR safeguards." />
   <link rel="icon" type="image/png" href="../images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -168,6 +169,12 @@
       <h3>Delivery, recognition, and next steps</h3>
       <p>The final prototype <strong>turned a passive feedback wall into an evolving, shared visualization</strong>. Visitors could contribute to the exhibition and compare their perspective with the responses around them, while the museum gained <strong>a more structured way to understand engagement and recurring themes</strong>.</p>
       <p>The project was presented at the Spring 2025 AI & Data Event, where our team won first place for the best table and showcase after demonstrating the working system and testing it with visitors. The Philips Museum also considered the concept for a future exhibition. The next version would benefit from <strong>a dedicated scanning station</strong>, stronger administrative tools, better handling of duplicate answers, broader language support, and <strong>a clearer human-review flow for uncertain classifications</strong>.</p>
+
+      <h4>Analytics and curation for museum staff</h4>
+      <p>Behind the visitor-facing wall sits the part the museum actually operates: <strong>an analytics view</strong> covering scan counts, language distribution, the most-answered prompts and the content the moderation step held back, plus the tools used to curate which questions run. That view replaced the manual sorting of a physical wall — staff can see what visitors are saying and which prompts are working without counting notes by hand, and every automated decision stays visible rather than buried in a pipeline log.</p>
+
+      <h4>Maintenance and handover</h4>
+      <p>The installation had to be maintainable by people who were not on the team. Restoring a partly <strong>corrupted legacy codebase</strong> and its documentation was the first job, and the pipeline was then rebuilt around inspectable stages — transcription, moderation, translation, scoring, storage — so a failure can be traced to one step instead of the whole system. Privacy safeguards are documented with the flow rather than only in the interface: anonymisation happens before storage, no identifiable data is retained, and uncertain classifications route to human review. The handover package covers how to run and curate the wall, what the AI does and does not determine, and the known limitations, including duplicate handling and language coverage.</p>
     </div>
   </section>
 

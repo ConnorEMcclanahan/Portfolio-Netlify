@@ -295,32 +295,6 @@ section {
   max-width: 54ch;
 }
 
-.project-showcase__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.project-showcase__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* Bulma's own .tag paints its text a mid grey (#4a4a4a). On the dark glass
-   background here that left the labels nearly invisible, so the colour is
-   stated explicitly and the chips read as white text on a soft white fill. */
-.project-showcase__tags .tag {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--color-text);
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-
 /* The date range now sits on its own line directly under the title, above the
    description, so the timeline is read before the summary. It stays a <span>
    in the markup and is simply given a line of its own here. */
@@ -854,37 +828,9 @@ section {
   height: 260px;
 }
 
-.portrait-container .portrait-outline {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  overflow: visible;
-}
-
-.portrait-container .portrait-outline path {
-  stroke: #6E07F3;
-  stroke-width: 2px;
-  stroke-opacity: 0.18;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke-opacity 0.45s ease, stroke-width 0.45s ease, filter 0.45s ease;
-}
-
-.portrait-container:hover .portrait-outline path,
-.portrait-container:focus-within .portrait-outline path {
-  stroke-opacity: 0.95;
-  stroke-width: 2.5px;
-  filter: drop-shadow(0 0 4px rgba(110, 7, 243, 0.6)) drop-shadow(0 0 10px rgba(110, 7, 243, 0.3));
-}
-
 /* Zoom the portrait in slightly so the figure fills the frame more and the
-   torso sits more central. The outline SVG shares the same transform, which
-   keeps the silhouette locked to the photo. */
-.portrait-container img,
-.portrait-container .portrait-outline {
+   torso sits more central. */
+.portrait-container img {
   transform: scale(1.25);
   transform-origin: 50% 30%;
 }
@@ -961,10 +907,13 @@ section {
 
 .hero-sub {
   display: block;
-  max-width: 56ch;
+  max-width: 74ch;
   margin: 0 0 2rem;
-  font-size: clamp(1rem, 1.35vw, 1.18rem);
-  line-height: 1.68;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.7;
+  /* Two even lines that stop short of the globe instead of one long first
+     line running underneath it. */
+  text-wrap: balance;
   color: rgba(255, 255, 255, 0.72);
 }
 
@@ -1386,5 +1335,50 @@ section {
   .hero-cta:focus-visible,
   .project-showcase__media-link:hover .hubspot-preview {
     transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   About: skills chips
+--------------------------------------------------------------------------- */
+/* Skills row: the same frosted chip the project tags and capability pills use,
+   so the About section ends with a familiar element instead of a labelled list. */
+.about-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.about-skills li {
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+}
+
+/* Desktop: the portrait becomes a column instead of a float, so the copy gets a
+   clean measure instead of wrapping around the photo. */
+@media screen and (min-width: 769px) {
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+    max-width: 1040px;
+  }
+
+  .about-portrait {
+    float: none;
+    margin: 0;
+  }
+
+  .about-copy {
+    padding-top: 0;
   }
 }
