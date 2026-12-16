@@ -99,7 +99,7 @@
       Implementation: ['Core Screens', 'Improvements', 'Implementation Demo', 'Implementation Conclusion']
     } : {
       Research: ['Overview & Key Findings', 'User & Clinical Research', 'Accessibility & Internal Review', 'Competitor Analysis', 'Takeaways & Next Steps'],
-      'Design System': ['Brand Identity', 'Accessible Design Standards', 'Scalable Components', 'Design System Takeaway'],
+      'Design System': ['Brand Identity', 'Accessible Design Standards', 'Scalable Components & Handoff'],
       Requirements: ['User Requirements & Features', 'User Journey Mapping', 'MoSCoW Prioritization', 'User Personas', 'Requirements Conclusion'],
       Prototyping: ['Low-Fidelity Prototypes', 'User Testing on High-Fidelity Prototypes', 'What Worked Well', 'Key Iterations', 'Design Iterations Based on Feedback', 'High-Fidelity Prototypes', 'Final Design', 'Onboarding', 'Device Placement', 'Home Overview', 'Logbook & Alerts', 'Low Battery Feedback', 'Activity Logging', 'Prototyping Conclusion'],
       Implementation: ['Implementation & Development', 'Development Approach', 'Tech Stack', 'Completed Features', 'Technical Architecture', 'Technical Challenges', 'Quality Assurance', 'Known Limitations', 'Implementation Conclusion']
