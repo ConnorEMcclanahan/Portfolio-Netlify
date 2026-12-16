@@ -102,13 +102,13 @@
       'Design System': ['Brand Identity', 'Accessible Design Standards', 'Scalable Components & Handoff'],
       Requirements: ['User Journey & Requirements', 'MoSCoW & Core MVP Flows', 'Personas & Takeaways'],
       Prototyping: ['Low-Fidelity & Usability Testing', 'Design Iterations from Testing', 'Final High-Fidelity Screens', 'Takeaways'],
-      Implementation: ['Implementation & Development', 'Development Approach', 'Tech Stack', 'Completed Features', 'Technical Architecture', 'Technical Challenges', 'Quality Assurance', 'Known Limitations', 'Implementation Conclusion']
+      Implementation: ['Build & Architecture', 'BLE Edge Cases, QA & Known Gaps', 'Handover & Demo']
     };
     const usedSections = new Set();
     const preferredIds = isHubSpot
       ? [['problem', 'solution'], ['system-architecture'], ['data-model'], ['automation'], ['qa', 'handover', 'media'], ['impact']]
       : isDiplora
-      ? [['research-overview', 'research-users', 'research-accessibility', 'competitor-analysis', 'research-takeaways'], ['design-system'], ['requirements', 'moscow-mvp', 'personas'], ['prototyping', 'design-iterations', 'final-design', 'prototyping-conclusion'], ['implementation']]
+      ? [['research-overview', 'research-users', 'research-accessibility', 'competitor-analysis', 'research-takeaways'], ['design-system'], ['requirements', 'moscow-mvp', 'personas'], ['prototyping', 'design-iterations', 'final-design', 'prototyping-conclusion'], ['implementation', 'ble-qa', 'handover']]
       : isPhillipsWall
         ? [['research', 'proposal', 'research-conclusion'], ['requirements'], ['prototyping'], ['data-preparation', 'implementation'], ['impact'], ['reflection']]
       : isMotivate

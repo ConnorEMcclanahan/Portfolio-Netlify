@@ -372,21 +372,16 @@
 
   <section id="implementation" class="project-section reveal">
     <div class="text-column">
-      <h3>Implementation & Development</h3>
-      <p style="color: white; margin-top: 1rem;">
-        I moved into Agile development once the core direction had been validated. I translated the approved interface into a Flutter MVP, building reusable components and testing the experience on real devices as the product evolved. The implementation focused on a maintainable foundation rather than presenting unfinished clinical functionality as complete.
-      </p>
-
-      <h3>Development Approach</h3>
-      <p style="color: white; margin-top: 1rem;">Work was organized into short sprints with planning, daily progress tracking, reviews, and retrospectives. The first sprint established the Flutter structure, design-system components, onboarding, and accessibility foundations. The following sprint focused on the dashboard, persistent sensor status, device pairing, emergency contact access, and navigation. Later work addressed BLE testing, logbook integration, accessibility refinement, performance, and bug fixing.</p>
+      <h3>Build &amp; Architecture</h3>
+      <p style="color: white; margin-top: 1rem;">I moved into short Agile sprints once the prototype was validated, building a Flutter MVP (iOS &amp; Android) in Dart using BLoC for state separation, FlutterBluePlus for Bluetooth Low Energy, and local storage structured for Supabase integration. The focus was a clean, extensible foundation rather than faking unfinished clinical features.</p>
     </div>
 
-    <!-- Tech Stack & Features -->
+    <!-- Tech Stack -->
     <div class="implementation-tech-stack">
       <div class="implementation-tech-stack__card">
         <h4>Tech Stack</h4>
         <ul style="color: white; list-style: none; padding: 0; margin: 0;">
-          <li style="margin-bottom: 0.8rem;"><strong>Framework:</strong> Flutter (iOS & Android)</li>
+          <li style="margin-bottom: 0.8rem;"><strong>Framework:</strong> Flutter (iOS &amp; Android)</li>
           <li style="margin-bottom: 0.8rem;"><strong>Language:</strong> Dart</li>
           <li style="margin-bottom: 0.8rem;"><strong>Bluetooth:</strong> FlutterBluePlus BLE</li>
           <li style="margin-bottom: 0.8rem;"><strong>State:</strong> BLoC pattern</li>
@@ -394,26 +389,21 @@
         </ul>
       </div>
     </div>
+  </section>
 
-    <div class="implementation-details">
-      <h4>Technical Architecture</h4>
-      <p>The app flow moves from onboarding and accessibility settings into device pairing, then into a dashboard with persistent battery, connection, and recording status. Symptoms are stored locally through the logbook and the structure is ready for Supabase integration. BLoC separates business logic from the UI, keeping the Flutter codebase maintainable and easier to extend.</p>
+  <section id="ble-qa" class="project-section reveal">
+    <div class="text-column">
+      <h3>BLE Edge Cases, QA &amp; Known Gaps</h3>
+      <p style="color: white; margin-top: 1rem;">Bluetooth and real-device reliability took the most debugging. I modeled explicit connection states (idle, scanning, connecting, connected, recording, disconnected) with plain-language recovery steps instead of endless spinners, and tested failure cases directly—turning the sensor off, moving out of range, and reconnecting mid-log.</p>
+      <p style="color: white; margin-top: 1.5rem;">Alongside manual testing on real iOS and Android devices, I ran screen-reader and contrast checks, tested responsiveness on older hardware, and documented known gaps for production: simulated movement alerts rather than final sensor movement logic, pending backend sync for alerts/logs/emergency dispatch, and broader multi-device QA once final hardware arrives.</p>
+    </div>
+  </section>
 
-      <h4>Technical Challenges</h4>
-      <p>Bluetooth was the hardest part of the build. Pairing had to survive a sensor that was out of range, switched off mid-scan, or dropped its connection while a recording was running, so the app models each connection state explicitly (idle, scanning, connecting, connected, recording, disconnected) and every state ends in a plain-language recovery step instead of an indefinite spinner. Recovery was tested by forcing the failure rather than waiting for it: powering the sensor off, walking out of range, and reconnecting mid-logbook entry.</p>
-      <p>The interface also had to stay consistent with the approved designs while remaining responsive on older devices, which exposed layout and performance issues that the prototype could not show. The logbook introduced a second integration challenge: storing, editing, and retrieving symptom entries in a way that could later connect to the Supabase backend without rewriting the local data layer.</p>
-
-      <h4>Quality Assurance</h4>
-      <p>I used manual testing on real iOS and Android devices, accessibility checks with screen readers, performance checks on older hardware, and stakeholder acceptance testing. The definition of done included mentor review, no critical bugs in the tested flows, accessibility validation, and updated documentation. This process also exposed implementation issues that were not visible in the prototype, such as contrast and touch-target inconsistencies.</p>
-
-      <h4>Handover &amp; documentation</h4>
-      <p>I wrote up the Flutter design system, the WCAG 2.1 AA standards the build was held to, and the known limitations, so the next developer could pick the work up without re-deriving every decision from the code. The BLoC structure, the connection-state handling and the Supabase-ready storage layer are documented alongside the app, together with the manual test notes from real iOS and Android hardware and the sensor the app was built against.</p>
-
-      <h4>Known Limitations</h4>
-      <p>The alert system uses simulated movement rather than final sensor movement detection, and the backend integration still needs to connect logging and alerts to the wider platform. ECG data volume can create lag on-device, the movement matrix from a previous intern is not yet integrated, and broader testing across iOS and Android devices is still recommended. The emergency-contact frontend is designed, but sending alerts requires backend support.</p>
-
-      <h4>Implementation Conclusion</h4>
-      <p>The planned MVP was completed as a functional proof of concept. The Diplora style guide was implemented in Flutter through reusable components, the accessibility standards were carried into code, and the BLoC-based structure supports future development. The result connects the tested design direction to a working application while making the remaining product and platform work explicit for the next team.</p>
+  <section id="handover" class="project-section reveal">
+    <div class="text-column">
+      <h3>Handover &amp; Demo</h3>
+      <p style="color: white; margin-top: 1rem;">I documented the Flutter component patterns, BLoC flow, BLE state handling, local/Supabase storage layer, and device test notes so another developer could pick up the codebase cleanly.</p>
+      <p style="color: white; margin-top: 1.5rem;">The result is a functional proof of concept: the style guide carried into Flutter through reusable components, the accessibility standards implemented, and a BLoC-based structure ready for the next team.</p>
     </div>
 
     <div class="implementation-demo">

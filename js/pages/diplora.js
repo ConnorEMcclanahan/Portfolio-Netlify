@@ -22,20 +22,12 @@ const finalSectionData = {
       title: 'Conclusion',
       items: [
         {
-          title: 'Medical Compliance & Safety',
-          copy: 'The app strictly follows medical device guidelines by showing only device status, battery, connection, and recording state—no diagnostic interpretation or medical advice. All clinical decisions remain with healthcare professionals, ensuring the product stays within regulatory boundaries while providing patients with the reassurance they need.'
+          title: 'Compliance & Impact',
+          copy: 'The app stays strictly within non-diagnostic bounds—showing connection, battery, and recording status for patient reassurance while leaving clinical interpretation to healthcare professionals, backed by WCAG 2.1 AA targets (18pt minimum body text, 4.5:1 contrast, 44x44px touch targets) and a simplified 4-step onboarding flow.'
         },
         {
-          title: 'Business Value Delivered',
-          copy: 'WCAG 2.1 AA compliance achieved with 18pt minimum text and 4.5:1 contrast ratios—critical for regulatory approval. Six design iterations based on user feedback resulted in 100% task completion in final validation tests. The functional Flutter MVP with real BLE connection and scalable BLoC architecture is ready for backend integration and clinical trials. Simplifying onboarding from 7+ screens to 4 and consolidating the logbook into one view also reduced cognitive load for users.'
-        },
-        {
-          title: 'Advice to Stakeholders',
-          copy: 'Complete backend integration for alerts and symptom logging, replace simulated movement alerts with validated sensor logic, revisit placement guidance once final hardware is available, and broaden testing across more devices with screen readers before clinical adoption.'
-        },
-        {
-          title: 'Key Learnings',
-          copy: 'Accessibility is product strategy—clear typography and feedback directly improved confidence. Research-to-iteration workflow turned interviews into concrete UI improvements. Cross-functional validation balanced patient and clinician needs. Implementation discipline with scalable patterns made the solution easier to extend.'
+          title: 'Next Steps for Rollout',
+          copy: 'For clinical rollout, the next priorities are wiring backend integration for alerts and symptom logging, validating final sensor movement and placement guidance on production hardware, and expanding screen-reader and device coverage testing.'
         }
       ]
     }
