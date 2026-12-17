@@ -45,6 +45,13 @@
     return eq;
   }
 
+  function statusHeading(text, playing) {
+    const heading = el('p', 'spotify-widget__hero-heading');
+    if (playing) heading.append(equalizer());
+    heading.append(el('span', null, text));
+    return heading;
+  }
+
   function meta(labelText, title, artist, big) {
     const wrap = el('span', 'spotify-widget__meta');
     if (labelText) {
@@ -111,10 +118,9 @@
 
     if (featured) {
       const hero = el('div', 'spotify-widget__hero');
-      const heading = el(
-        'p',
-        'spotify-widget__hero-heading',
-        data.current ? 'Now playing' : 'Last played'
+      const heading = statusHeading(
+        data.current ? 'Now playing' : 'Last played',
+        Boolean(data.current)
       );
       const wrapper = el('div', 'spotify-widget__embed-frame');
       const frame = spotifyEmbed(featured);

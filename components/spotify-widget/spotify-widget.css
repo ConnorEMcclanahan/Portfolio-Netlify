@@ -76,6 +76,7 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
@@ -142,16 +143,18 @@
   display: flex;
   align-items: stretch;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   grid-column: 1;
   grid-row: 1 / -1;
   min-width: 0;
-  padding-right: 0.25rem;
 }
 
 .spotify-widget__hero-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   align-self: flex-start;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.3rem;
   color: rgba(255, 255, 255, 0.62);
   font-size: 0.68rem;
   font-weight: 700;
