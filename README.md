@@ -89,7 +89,7 @@ The site deploys to Netlify by connecting this repository and publishing from th
 
 ## Spotify widget
 
-The About section has a small card that shows what is currently playing on Spotify (or the last played track when nothing is). The browser calls `netlify/functions/spotify.mjs` at `/api/spotify`, which keeps the client secret and refresh token server-side and returns a small normalized JSON payload. The widget only appears when the function answers with a track, so the site looks identical when the feature isn't configured.
+The About section has a small panel that shows what is currently playing on Spotify (or just the recent list when nothing is), the three most recently played tracks and a link to the owner's Spotify profile. The browser calls `netlify/functions/spotify.mjs` at `/api/spotify`, which keeps the client secret and refresh token server-side and returns a small normalized JSON payload. The widget only appears when the function answers with tracks, so the site looks identical when the feature isn't configured.
 
 The function needs three environment variables (see `.env.example`):
 
@@ -98,11 +98,16 @@ The function needs three environment variables (see `.env.example`):
 
 ### Minting the refresh token (one-time setup)
 
-1. Create an app in the Spotify Developer Dashboard and add `http://127.0.0.1:8888/callback` as a redirect URI.
+1. Create an app in the Spotify Developer Dashboard and add these redirect URIs:
+   - `http://127.0.0.1:8888/callback` for local token setup
+   - `https://connormcclanahan.com/callback` for the production domain
+
+   The production site redirects `www.connormcclanahan.com` to the apex domain, so use the exact apex URI above. The app's Website field can be `https://connormcclanahan.com`.
 2. Open this URL in a browser (replace `CLIENT_ID`) and approve the consent screen:
    ```
-   https://accounts.spotify.com/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A8888%2Fcallback&scope=user-read-currently-playing%20user-read-recently-played
+   https://accounts.spotify.com/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A8888%2Fcallback&scope=user-read-currently-playing%20user-read-recently-played%20user-read-private
    ```
+   The first two scopes power the track data; `user-read-private` only fetches the public profile URL for the "More on my Spotify" button (if the token lacks it, the tracks still render and the button hides).
 3. The browser redirects to `http://127.0.0.1:8888/callback?code=...` (the page won't load — that's fine). Copy the `code` from the address bar and exchange it immediately (codes expire in about a minute):
    ```bash
    curl -X POST https://accounts.spotify.com/api/token \
