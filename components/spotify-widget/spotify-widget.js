@@ -91,39 +91,12 @@
     return frame;
   }
 
-  function openEmbed(panel, track) {
-    const existing = panel.querySelector('.spotify-widget__embed-panel');
-    if (existing) existing.remove();
-
+  function loadEmbed(panel, track) {
+    const hero = panel.querySelector('.spotify-widget__hero');
     const frame = spotifyEmbed(track);
-    if (!frame) return;
-
-    const embedPanel = el('div', 'spotify-widget__embed-panel');
-    const close = el('button', 'spotify-widget__embed-close', 'Close player');
-    close.type = 'button';
-    close.setAttribute('aria-label', 'Close Spotify player');
-    close.addEventListener('click', () => {
-      embedPanel.remove();
-      panel.classList.remove('spotify-widget--has-embed');
-    });
-    embedPanel.append(close, frame);
-    panel.append(embedPanel);
-    panel.classList.add('spotify-widget--has-embed');
-    requestAnimationFrame(() => embedPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-  }
-
-  function playButton(panel, track) {
-    const button = el('button', 'spotify-widget__play');
-    button.type = 'button';
-    button.setAttribute('aria-label', `Play ${track.title} in Spotify`);
-    button.title = 'Play in Spotify';
-    const icon = document.createElement('ion-icon');
-    icon.setAttribute('name', 'play');
-    icon.setAttribute('aria-hidden', 'true');
-    button.append(icon);
-    button.addEventListener('click', () => openEmbed(panel, track));
-
-    return button;
+    if (!hero || !frame) return;
+    hero.textContent = '';
+    hero.append(frame);
   }
 
   function render(panel, data) {
@@ -135,12 +108,8 @@
 
     if (featured) {
       const hero = el('div', 'spotify-widget__hero');
-      const cover = el('span', 'spotify-widget__cover');
-      cover.append(trackImage('spotify-widget__art', featured, 52));
-      cover.append(playButton(panel, featured));
-      const heroLink = trackLink(featured.url, 'spotify-widget__hero-link');
-      heroLink.append(meta(data.current ? 'Now playing' : 'Last played', featured.title, featured.artist, true));
-      hero.append(cover, heroLink);
+      const frame = spotifyEmbed(featured);
+      if (frame) hero.append(frame);
       panel.append(hero, el('p', 'spotify-widget__heading', 'Recently played'));
     } else {
       const label = el('p', 'spotify-widget__label spotify-widget__heading');
@@ -153,6 +122,10 @@
       for (const track of recent) {
         const item = el('li');
         const link = trackLink(track.url, 'spotify-widget__track');
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          loadEmbed(panel, track);
+        });
         link.append(
           trackImage('spotify-widget__thumb', track, 40),
           meta(null, track.title, track.artist, false)
