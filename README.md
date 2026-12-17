@@ -39,6 +39,7 @@ Legacy URLs (e.g. `/about`, `/thankyou`, `/drawphone`) are 301-redirected to the
 │   ├── loading-screen/          # Fade-out loading screen
 │   ├── custom-cursor/           # Custom cursor on project pages
 │   ├── scroll-cue/
+│   ├── spotify-widget/          # Now-playing card fed by /api/spotify
 │   ├── device-cascade/          # Cascading phone/tablet mockups
 │   ├── staggered-mockup/        # Staggered wave of device screens
 │   └── project-page/            # Shared project-page section modules
@@ -53,11 +54,15 @@ Legacy URLs (e.g. `/about`, `/thankyou`, `/drawphone`) are 301-redirected to the
 │   └── vantaglobe.js            # Vanta globe for the hero
 ├── pages/                       # Project pages
 ├── pdfs/                        # Resume, research and project documents
+├── netlify/
+│   └── functions/
+│       └── spotify.mjs          # Serverless proxy for the Spotify Web API
 ├── styles/
 │   ├── pages/                   # Page-specific stylesheets
 │   ├── style.css                # Main stylesheet
 │   └── mobile-responsive.css
 ├── _redirects                   # Netlify 301s for legacy URLs
+├── .env.example                 # Template for the Spotify function env vars
 └── index.html                   # Homepage
 ```
 
@@ -81,6 +86,38 @@ python -m http.server
 ## Deployment
 
 The site deploys to Netlify by connecting this repository and publishing from the root directory. The `_redirects` file handles 301 redirects from legacy root-level routes to the current `pages/` locations.
+
+## Spotify widget
+
+The About section has a small card that shows what is currently playing on Spotify (or the last played track when nothing is). The browser calls `netlify/functions/spotify.mjs` at `/api/spotify`, which keeps the client secret and refresh token server-side and returns a small normalized JSON payload. The widget only appears when the function answers with a track, so the site looks identical when the feature isn't configured.
+
+The function needs three environment variables (see `.env.example`):
+
+- `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` — from an app at the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
+- `SPOTIFY_REFRESH_TOKEN` — a long-lived refresh token for your own account, minted once by hand
+
+### Minting the refresh token (one-time setup)
+
+1. Create an app in the Spotify Developer Dashboard and add `http://127.0.0.1:8888/callback` as a redirect URI.
+2. Open this URL in a browser (replace `CLIENT_ID`) and approve the consent screen:
+   ```
+   https://accounts.spotify.com/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1%3A8888%2Fcallback&scope=user-read-currently-playing%20user-read-recently-played
+   ```
+3. The browser redirects to `http://127.0.0.1:8888/callback?code=...` (the page won't load — that's fine). Copy the `code` from the address bar and exchange it immediately (codes expire in about a minute):
+   ```bash
+   curl -X POST https://accounts.spotify.com/api/token \
+     -H "Authorization: Basic $(printf '%s' 'CLIENT_ID:CLIENT_SECRET' | base64 -w0)" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "grant_type=authorization_code" \
+     -d "code=PASTE_CODE_HERE" \
+     -d "redirect_uri=http://127.0.0.1:8888/callback"
+   ```
+4. The JSON response contains `refresh_token`. Set all three variables in Netlify (Site configuration > Environment variables) and redeploy.
+
+### Local development
+
+`node dev-server.js` only serves static files, so `/api/spotify` 404s locally and the widget simply stays hidden. To exercise it end-to-end, run `netlify dev` (Netlify CLI) with the variables in a local `.env` — `.gitignore` already excludes it. To disable the feature on production, remove the env vars; the function then answers `503 {"isPlaying": false}` and the card never renders.
+
 
 ## Architecture Notes
 

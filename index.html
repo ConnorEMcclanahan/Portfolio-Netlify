@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="styles/style.css" />
     <link rel="stylesheet" href="components/navbar/navbar.css"/>
     <link rel="stylesheet" href="components/footer/footer.css"/>
+    <link rel="stylesheet" href="components/spotify-widget/spotify-widget.css"/>
     <link rel="stylesheet" href="components/custom-cursor/custom-cursor.css"/>
     <link rel="stylesheet" href="styles/pages/index.css"/>
     <link rel="stylesheet" href="styles/pages/index-responsive.css"/>
@@ -290,6 +291,20 @@
               <a href="https://www.linkedin.com/in/connor-mcclanahan-440a181a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href="mailto:connor.e.mcclanahan@gmail.com">Email <ion-icon name="arrow-up-right-outline" aria-hidden="true"></ion-icon></a>
             </div>
+            <!-- Spotify status card. Ships hidden; spotify-widget.js reveals it
+                 once /api/spotify returns a track, and leaves it hidden if the
+                 function isn't configured or errors. -->
+            <a class="spotify-widget" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>
+              <img class="spotify-widget__art" src="images-optimized/logo.webp" alt="" width="52" height="52" loading="lazy" decoding="async">
+              <span class="spotify-widget__meta">
+                <span class="spotify-widget__label">
+                  <span class="spotify-widget__eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="spotify-widget__label-text">Last played</span>
+                </span>
+                <span class="spotify-widget__title"></span>
+                <span class="spotify-widget__artist"></span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
@@ -343,6 +358,7 @@
     <script src="components/loading-screen/loading-screen.js" defer></script>
     <script src="components/navbar/navbar.js" defer></script>
     <script src="components/scroll-cue/scroll-cue.js" defer></script>
+    <script src="components/spotify-widget/spotify-widget.js" defer></script>
   </body>
 </html>
 
