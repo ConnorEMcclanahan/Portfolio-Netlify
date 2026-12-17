@@ -16,9 +16,10 @@
   max-width: 760px;
   margin-top: 1.5rem;
   padding: 0.9rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
-  background: var(--color-surface);
+  background: #242424;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
   color: var(--color-text);
   font-family: var(--font-sans);
   opacity: 0;
