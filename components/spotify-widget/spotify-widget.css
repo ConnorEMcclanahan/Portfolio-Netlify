@@ -139,12 +139,33 @@
 
 .spotify-widget__hero {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
+  flex-direction: column;
   justify-content: center;
   grid-column: 1;
   grid-row: 1 / -1;
   min-width: 0;
   padding-right: 0.25rem;
+}
+
+.spotify-widget__hero-heading {
+  align-self: flex-start;
+  margin: 0 0 0.45rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.spotify-widget__embed-frame {
+  width: 100%;
+  height: 152px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
 }
 
 .spotify-widget__embed {
@@ -154,6 +175,7 @@
   height: 152px;
   border: 0;
   border-radius: 12px;
+  background: transparent;
 }
 
 /* Recent-tracks list ------------------------------------------------------*/

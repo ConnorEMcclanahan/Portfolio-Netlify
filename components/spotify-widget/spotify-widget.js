@@ -94,9 +94,12 @@
   function loadEmbed(panel, track) {
     const hero = panel.querySelector('.spotify-widget__hero');
     const frame = spotifyEmbed(track);
-    if (!hero || !frame) return;
-    hero.textContent = '';
-    hero.append(frame);
+    const heading = hero && hero.querySelector('.spotify-widget__hero-heading');
+    const wrapper = hero && hero.querySelector('.spotify-widget__embed-frame');
+    if (!hero || !frame || !heading || !wrapper) return;
+    heading.textContent = 'Last played';
+    wrapper.textContent = '';
+    wrapper.append(frame);
   }
 
   function render(panel, data) {
@@ -108,8 +111,15 @@
 
     if (featured) {
       const hero = el('div', 'spotify-widget__hero');
+      const heading = el(
+        'p',
+        'spotify-widget__hero-heading',
+        data.current ? 'Now playing' : 'Last played'
+      );
+      const wrapper = el('div', 'spotify-widget__embed-frame');
       const frame = spotifyEmbed(featured);
-      if (frame) hero.append(frame);
+      if (frame) wrapper.append(frame);
+      hero.append(heading, wrapper);
       panel.append(hero, el('p', 'spotify-widget__heading', 'Recently played'));
     } else {
       const label = el('p', 'spotify-widget__label spotify-widget__heading');
