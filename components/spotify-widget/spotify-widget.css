@@ -113,6 +113,10 @@
   background: var(--color-accent-light);
 }
 
+.spotify-widget__eq--placeholder {
+  visibility: hidden;
+}
+
 .spotify-widget--playing .spotify-widget__eq span {
   animation: spotify-widget-eq 0.9s ease-in-out infinite;
 }

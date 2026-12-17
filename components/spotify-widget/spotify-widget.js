@@ -47,7 +47,9 @@
 
   function statusHeading(text, playing) {
     const heading = el('p', 'spotify-widget__hero-heading');
-    if (playing) heading.append(equalizer());
+    const eq = equalizer();
+    if (!playing) eq.classList.add('spotify-widget__eq--placeholder');
+    heading.append(eq);
     heading.append(el('span', null, text));
     return heading;
   }
@@ -104,7 +106,7 @@
     const heading = hero && hero.querySelector('.spotify-widget__hero-heading');
     const wrapper = hero && hero.querySelector('.spotify-widget__embed-frame');
     if (!hero || !frame || !heading || !wrapper) return;
-    heading.textContent = 'Last played';
+    heading.replaceWith(statusHeading('Last played', false));
     wrapper.textContent = '';
     wrapper.append(frame);
   }
