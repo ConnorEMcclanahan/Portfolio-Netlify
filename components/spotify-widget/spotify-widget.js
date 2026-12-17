@@ -116,7 +116,7 @@
     panel.classList.toggle('spotify-widget--playing', Boolean(data.current));
 
     const featured = data.current || data.recent[0] || null;
-    const recent = data.current ? data.recent : data.recent.slice(1);
+    const recent = data.current ? data.recent.slice(0, 2) : data.recent.slice(1, 3);
 
     if (featured) {
       const hero = el('div', 'spotify-widget__hero');
