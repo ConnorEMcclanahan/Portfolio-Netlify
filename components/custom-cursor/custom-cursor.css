@@ -91,6 +91,12 @@ body.has-custom-cursor * {
   cursor: none !important;
 }
 
+/* Cross-origin iframes own their pointer events, so return the native cursor
+   while a visitor is interacting with embedded players and prototypes. */
+body.has-custom-cursor iframe {
+  cursor: auto !important;
+}
+
 /* Ambient halo — a wide, very faint wash of the site's purple accent that
    drifts along well behind the cursor. Kept subtle on purpose. */
 .pointer-glow {

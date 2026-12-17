@@ -122,6 +122,15 @@ function initCustomCursor() {
     }
   };
 
+  // Pointer events do not continue through a cross-origin iframe. Release
+  // the native pointer before the visitor enters one, then the normal
+  // document mousemove handler restores the custom cursor on exit.
+  document.addEventListener('pointerover', (event) => {
+    if (event.target instanceof HTMLIFrameElement) {
+      setVisible(false);
+    }
+  }, true);
+
   const HOVER_SELECTOR = 'a, button, .tag, img, figure,'
     + ' .project-showcase__media, .project-showcase__media-link,'
     + ' .suggested-project-card, .profile-image, .about-portrait, .IntroPic';
