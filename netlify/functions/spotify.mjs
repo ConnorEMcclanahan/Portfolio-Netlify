@@ -1,16 +1,20 @@
-// Spotify "now playing / last played" endpoint for the About-section widget.
+// Spotify "listening habits" endpoint for the About-section widget.
 //
 // All Spotify calls stay server-side because they need the client secret and a
 // long-lived refresh token. The browser only ever sees the small normalized
-// JSON shape returned here.
+// JSON shape returned here: the current track (if any), the three most
+// recently played tracks and the owner's public profile URL.
 //
 // Required env vars (set in the Netlify dashboard, never committed):
 //   SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN
+// Required scopes on the refresh token:
+//   user-read-currently-playing, user-read-recently-played, user-read-private
 
 const TOKEN_URL = "https://accounts.spotify.com/api/token";
 const NOW_PLAYING_URL = "https://api.spotify.com/v1/me/player/currently-playing";
 const RECENTLY_PLAYED_URL =
-  "https://api.spotify.com/v1/me/player/recently-played?limit=1";
+  "https://api.spotify.com/v1/me/player/recently-played?limit=3";
+const PROFILE_URL = "https://api.spotify.com/v1/me";
 
 const JSON_HEADERS = {
   "Content-Type": "application/json",
@@ -23,9 +27,8 @@ function jsonResponse(status, body) {
 }
 
 // Reduce a Spotify track object to the only fields the widget needs.
-function normalizeTrack(track, isPlaying) {
+function normalizeTrack(track) {
   return {
-    isPlaying,
     title: track.name,
     artist: (track.artists || []).map((a) => a.name).join(", "),
     album: track.album ? track.album.name : "",
@@ -37,6 +40,22 @@ function normalizeTrack(track, isPlaying) {
         : "",
     url: track.external_urls ? track.external_urls.spotify : "",
   };
+}
+
+// The public profile URL powers the widget's "view profile" button. It's a
+// nice-to-have: if the /me call fails (e.g. the token predates the
+// user-read-private scope) the widget simply hides the button.
+async function getProfileUrl(authHeaders) {
+  try {
+    const res = await fetch(PROFILE_URL, { headers: authHeaders });
+    if (!res.ok) return null;
+    const me = await res.json();
+    return me.external_urls && me.external_urls.spotify
+      ? me.external_urls.spotify
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 async function getAccessToken(clientId, clientSecret, refreshToken) {
@@ -80,30 +99,43 @@ export default async () => {
     const accessToken = await getAccessToken(clientId, clientSecret, refreshToken);
     const authHeaders = { Authorization: `Bearer ${accessToken}` };
 
-    // 1. Currently playing. A 204 means nothing is on; ads and podcast
-    //    episodes come back without a usable `item`, so both fall through
-    //    to the recently-played fallback below.
+    // Currently playing. A 204 means nothing is on; ads and podcast episodes
+    // come back without a usable `item`, so both just leave `current` null.
+    let current = null;
     const nowPlayingRes = await fetch(NOW_PLAYING_URL, { headers: authHeaders });
     if (nowPlayingRes.status === 200) {
       const data = await nowPlayingRes.json();
       if (data.is_playing === true && data.item && data.item.type === "track") {
-        return jsonResponse(200, normalizeTrack(data.item, true));
+        current = normalizeTrack(data.item);
       }
     } else if (nowPlayingRes.status !== 204) {
       throw new Error(`Spotify currently-playing failed with ${nowPlayingRes.status}`);
     }
 
-    // 2. Fallback: the most recently played track.
-    const recentRes = await fetch(RECENTLY_PLAYED_URL, { headers: authHeaders });
+    // The three most recently played tracks, plus the profile URL. The
+    // profile call is allowed to fail quietly; the rest is required.
+    const [recentRes, profileUrl] = await Promise.all([
+      fetch(RECENTLY_PLAYED_URL, { headers: authHeaders }),
+      getProfileUrl(authHeaders),
+    ]);
     if (!recentRes.ok) {
       throw new Error(`Spotify recently-played failed with ${recentRes.status}`);
     }
     const recentData = await recentRes.json();
-    const track = recentData.items && recentData.items[0] && recentData.items[0].track;
-    if (!track) {
-      return jsonResponse(200, { isPlaying: false });
+    const recent = (recentData.items || [])
+      .map((item) => item && item.track)
+      .filter((track) => track && track.type !== "episode")
+      .map(normalizeTrack);
+
+    if (!current && recent.length === 0) {
+      return jsonResponse(200, { isPlaying: false, current: null, recent: [], profileUrl });
     }
-    return jsonResponse(200, normalizeTrack(track, false));
+    return jsonResponse(200, {
+      isPlaying: current !== null,
+      current,
+      recent,
+      profileUrl,
+    });
   } catch (error) {
     // Log for Netlify's function logs, but keep the client response clean —
     // no secrets, request details or stack traces leave the server.

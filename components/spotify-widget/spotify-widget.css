@@ -1,42 +1,121 @@
-/* Spotify now-playing widget — a small card under the About copy that shows
-   what Connor is listening to (or last listened to). It renders `hidden` in
-   the markup and only appears once /api/spotify answers with a track, so a
-   missing/unconfigured API never leaves a hole in the layout.
+/* Spotify listening-habits panel — a small card under the About copy that
+   shows what Connor is listening to, the last three tracks he played and a
+   link to his Spotify profile. It renders `hidden` in the markup and only
+   appears once /api/spotify answers with at least one track, so a missing or
+   unconfigured API never leaves a hole in the layout.
 
    Styling borrows the site's existing language: --color-surface card, the
    about-skills pill radius, Plus Jakarta Sans and the purple accent. */
 .spotify-widget {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  max-width: 100%;
-  margin-top: 2rem;
-  padding: 0.65rem 1.1rem 0.65rem 0.65rem;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.85fr) minmax(0, 1.15fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 1.25rem;
+  row-gap: 0.3rem;
+  width: min(100%, 620px);
+  max-width: 620px;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-sans);
-  text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.spotify-widget__embed-panel {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 280px;
+  padding-top: 0.25rem;
+  animation: spotify-widget-embed-in 0.3s ease both;
+}
+
+.spotify-widget__embed {
+  display: block;
+  width: 100%;
+  min-width: 280px;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.spotify-widget__embed-close {
+  justify-self: end;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+}
+
+.spotify-widget__embed-close:hover,
+.spotify-widget__embed-close:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .spotify-widget[hidden] {
   display: none;
 }
 
-.spotify-widget:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-2px);
+@keyframes spotify-widget-embed-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.spotify-widget__art {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  object-fit: cover;
+.spotify-widget.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
+
+@media (max-width: 700px) {
+  .spotify-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 1.25rem;
+  }
+
+  .spotify-widget__hero,
+  .spotify-widget__sample,
+  .spotify-widget__heading:first-of-type,
+  .spotify-widget__list,
+  .spotify-widget__profile {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .spotify-widget__heading {
+    padding-top: 0.3rem;
+  }
+
+  .spotify-widget__art {
+    width: 96px;
+    height: 96px;
+  }
+
+  .spotify-widget__sample {
+    align-self: center;
+  }
+}
+
+/* Shared bits -------------------------------------------------------------*/
 
 .spotify-widget__meta {
   display: flex;
@@ -50,6 +129,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  margin: 0;
   color: rgba(255, 255, 255, 0.62);
   font-size: 0.68rem;
   font-weight: 700;
@@ -57,26 +137,25 @@
   text-transform: uppercase;
 }
 
-.spotify-widget__title {
-  overflow: hidden;
-  color: var(--color-text);
-  font-size: 0.92rem;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.spotify-widget__heading:first-of-type {
+  grid-column: 2;
+  grid-row: 1;
 }
 
-.spotify-widget__artist {
-  overflow: hidden;
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.spotify-widget__heading {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 /* Three-bar equalizer. Bars animate while a track is playing and freeze at
-   different heights for the "last played" state, so the fallback still reads
-   as an equalizer rather than a paused animation. */
+   different heights for the "recently played" state, so the fallback still
+   reads as an equalizer rather than a paused animation. */
 .spotify-widget__eq {
   display: inline-flex;
   align-items: flex-end;
@@ -115,18 +194,237 @@
   height: 60%;
 }
 
+/* Now-playing hero --------------------------------------------------------*/
+
+.spotify-widget__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  min-width: 0;
+  text-align: center;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.spotify-widget__hero-link {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--color-text);
+  text-align: center;
+  text-decoration: none;
+}
+
+.spotify-widget__hero .spotify-widget__meta {
+  align-items: center;
+  text-align: center;
+}
+
+.spotify-widget__art {
+  width: 144px;
+  height: 144px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.spotify-widget__cover {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+.spotify-widget__title {
+  overflow: hidden;
+  max-width: 240px;
+  color: var(--color-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spotify-widget__artist {
+  overflow: hidden;
+  max-width: 240px;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Recent-tracks list ------------------------------------------------------*/
+
+.spotify-widget__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spotify-widget__track {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 -0.5rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.spotify-widget__track:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.spotify-widget__play {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.78);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.spotify-widget__play:hover {
+  border-color: #fff;
+  background: var(--color-accent);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.spotify-widget__cover > .spotify-widget__play:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.spotify-widget__play ion-icon {
+  font-size: 0.85rem;
+}
+
+.spotify-widget__profile,
+.spotify-widget__sample {
+  align-self: flex-start;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.spotify-widget__sample {
+  display: none;
+}
+
+.spotify-widget__profile {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.spotify-widget__sample:hover,
+.spotify-widget__profile:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.spotify-widget__thumb {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.spotify-widget__track-title {
+  overflow: hidden;
+  max-width: 240px;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spotify-widget__track-artist {
+  overflow: hidden;
+  max-width: 240px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spotify-widget__track:hover .spotify-widget__track-title,
+.spotify-widget__hero:hover .spotify-widget__title {
+  color: var(--color-accent-light);
+}
+
+/* Profile button ----------------------------------------------------------*/
+
+.spotify-widget__profile ion-icon {
+  font-size: 0.95rem;
+}
+
+.spotify-widget__cover > .spotify-widget__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.spotify-widget__hero:hover .spotify-widget__cover > .spotify-widget__play,
+.spotify-widget__hero:focus-within .spotify-widget__cover > .spotify-widget__play {
+  opacity: 1;
+}
+
+.spotify-widget__play.is-playing {
+  opacity: 1;
+  background: var(--color-accent);
+}
+
 @keyframes spotify-widget-eq {
   0%, 100% { height: 25%; }
   50% { height: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spotify-widget {
+  .spotify-widget,
+  .spotify-widget__profile,
+  .spotify-widget__play {
     transition: none;
   }
 
-  .spotify-widget:hover {
+  .spotify-widget {
     transform: none;
+  }
+
+  .spotify-widget__profile:hover {
+    transform: none;
+  }
+
+  .spotify-widget__embed-panel {
+    animation: none;
   }
 
   .spotify-widget--playing .spotify-widget__eq span {
