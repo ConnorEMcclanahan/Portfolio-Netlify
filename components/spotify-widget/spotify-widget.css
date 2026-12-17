@@ -151,7 +151,6 @@
   grid-column: 1;
   grid-row: 1 / -1;
   min-width: 0;
-  padding-bottom: 0.9rem;
 }
 
 .spotify-widget__hero-heading {
