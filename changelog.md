@@ -229,3 +229,8 @@
 - The hero title no longer clips its last line on phones; README and validator wording updated to match
 - Diplora's navbar matches the rest of the site again: a page stylesheet set `.navbar-menu { width: 100% }`, which stretched the four links across the bar (menu 861px wide instead of 380px) while every other page kept them right-aligned
 - Project pages no longer scroll sideways: `.suggestion-row` used `width: 100%` plus horizontal padding under content-box sizing, which added 64-96px to the document width on every project page and made the full-width navbar look broken once the page was scrolled horizontally
+
+**Version 45 : Swapped in the current UI/UX, frontend & application support resume**
+- `pdfs/resume.pdf` replaced with the new portfolio resume export: the header now leads with "UI/UX, Frontend & Application Support" over a "BSc ICT Graduate | Vue.js, Flutter & Web Debugging" summary line, the profile covers UI/UX through production code and plain-English support, and the certifications block carries both HubSpot Academy credentials alongside the refreshed skills, languages and LinkedIn handle
+- Because every Resume link on the site (the navbar item and the footer Resume button on the homepage and all five project pages, plus the device-cascade navbar) already points at `pdfs/resume.pdf`, the swap needed no markup changes — the same URLs now serve the new document
+
